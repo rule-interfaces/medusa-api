@@ -1,0 +1,82 @@
+public import Coder
+public import IETF_RFC_3339
+public import JSON
+import JSON_IETF_RFC_3339
+public import JSON_Macros
+public import Medusa_Types_1
+
+extension Medusa {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct OrderShippingMethod: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var orderId: String
+        public var name: String
+        public var amount: Double
+        public var isTaxInclusive: Bool
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var originalTotal: Double
+        public var originalSubtotal: Double
+        public var originalTaxTotal: Double
+        public var total: Double
+        public var subtotal: Double
+        public var taxTotal: Double
+        public var discountTotal: Double
+        public var discountTaxTotal: Double
+        public var isCustomAmount: Bool
+        public var description: String?
+        public var shippingOptionId: String?
+        public var data: JSON?
+        public var metadata: JSON?
+        public var taxLines: [Medusa.OrderShippingMethodTaxLine]?
+        public var adjustments: [Medusa.OrderShippingMethodAdjustment]?
+
+        public init(
+            id: String,
+            orderId: String,
+            name: String,
+            amount: Double,
+            isTaxInclusive: Bool,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            originalTotal: Double,
+            originalSubtotal: Double,
+            originalTaxTotal: Double,
+            total: Double,
+            subtotal: Double,
+            taxTotal: Double,
+            discountTotal: Double,
+            discountTaxTotal: Double,
+            isCustomAmount: Bool,
+            description: String? = nil,
+            shippingOptionId: String? = nil,
+            data: JSON? = nil,
+            metadata: JSON? = nil,
+            taxLines: [Medusa.OrderShippingMethodTaxLine]? = nil,
+            adjustments: [Medusa.OrderShippingMethodAdjustment]? = nil
+        ) {
+            self.id = id
+            self.orderId = orderId
+            self.name = name
+            self.amount = amount
+            self.isTaxInclusive = isTaxInclusive
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.originalTotal = originalTotal
+            self.originalSubtotal = originalSubtotal
+            self.originalTaxTotal = originalTaxTotal
+            self.total = total
+            self.subtotal = subtotal
+            self.taxTotal = taxTotal
+            self.discountTotal = discountTotal
+            self.discountTaxTotal = discountTaxTotal
+            self.isCustomAmount = isCustomAmount
+            self.description = description
+            self.shippingOptionId = shippingOptionId
+            self.data = data
+            self.metadata = metadata
+            self.taxLines = taxLines
+            self.adjustments = adjustments
+        }
+    }
+}

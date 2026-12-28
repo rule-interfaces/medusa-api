@@ -1,0 +1,495 @@
+{
+  "namespace": "Medusa",
+  "module": "Medusa",
+  "also": [
+    "Tests/Fixtures/store.yaml"
+  ],
+  "omitted": [
+    "x-publishable-api-key"
+  ],
+  "corrections": {
+    "paths": {
+      "/auth/mfa/challenges/{id}/verify": {
+        "post": {
+          "tags": null,
+          "x-codeSamples": null
+        }
+      },
+      "/auth/mfa/factors": {
+        "get": {
+          "tags": null,
+          "x-codeSamples": null
+        },
+        "post": {
+          "tags": null,
+          "x-codeSamples": null
+        }
+      },
+      "/auth/mfa/factors/{id}": {
+        "delete": {
+          "tags": null,
+          "x-codeSamples": null
+        }
+      },
+      "/auth/mfa/factors/{id}/verify": {
+        "post": {
+          "tags": null,
+          "x-codeSamples": null
+        }
+      },
+      "/auth/mfa/recovery-codes": {
+        "post": {
+          "tags": null,
+          "x-codeSamples": null
+        }
+      },
+      "/auth/session": {
+        "post": {
+          "tags": null,
+          "x-codeSamples": null,
+          "responses": {
+            "200": {
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": null,
+                    "type": "object",
+                    "required": [
+                      "user"
+                    ],
+                    "properties": {
+                      "user": {
+                        "type": "object",
+                        "description": "The authentication context that the session holds.",
+                        "required": [
+                          "actor_id",
+                          "actor_type",
+                          "auth_identity_id",
+                          "app_metadata"
+                        ],
+                        "properties": {
+                          "actor_id": {
+                            "type": "string"
+                          },
+                          "actor_type": {
+                            "type": "string"
+                          },
+                          "auth_identity_id": {
+                            "type": "string"
+                          },
+                          "auth_provider": {
+                            "type": "string"
+                          },
+                          "app_metadata": {
+                            "type": "object",
+                            "additionalProperties": true
+                          },
+                          "user_metadata": {
+                            "type": "object",
+                            "additionalProperties": true
+                          },
+                          "mfa_enabled": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "delete": {
+          "tags": null,
+          "x-codeSamples": null
+        }
+      },
+      "/auth/token/refresh": {
+        "post": {
+          "tags": null,
+          "x-codeSamples": null
+        }
+      },
+      "/admin/workflows-executions/{workflow_id}/subscribe": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "text/event-stream": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WorkflowExecutionEvent"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/admin/workflows-executions/{workflow_id}/{transaction_id}/subscribe": {
+        "get": {
+          "responses": {
+            "200": {
+              "content": {
+                "text/event-stream": {
+                  "schema": {
+                    "$ref": "#/components/schemas/WorkflowExecutionEvent"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "WorkflowExecutionEvent": {
+          "type": "object",
+          "description": "One event of a running workflow execution.",
+          "required": [
+            "event_type",
+            "workflow_id"
+          ],
+          "properties": {
+            "event_type": {
+              "type": "string"
+            },
+            "workflow_id": {
+              "type": "string"
+            },
+            "transaction_id": {
+              "type": "string"
+            },
+            "step": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "response": {},
+            "result": {},
+            "errors": {
+              "type": "array",
+              "items": {}
+            }
+          }
+        },
+        "AuthResponse": {
+          "properties": {
+            "mfa_required": {
+              "type": "boolean"
+            },
+            "mfa_challenge": {
+              "$ref": "#/components/schemas/AuthMfaChallenge"
+            },
+            "verification_required": {
+              "type": "boolean"
+            },
+            "verification": {
+              "$ref": "#/components/schemas/AuthVerification"
+            }
+          }
+        },
+        "AuthMfaChallenge": {
+          "type": "object",
+          "description": "A multi-factor authentication challenge that is to be completed.",
+          "required": [
+            "id",
+            "methods"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "auth_identity_id": {
+              "type": "string"
+            },
+            "auth_provider": {
+              "type": "string",
+              "nullable": true
+            },
+            "methods": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "expires_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "attempts": {
+              "type": "integer"
+            },
+            "max_attempts": {
+              "type": "integer"
+            },
+            "completed_at": {
+              "type": "string",
+              "format": "date-time",
+              "nullable": true
+            },
+            "metadata": {
+              "type": "object",
+              "additionalProperties": true,
+              "nullable": true
+            }
+          }
+        },
+        "AuthVerification": {
+          "type": "object",
+          "description": "A verification of an authentication identity's entity, such as its email address.",
+          "required": [
+            "entity_id",
+            "auth_identity_id",
+            "entity_type",
+            "code_provider"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "entity_id": {
+              "type": "string"
+            },
+            "auth_identity_id": {
+              "type": "string"
+            },
+            "entity_type": {
+              "type": "string"
+            },
+            "code_provider": {
+              "type": "string"
+            },
+            "provider_metadata": {
+              "type": "object",
+              "additionalProperties": true,
+              "nullable": true
+            },
+            "metadata": {
+              "type": "object",
+              "additionalProperties": true,
+              "nullable": true
+            },
+            "verified_at": {
+              "type": "string",
+              "format": "date-time",
+              "nullable": true
+            },
+            "requested_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "StoreCartLineItem": {
+          "properties": {
+            "tax_lines": {
+              "items": {
+                "allOf": null,
+                "description": "The tax line's details.",
+                "$ref": "#/components/schemas/BaseLineItemTaxLine"
+              }
+            },
+            "adjustments": {
+              "items": {
+                "allOf": null,
+                "$ref": "#/components/schemas/BaseLineItemAdjustment"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "operations": {
+    "GET /admin/api-keys": "list",
+    "GET /admin/audit-logs": "list",
+    "GET /admin/campaigns": "list",
+    "GET /admin/claims": "list",
+    "GET /admin/collections": "list",
+    "GET /admin/currencies": "list",
+    "GET /admin/customer-groups": "list",
+    "GET /admin/customers/{id}/addresses": "list",
+    "GET /admin/customers": "list",
+    "GET /admin/draft-orders": "list",
+    "GET /admin/events/delivered": "list",
+    "GET /admin/events/failed": "list",
+    "GET /admin/events/queue": "list",
+    "GET /admin/events/subscribers": "list",
+    "GET /admin/exchanges": "list",
+    "GET /admin/fulfillment-providers/{id}/options": "list",
+    "GET /admin/fulfillment-providers": "list",
+    "GET /admin/gift-cards": "list",
+    "GET /admin/inventory-items/{id}/location-levels": "list",
+    "GET /admin/inventory-items": "list",
+    "GET /admin/invites": "list",
+    "GET /admin/layouts/configurations": "list",
+    "GET /admin/locales": "list",
+    "GET /admin/notifications": "list",
+    "GET /admin/orders": "list",
+    "GET /admin/payments/payment-providers": "list",
+    "GET /admin/payments": "list",
+    "GET /admin/price-lists/{id}/prices": "list",
+    "GET /admin/price-lists": "list",
+    "GET /admin/price-preferences": "list",
+    "GET /admin/product-categories": "list",
+    "GET /admin/product-options/{id}/values": "list",
+    "GET /admin/product-options": "list",
+    "GET /admin/product-tags": "list",
+    "GET /admin/product-types": "list",
+    "GET /admin/product-variants": "list",
+    "GET /admin/products/{id}/options": "list",
+    "GET /admin/products/{id}/variants": "list",
+    "GET /admin/products": "list",
+    "GET /admin/promotions/rule-value-options/{rule_type}/{rule_attribute_id}": "list",
+    "GET /admin/promotions": "list",
+    "GET /admin/property-labels": "list",
+    "GET /admin/refund-reasons": "list",
+    "GET /admin/regions": "list",
+    "GET /admin/reservations": "list",
+    "GET /admin/return-reasons": "list",
+    "GET /admin/returns": "list",
+    "GET /admin/sales-channels": "list",
+    "GET /admin/shipping-option-types": "list",
+    "GET /admin/shipping-options": "list",
+    "GET /admin/shipping-profiles": "list",
+    "GET /admin/stock-locations": "list",
+    "GET /admin/store-credit-accounts/{id}/transactions": "list",
+    "GET /admin/store-credit-accounts": "list",
+    "GET /admin/stores": "list",
+    "GET /admin/tax-providers": "list",
+    "GET /admin/tax-rates": "list",
+    "GET /admin/tax-regions": "list",
+    "GET /admin/translations/entities": "list",
+    "GET /admin/translations": "list",
+    "GET /admin/users/{id}/roles": "list",
+    "GET /admin/users": "list",
+    "GET /admin/views/{entity}/configurations": "list",
+    "GET /admin/workflows-executions": "list",
+    "GET /store/collections": "list",
+    "GET /store/currencies": "list",
+    "GET /store/customers/me/addresses": "list",
+    "GET /store/orders": "list",
+    "GET /store/payment-providers": "list",
+    "GET /store/product-categories": "list",
+    "GET /store/product-options": "list",
+    "GET /store/product-tags": "list",
+    "GET /store/product-types": "list",
+    "GET /store/product-variants": "list",
+    "GET /store/products": "list",
+    "GET /store/regions": "list",
+    "GET /store/return-reasons": "list",
+    "GET /store/store-credit-accounts": "list",
+    "POST /auth/user/{auth_provider}": "authenticate",
+    "POST /auth/customer/{auth_provider}": "authenticate"
+  },
+  "steps": {
+    "/admin/api-keys/{id}": "apiKey",
+    "/admin/audit-logs/{id}": "auditLog",
+    "/admin/campaigns/{id}": "campaign",
+    "/admin/claims/{id}": "claim",
+    "/admin/claims/{id}/claim-items/{action_id}": "claimItem",
+    "/admin/claims/{id}/inbound/items/{action_id}": "item",
+    "/admin/claims/{id}/inbound/shipping-method/{action_id}": "shippingMethod",
+    "/admin/claims/{id}/outbound/items/{action_id}": "item",
+    "/admin/claims/{id}/outbound/shipping-method/{action_id}": "shippingMethod",
+    "/admin/collections/{id}": "collection",
+    "/admin/currencies/{code}": "currency",
+    "/admin/customer-groups/{id}": "customerGroup",
+    "/admin/customers/{id}": "customer",
+    "/admin/customers/{id}/addresses/{address_id}": "address",
+    "/admin/draft-orders/{id}": "draftOrder",
+    "/admin/draft-orders/{id}/edit/items/item/{item_id}": "item",
+    "/admin/draft-orders/{id}/edit/items/{action_id}": "item",
+    "/admin/draft-orders/{id}/edit/shipping-methods/method/{method_id}": "method",
+    "/admin/draft-orders/{id}/edit/shipping-methods/{action_id}": "shippingMethod",
+    "/admin/exchanges/{id}": "exchange",
+    "/admin/exchanges/{id}/inbound/items/{action_id}": "item",
+    "/admin/exchanges/{id}/inbound/shipping-method/{action_id}": "shippingMethod",
+    "/admin/exchanges/{id}/outbound/items/{action_id}": "item",
+    "/admin/exchanges/{id}/outbound/shipping-method/{action_id}": "shippingMethod",
+    "/admin/fulfillment-providers/{id}": "fulfillmentProvider",
+    "/admin/fulfillment-sets/{id}": "fulfillmentSet",
+    "/admin/fulfillment-sets/{id}/service-zones/{zone_id}": "serviceZone",
+    "/admin/fulfillments/{id}": "fulfillment",
+    "/admin/gift-cards/{id}": "giftCard",
+    "/admin/inventory-items/{id}": "inventoryItem",
+    "/admin/inventory-items/{id}/location-levels/{location_id}": "locationLevel",
+    "/admin/invites/{id}": "invite",
+    "/admin/layouts/{zone}": "layout",
+    "/admin/locales/{code}": "locale",
+    "/admin/notifications/{id}": "notification",
+    "/admin/order-changes/{id}": "orderChange",
+    "/admin/order-edits/{id}": "orderEdit",
+    "/admin/order-edits/{id}/items/item/{item_id}": "item",
+    "/admin/order-edits/{id}/items/{action_id}": "item",
+    "/admin/order-edits/{id}/shipping-method/{action_id}": "shippingMethod",
+    "/admin/orders/{id}": "order",
+    "/admin/orders/{id}/fulfillments/{fulfillment_id}": "fulfillment",
+    "/admin/payment-collections/{id}": "paymentCollection",
+    "/admin/payments/{id}": "payment",
+    "/admin/price-lists/{id}": "priceList",
+    "/admin/price-preferences/{id}": "pricePreference",
+    "/admin/product-categories/{id}": "productCategory",
+    "/admin/product-options/{id}": "productOption",
+    "/admin/product-options/{id}/values/{value_id}": "value",
+    "/admin/product-tags/{id}": "productTag",
+    "/admin/product-types/{id}": "productType",
+    "/admin/products/{id}": "product",
+    "/admin/products/{id}/images/{image_id}": "image",
+    "/admin/products/{id}/variants/{variant_id}": "variant",
+    "/admin/products/{id}/variants/{variant_id}/inventory-items/{inventory_item_id}": "inventoryItem",
+    "/admin/promotions/rule-attribute-options/{rule_type}": "ruleAttributeOption",
+    "/admin/promotions/{id}": "promotion",
+    "/admin/property-labels/{id}": "propertyLabel",
+    "/admin/refund-reasons/{id}": "refundReason",
+    "/admin/regions/{id}": "region",
+    "/admin/reservations/{id}": "reservation",
+    "/admin/return-reasons/{id}": "returnReason",
+    "/admin/returns/{id}": "return",
+    "/admin/returns/{id}/dismiss-items/{action_id}": "dismissItem",
+    "/admin/returns/{id}/receive-items/{action_id}": "receiveItem",
+    "/admin/returns/{id}/request-items/{action_id}": "requestItem",
+    "/admin/returns/{id}/shipping-method/{action_id}": "shippingMethod",
+    "/admin/sales-channels/{id}": "salesChannel",
+    "/admin/search-indexes/{id}": "searchIndex",
+    "/admin/shipping-option-types/{id}": "shippingOptionType",
+    "/admin/shipping-options/{id}": "shippingOption",
+    "/admin/shipping-profiles/{id}": "shippingProfile",
+    "/admin/stock-locations/{id}": "stockLocation",
+    "/admin/store-credit-accounts/{id}": "storeCreditAccount",
+    "/admin/stores/{id}": "store",
+    "/admin/tax-rates/{id}": "taxRate",
+    "/admin/tax-rates/{id}/rules/{rule_id}": "rule",
+    "/admin/tax-regions/{id}": "taxRegion",
+    "/admin/uploads/{id}": "upload",
+    "/admin/users/{id}": "user",
+    "/admin/users/{id}/roles/{role_id}": "role",
+    "/admin/views/{entity}": "view",
+    "/admin/views/{entity}/configurations/{id}": "configuration",
+    "/admin/workflows-executions/{id}": "workflowExecution",
+    "/admin/workflows-executions/{workflow_id}": "workflow",
+    "/auth/mfa/challenges/{id}": "challenge",
+    "/auth/mfa/factors/{id}": "factor",
+    "/store/carts/{id}": "cart",
+    "/store/carts/{id}/line-items/{line_id}": "lineItem",
+    "/store/collections/{id}": "collection",
+    "/store/currencies/{code}": "currency",
+    "/store/customers/me/addresses/{address_id}": "address",
+    "/store/gift-cards/{idOrCode}": "giftCard",
+    "/store/orders/{id}": "order",
+    "/store/payment-collections/{id}": "paymentCollection",
+    "/store/payment-collections/{id}/payment-sessions/{session_id}": "paymentSession",
+    "/store/product-categories/{id}": "productCategory",
+    "/store/product-options/{id}": "productOption",
+    "/store/product-tags/{id}": "productTag",
+    "/store/product-types/{id}": "productType",
+    "/store/products/{id}": "product",
+    "/store/regions/{id}": "region",
+    "/store/return-reasons/{id}": "returnReason",
+    "/store/shipping-options/{id}": "shippingOption",
+    "/store/store-credit-accounts/{id}": "storeCreditAccount",
+    "/admin/workflows-executions/{workflow_id}/{transaction_id}": "workflowTransaction",
+    "/admin/promotions/{id}/{rule_type}": "promotionRules"
+  }
+}
