@@ -5325,7 +5325,7 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ## Notice
 
-`Tests/Fixtures/admin.yaml` and `store.yaml` are Medusa's own description of version 2.25.5, copied unchanged, under
+`Tests/Fixtures/admin.yaml` and `store.yaml` are Medusa's own description, copied unchanged, under
 the MIT License, which stands beside them; our AGPL and commercial licence cover only what we add. The generated code
 follows the server where the description differs from it, as `Tests/Fixtures/NOTICE.md` lists. This package is
 independent of Medusa, which neither makes nor endorses it.

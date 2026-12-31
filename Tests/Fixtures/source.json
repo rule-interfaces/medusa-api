@@ -1,0 +1,15 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/medusajs/medusa/develop/www/apps/api-reference/specs/admin/openapi.full.yaml",
+    "file": "Tests/Fixtures/admin.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/medusajs/medusa/develop/www/apps/api-reference/specs/store/openapi.full.yaml",
+    "file": "Tests/Fixtures/store.yaml"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/medusajs/medusa/develop/LICENSE",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]
