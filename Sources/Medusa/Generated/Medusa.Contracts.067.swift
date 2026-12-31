@@ -1,19 +1,18 @@
 public import Medusa_Contracts_2
-public import Medusa_Types
 public import Medusa_Types_1
 
-extension Medusa.Path.Admin.Events.Failed {
-    public struct Retry: Sendable {
+extension Medusa.Path.Admin.Events.Failed.Retry {
+    public struct Preview: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
-extension Medusa.Path.Admin.Events.Failed {
-    public var retry: Medusa.Path.Admin.Events.Failed.Retry { .init(contract: contract) }
+extension Medusa.Path.Admin.Events.Failed.Retry {
+    public var preview: Medusa.Path.Admin.Events.Failed.Retry.Preview { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.Events.Failed.Retry {
-    public func create(_ request: MedusaContracts2.Admin.Events.Failed.Retry.Request.CreateBody) async throws(Medusa.Failure) -> Medusa.AdminRetryFailedEventsResponse {
-        try await self.contract.admin.events.failed.retry.create(request)
+extension Medusa.Path.Admin.Events.Failed.Retry.Preview {
+    public func create(_ request: MedusaContracts2.Admin.Events.Failed.Retry.Preview.Request.CreateBody) async throws(Medusa.Failure) -> Medusa.AdminRetryFailedEventsPreviewResponse {
+        try await self.contract.admin.events.failed.retry.preview.create(request)
     }
 }

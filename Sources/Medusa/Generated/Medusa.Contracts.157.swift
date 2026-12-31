@@ -1,9 +1,9 @@
 public import JSON
-import Medusa_Contracts_1
-public import Medusa_Types
+public import Medusa_Contracts_1
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin.Claim.Inbound {
-    public struct Item: Sendable {
+    public struct ShippingMethodStep: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
         package let actionId: String
@@ -11,19 +11,34 @@ extension Medusa.Path.Admin.Claim.Inbound {
 }
 
 extension Medusa.Path.Admin.Claim.Inbound {
-    public func item(_ actionId: String) -> Medusa.Path.Admin.Claim.Inbound.Item { .init(contract: contract, id: id, actionId: actionId) }
+    public func shippingMethod(_ actionId: String) -> Medusa.Path.Admin.Claim.Inbound.ShippingMethodStep { .init(contract: contract, id: id, actionId: actionId) }
 }
 
-extension Medusa.Path.Admin.Claim.Inbound.Item {
-    public func update(quantity: Double? = nil, internalNote: String? = nil, reasonId: String? = nil, metadata: JSON? = nil) async throws(Medusa.Failure) -> Medusa.AdminClaimReturnPreviewResponse {
-        try await self.contract.admin.claims.inbound.items.update(
+extension Medusa.Path.Admin.Claim.Inbound.ShippingMethodStep {
+    public func update(
+        fields: String? = nil,
+        id: MedusaContracts1.Admin.Claims.Inbound.ShippingMethod.Request.UpdateQuery.Id? = nil,
+        status: MedusaContracts1.Admin.Claims.Inbound.ShippingMethod.Request.UpdateQuery.Status? = nil,
+        createdAt: MedusaContracts1.Admin.Claims.Inbound.ShippingMethod.Request.UpdateQuery.CreatedAt? = nil,
+        updatedAt: MedusaContracts1.Admin.Claims.Inbound.ShippingMethod.Request.UpdateQuery.UpdatedAt? = nil,
+        deletedAt: MedusaContracts1.Admin.Claims.Inbound.ShippingMethod.Request.UpdateQuery.DeletedAt? = nil,
+        customAmount: Double? = nil,
+        internalNote: String? = nil,
+        metadata: JSON? = nil
+    ) async throws(Medusa.Failure) -> Medusa.AdminClaimPreviewResponse {
+        try await self.contract.admin.claims.inbound.shippingMethod.update(
             id: self.id,
             actionId: self.actionId,
-            MedusaContracts1.Admin.Claims.Inbound.Items.Request.Update(quantity: quantity, internalNote: internalNote, reasonId: reasonId, metadata: metadata)
+            MedusaContracts1.Admin.Claims.Inbound.ShippingMethod.Request.UpdateQuery(fields: fields, id: id, status: status, createdAt: createdAt, updatedAt: updatedAt, deletedAt: deletedAt),
+            MedusaContracts1.Admin.Claims.Inbound.ShippingMethod.Request.Update(customAmount: customAmount, internalNote: internalNote, metadata: metadata)
         )
     }
 
     public func delete(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminClaimReturnPreviewResponse {
-        try await self.contract.admin.claims.inbound.items.delete(id: self.id, actionId: self.actionId, MedusaContracts1.Admin.Claims.Inbound.Items.Request.DeleteQuery(fields: fields))
+        try await self.contract.admin.claims.inbound.shippingMethod.delete(
+            id: self.id,
+            actionId: self.actionId,
+            MedusaContracts1.Admin.Claims.Inbound.ShippingMethod.Request.DeleteQuery(fields: fields)
+        )
     }
 }

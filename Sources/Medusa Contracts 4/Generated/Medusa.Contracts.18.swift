@@ -9,135 +9,90 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Medusa_Types
-public import Medusa_Types_1
+public import Medusa_Types_2
 
-extension MedusaContracts4.Admin.Promotions.BuyRules {
+extension MedusaContracts4.Admin.Returns {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Batch: Batch.Interface, Sendable {
+    public struct Receive: Receive.Interface, Sendable {
         public protocol Interface {
+            var confirm: MedusaContracts4.Admin.Returns.Receive.Confirm { get }
             func create(
                 id: String,
-                _ query: MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request.CreateQuery,
-                _ request: MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request.Create
-            ) async throws(Medusa.Failure) -> MedusaContracts4.Admin.Promotions.BuyRules.Batch.Reply.Create
+                _ query: MedusaContracts4.Admin.Returns.Receive.Request.CreateQuery,
+                _ request: MedusaContracts4.Admin.Returns.Receive.Request.Create
+            ) async throws(Medusa.Failure) -> Medusa.AdminOrderReturnResponse
+            func delete(id: String) async throws(Medusa.Failure) -> MedusaContracts4.Admin.Returns.Receive.Reply.Delete
         }
     }
 }
 
-extension MedusaContracts4.Admin.Promotions.BuyRules.Batch: HTTP.Interface {}
+extension MedusaContracts4.Admin.Returns.Receive: HTTP.Interface {}
 
-extension MedusaContracts4.Admin.Promotions.BuyRules.Batch.Create: HTTP.Operation {
+extension MedusaContracts4.Admin.Returns.Receive.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "admin/promotions"
+        "admin/returns"
         \.id
-        "buy-rules/batch"
-        HTTP.Query.form(MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request.CreateQuery.self)
-        HTTP.Body.json(MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request.Create.self)
+        "receive"
+        HTTP.Query.form(MedusaContracts4.Admin.Returns.Receive.Request.CreateQuery.self)
+        HTTP.Body.json(MedusaContracts4.Admin.Returns.Receive.Request.Create.self)
     }
 }
 
-extension MedusaContracts4.Admin.Promotions.BuyRules.Batch {
+extension MedusaContracts4.Admin.Returns.Receive.Delete: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .delete
+        "admin/returns"
+        \.id
+        "receive"
+    }
+}
+
+extension MedusaContracts4.Admin.Returns.Receive {
     public enum Request {}
 }
 
-extension MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request {
+extension MedusaContracts4.Admin.Returns.Receive.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
-        public var promotionType: MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request.CreateQuery.PromotionType?
-        public var applicationMethodType: MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request.CreateQuery.ApplicationMethodType?
-        public var applicationMethodTargetType: MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request.CreateQuery.ApplicationMethodTargetType?
+        public var fields: String?
 
-        public init(
-            promotionType: MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request.CreateQuery.PromotionType? = nil,
-            applicationMethodType: MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request.CreateQuery.ApplicationMethodType? = nil,
-            applicationMethodTargetType: MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request.CreateQuery.ApplicationMethodTargetType? = nil
-        ) {
-            self.promotionType = promotionType
-            self.applicationMethodType = applicationMethodType
-            self.applicationMethodTargetType = applicationMethodTargetType
+        public init(fields: String? = nil) {
+            self.fields = fields
         }
     }
 }
 
-extension MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request {
+extension MedusaContracts4.Admin.Returns.Receive.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var create: [Medusa.AdminCreatePromotionRule]?
-        public var update: [Medusa.AdminUpdatePromotionRule]?
-        public var delete: [String]?
+        public var internalNote: String?
+        public var description: String?
+        public var metadata: JSON?
 
-        public init(create: [Medusa.AdminCreatePromotionRule]? = nil, update: [Medusa.AdminUpdatePromotionRule]? = nil, delete: [String]? = nil) {
-            self.create = create
-            self.update = update
-            self.delete = delete
+        public init(internalNote: String? = nil, description: String? = nil, metadata: JSON? = nil) {
+            self.internalNote = internalNote
+            self.description = description
+            self.metadata = metadata
         }
     }
 }
 
-extension MedusaContracts4.Admin.Promotions.BuyRules.Batch {
+extension MedusaContracts4.Admin.Returns.Receive {
     public enum Reply {}
 }
 
-extension MedusaContracts4.Admin.Promotions.BuyRules.Batch.Reply {
+extension MedusaContracts4.Admin.Returns.Receive.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var created: [Medusa.AdminPromotionRule]
-        public var updated: [Medusa.AdminPromotionRule]
-        public var deleted: MedusaContracts4.Admin.Promotions.BuyRules.Batch.Reply.Create.Deleted
-
-        public init(created: [Medusa.AdminPromotionRule], updated: [Medusa.AdminPromotionRule], deleted: MedusaContracts4.Admin.Promotions.BuyRules.Batch.Reply.Create.Deleted) {
-            self.created = created
-            self.updated = updated
-            self.deleted = deleted
-        }
-    }
-}
-
-extension MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request.CreateQuery.PromotionType {
-    public var description: String { rawValue }
-}
-
-extension MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request.CreateQuery.ApplicationMethodType {
-    public var description: String { rawValue }
-}
-
-extension MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request.CreateQuery.ApplicationMethodTargetType {
-    public var description: String { rawValue }
-}
-
-extension MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request.CreateQuery {
-    public enum PromotionType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case standard
-        case buyget
-    }
-}
-
-extension MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request.CreateQuery {
-    public enum ApplicationMethodType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case fixed
-        case percentage
-    }
-}
-
-extension MedusaContracts4.Admin.Promotions.BuyRules.Batch.Request.CreateQuery {
-    public enum ApplicationMethodTargetType: String, Hashable, Sendable, Form.Coded, CustomStringConvertible {
-        case items
-        case shippingMethods = "shipping_methods"
-        case order
-    }
-}
-
-extension MedusaContracts4.Admin.Promotions.BuyRules.Batch.Reply.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Deleted: Hashable, Sendable, JSON.Coded {
-        public var ids: [String]
+    public struct Delete: Hashable, Sendable, JSON.Coded {
+        public var id: String
         public var object: String
         public var deleted: Bool
 
-        public init(ids: [String], object: String, deleted: Bool) {
-            self.ids = ids
+        public init(id: String, object: String, deleted: Bool) {
+            self.id = id
             self.object = object
             self.deleted = deleted
         }

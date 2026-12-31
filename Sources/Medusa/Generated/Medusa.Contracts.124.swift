@@ -1,49 +1,70 @@
+public import JSON
 public import Medusa_Contracts_4
-public import Medusa_Types
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin {
-    public struct Returns: Sendable {
+    public struct SalesChannels: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
 extension Medusa.Path.Admin {
-    public var returns: Medusa.Path.Admin.Returns { .init(contract: contract) }
+    public var salesChannels: Medusa.Path.Admin.SalesChannels { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.Returns {
+extension Medusa.Path.Admin.SalesChannels {
     public func list(
         fields: String? = nil,
         offset: Double? = nil,
         limit: Double? = nil,
         order: String? = nil,
-        id: MedusaContracts4.Admin.Returns.RequestValues.ListQuery.Id? = nil,
-        status: MedusaContracts4.Admin.Returns.RequestValues.ListQuery.Status? = nil,
-        createdAt: MedusaContracts4.Admin.Returns.RequestValues.ListQuery.CreatedAt? = nil,
-        updatedAt: MedusaContracts4.Admin.Returns.RequestValues.ListQuery.UpdatedAt? = nil,
-        withDeleted: Bool? = nil,
-        orderId: MedusaContracts4.Admin.Returns.RequestValues.ListQuery.OrderId? = nil
-    ) async throws(Medusa.Failure) -> MedusaContracts4.Admin.Returns.Reply.List {
-        try await self.contract.admin.returns.list(
-            MedusaContracts4.Admin.Returns.RequestValues.ListQuery(
+        q: String? = nil,
+        id: MedusaContracts4.Admin.SalesChannels.Request.ListQuery.Id? = nil,
+        name: MedusaContracts4.Admin.SalesChannels.Request.ListQuery.Name? = nil,
+        description: String? = nil,
+        isDisabled: Bool? = nil,
+        createdAt: MedusaContracts4.Admin.SalesChannels.Request.ListQuery.CreatedAt? = nil,
+        updatedAt: MedusaContracts4.Admin.SalesChannels.Request.ListQuery.UpdatedAt? = nil,
+        deletedAt: MedusaContracts4.Admin.SalesChannels.Request.ListQuery.DeletedAt? = nil,
+        locationId: MedusaContracts4.Admin.SalesChannels.Request.ListQuery.LocationId? = nil,
+        publishableKeyId: MedusaContracts4.Admin.SalesChannels.Request.ListQuery.PublishableKeyId? = nil,
+        and: [[String: String]]? = nil,
+        or: [[String: String]]? = nil,
+        withDeleted: Bool? = nil
+    ) async throws(Medusa.Failure) -> MedusaContracts4.Admin.SalesChannels.Reply.List {
+        try await self.contract.admin.salesChannels.list(
+            MedusaContracts4.Admin.SalesChannels.Request.ListQuery(
                 fields: fields,
                 offset: offset,
                 limit: limit,
                 order: order,
+                q: q,
                 id: id,
-                status: status,
+                name: name,
+                description: description,
+                isDisabled: isDisabled,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
-                withDeleted: withDeleted,
-                orderId: orderId
+                deletedAt: deletedAt,
+                locationId: locationId,
+                publishableKeyId: publishableKeyId,
+                and: and,
+                or: or,
+                withDeleted: withDeleted
             )
         )
     }
 
     public func create(
-        _ query: MedusaContracts4.Admin.Returns.RequestValues.CreateQuery,
-        _ request: MedusaContracts4.Admin.Returns.RequestValues.Create
-    ) async throws(Medusa.Failure) -> Medusa.AdminOrderReturnResponse {
-        try await self.contract.admin.returns.create(query, request)
+        name: String,
+        fields: String? = nil,
+        description: String? = nil,
+        isDisabled: Bool? = nil,
+        metadata: JSON? = nil
+    ) async throws(Medusa.Failure) -> Medusa.AdminSalesChannelResponse {
+        try await self.contract.admin.salesChannels.create(
+            MedusaContracts4.Admin.SalesChannels.Request.CreateQuery(fields: fields),
+            MedusaContracts4.Admin.SalesChannels.Request.Create(name: name, description: description, isDisabled: isDisabled, metadata: metadata)
+        )
     }
 }

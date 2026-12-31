@@ -1,4 +1,7 @@
+public import Form
+public import Form_Macros
 public import HTTP
+import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
@@ -6,79 +9,78 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Medusa_Types
-public import Medusa_Types_1
 
-extension MedusaContracts4.Admin.PropertyLabels {
+extension MedusaContracts4.Admin {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Batch: Batch.Interface, Sendable {
+    public struct Search: Search.Interface, Sendable {
         public protocol Interface {
-            func create(_ request: MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create) async throws(Medusa.Failure) -> Medusa.AdminBatchPropertyLabelResponse
+            func get(_ query: MedusaContracts4.Admin.Search.Request.GetQuery) async throws(Medusa.Failure) -> MedusaContracts4.Admin.Search.Reply.Get
         }
     }
 }
 
-extension MedusaContracts4.Admin.PropertyLabels.Batch: HTTP.Interface {}
+extension MedusaContracts4.Admin.Search: HTTP.Interface {}
 
-extension MedusaContracts4.Admin.PropertyLabels.Batch.Create: HTTP.Operation {
+extension MedusaContracts4.Admin.Search.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "admin/property-labels/batch"
-        HTTP.Body.json(MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create.self)
+        .get
+        "admin/search"
+        HTTP.Query.form(MedusaContracts4.Admin.Search.Request.GetQuery.self)
     }
 }
 
-extension MedusaContracts4.Admin.PropertyLabels.Batch {
+extension MedusaContracts4.Admin.Search {
     public enum Request {}
 }
 
-extension MedusaContracts4.Admin.PropertyLabels.Batch.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var create: [MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create.CreateValue]?
-        public var update: [MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create.Update]?
-        public var delete: [String]?
+extension MedusaContracts4.Admin.Search.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
+        public var q: String?
+        public var entity: [String]?
+        public var limit: Double?
+        public var offset: Double?
 
-        public init(
-            create: [MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create.CreateValue]? = nil,
-            update: [MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create.Update]? = nil,
-            delete: [String]? = nil
-        ) {
-            self.create = create
-            self.update = update
-            self.delete = delete
-        }
-    }
-}
-
-extension MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateValue: Hashable, Sendable, JSON.Coded {
-        public var entity: String
-        public var property: String
-        public var label: String
-        public var description: String?
-
-        public init(entity: String, property: String, label: String, description: String? = nil) {
+        public init(q: String? = nil, entity: [String]? = nil, limit: Double? = nil, offset: Double? = nil) {
+            self.q = q
             self.entity = entity
-            self.property = property
-            self.label = label
-            self.description = description
+            self.limit = limit
+            self.offset = offset
         }
     }
 }
 
-extension MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var label: String?
-        public var description: String?
+extension MedusaContracts4.Admin.Search {
+    public enum Reply {}
+}
 
-        public init(id: String, label: String? = nil, description: String? = nil) {
-            self.id = id
-            self.label = label
-            self.description = description
+extension MedusaContracts4.Admin.Search.Reply {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Get: Hashable, Sendable, JSON.Coded {
+        public var results: [MedusaContracts4.Admin.Search.Reply.Get.Results]
+
+        public init(results: [MedusaContracts4.Admin.Search.Reply.Get.Results]) {
+            self.results = results
+        }
+    }
+}
+
+extension MedusaContracts4.Admin.Search.Reply.Get {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Results: Hashable, Sendable, JSON.Coded {
+        public var entity: String
+        public var data: [JSON]
+        public var count: Double
+        public var offset: Double
+        public var limit: Double
+
+        public init(entity: String, data: [JSON], count: Double, offset: Double, limit: Double) {
+            self.entity = entity
+            self.data = data
+            self.count = count
+            self.offset = offset
+            self.limit = limit
         }
     }
 }

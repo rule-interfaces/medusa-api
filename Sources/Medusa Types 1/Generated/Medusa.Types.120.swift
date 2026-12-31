@@ -3,13 +3,15 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminCreateTaxRateRule: Hashable, Sendable, JSON.Coded {
-        public var reference: String
-        public var referenceId: String
+    public struct AdminTaxRateDeleteResponse: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var object: String
+        public var deleted: Bool
 
-        public init(reference: String, referenceId: String) {
-            self.reference = reference
-            self.referenceId = referenceId
+        public init(id: String, object: String, deleted: Bool) {
+            self.id = id
+            self.object = object
+            self.deleted = deleted
         }
     }
 }

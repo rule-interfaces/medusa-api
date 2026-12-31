@@ -1,30 +1,32 @@
+public import JSON
 public import Medusa_Types
 
 extension Medusa.Path.Store.Cart {
-    public struct GiftCards: Sendable {
+    public struct LineItems: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
 extension Medusa.Path.Store.Cart {
-    public var giftCards: Medusa.Path.Store.Cart.GiftCards { .init(contract: contract, id: id) }
+    public var lineItems: Medusa.Path.Store.Cart.LineItems { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Store.Cart.GiftCards {
+extension Medusa.Path.Store.Cart.LineItems {
     public func create(
-        _ query: MedusaContracts.API.Store.Carts.GiftCards.Request.CreateQuery,
-        _ headers: MedusaContracts.API.Store.Carts.GiftCards.Request.CreateHeaders,
-        _ request: MedusaContracts.API.Store.Carts.GiftCards.Request.Create
+        variantId: String,
+        quantity: Double,
+        fields: String? = nil,
+        locale: String? = nil,
+        metadata: JSON? = nil,
+        additionalData: JSON? = nil,
+        xMedusaLocale: String? = nil
     ) async throws(Medusa.Failure) -> Medusa.StoreCartResponse {
-        try await self.contract.store.carts.giftCards.create(id: self.id, query, headers, request)
-    }
-
-    public func delete(
-        _ query: MedusaContracts.API.Store.Carts.GiftCards.Request.DeleteQuery,
-        _ headers: MedusaContracts.API.Store.Carts.GiftCards.Request.DeleteHeaders,
-        _ request: MedusaContracts.API.Store.Carts.GiftCards.Request.Delete
-    ) async throws(Medusa.Failure) -> Medusa.StoreCartResponse {
-        try await self.contract.store.carts.giftCards.delete(id: self.id, query, headers, request)
+        try await self.contract.store.carts.lineItems.create(
+            id: self.id,
+            MedusaContracts.API.Store.Carts.LineItems.Request.CreateQuery(fields: fields, locale: locale),
+            MedusaContracts.API.Store.Carts.LineItems.Request.CreateHeaders(xMedusaLocale: xMedusaLocale),
+            MedusaContracts.API.Store.Carts.LineItems.Request.Create(variantId: variantId, quantity: quantity, metadata: metadata, additionalData: additionalData)
+        )
     }
 }

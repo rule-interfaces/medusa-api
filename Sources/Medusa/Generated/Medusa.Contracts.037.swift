@@ -10,52 +10,53 @@ import IETF_RFC_9110
 public import Interface
 import JSON
 public import Medusa_Types
+public import Medusa_Types_2
 
 extension MedusaContracts.API.Store {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ProductTags: ProductTags.Interface, Sendable {
+    public struct ProductTypes: ProductTypes.Interface, Sendable {
         public protocol Interface {
             func list(
-                _ query: MedusaContracts.API.Store.ProductTags.Request.ListQuery,
-                _ headers: MedusaContracts.API.Store.ProductTags.Request.ListHeaders
-            ) async throws(Medusa.Failure) -> Medusa.StoreProductTagListResponse
+                _ query: MedusaContracts.API.Store.ProductTypes.Request.ListQuery,
+                _ headers: MedusaContracts.API.Store.ProductTypes.Request.ListHeaders
+            ) async throws(Medusa.Failure) -> Medusa.StoreProductTypeListResponse
             func get(
                 id: String,
-                _ query: MedusaContracts.API.Store.ProductTags.Request.GetQuery,
-                _ headers: MedusaContracts.API.Store.ProductTags.Request.GetHeaders
-            ) async throws(Medusa.Failure) -> Medusa.StoreProductTagResponse
+                _ query: MedusaContracts.API.Store.ProductTypes.Request.GetQuery,
+                _ headers: MedusaContracts.API.Store.ProductTypes.Request.GetHeaders
+            ) async throws(Medusa.Failure) -> Medusa.StoreProductTypeResponse
         }
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags: HTTP.Interface {}
+extension MedusaContracts.API.Store.ProductTypes: HTTP.Interface {}
 
-extension MedusaContracts.API.Store.ProductTags.List: HTTP.Operation {
+extension MedusaContracts.API.Store.ProductTypes.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "store/product-tags"
-        HTTP.Query.form(MedusaContracts.API.Store.ProductTags.Request.ListQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.ProductTags.Request.ListHeaders.self)
+        "store/product-types"
+        HTTP.Query.form(MedusaContracts.API.Store.ProductTypes.Request.ListQuery.self)
+        HTTP.Header.record(MedusaContracts.API.Store.ProductTypes.Request.ListHeaders.self)
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Get: HTTP.Operation {
+extension MedusaContracts.API.Store.ProductTypes.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "store/product-tags"
+        "store/product-types"
         \.id
-        HTTP.Query.form(MedusaContracts.API.Store.ProductTags.Request.GetQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.ProductTags.Request.GetHeaders.self)
+        HTTP.Query.form(MedusaContracts.API.Store.ProductTypes.Request.GetQuery.self)
+        HTTP.Header.record(MedusaContracts.API.Store.ProductTypes.Request.GetHeaders.self)
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags {
+extension MedusaContracts.API.Store.ProductTypes {
     public enum Request {}
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request {
+extension MedusaContracts.API.Store.ProductTypes.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var fields: String?
@@ -67,13 +68,13 @@ extension MedusaContracts.API.Store.ProductTags.Request {
         @Named("$or")
         public var or: [[String: String]]?
         public var q: String?
-        public var id: MedusaContracts.API.Store.ProductTags.Request.ListQuery.Id?
-        public var value: MedusaContracts.API.Store.ProductTags.Request.ListQuery.Value?
-        public var createdAt: MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt?
-        public var updatedAt: MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt?
+        public var id: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.Id?
+        public var value: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.Value?
+        public var createdAt: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt?
+        public var updatedAt: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt?
         public var withDeleted: Bool?
         public var locale: String?
-        public var externalId: MedusaContracts.API.Store.ProductTags.Request.ListQuery.ExternalId?
+        public var externalId: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.ExternalId?
 
         @inline(never)
         public init(
@@ -84,13 +85,13 @@ extension MedusaContracts.API.Store.ProductTags.Request {
             and: [[String: String]]? = nil,
             or: [[String: String]]? = nil,
             q: String? = nil,
-            id: MedusaContracts.API.Store.ProductTags.Request.ListQuery.Id? = nil,
-            value: MedusaContracts.API.Store.ProductTags.Request.ListQuery.Value? = nil,
-            createdAt: MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt? = nil,
-            updatedAt: MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt? = nil,
+            id: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.Id? = nil,
+            value: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.Value? = nil,
+            createdAt: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt? = nil,
+            updatedAt: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt? = nil,
             withDeleted: Bool? = nil,
             locale: String? = nil,
-            externalId: MedusaContracts.API.Store.ProductTags.Request.ListQuery.ExternalId? = nil
+            externalId: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.ExternalId? = nil
         ) {
             self.fields = fields
             self.offset = offset
@@ -110,8 +111,8 @@ extension MedusaContracts.API.Store.ProductTags.Request {
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+extension MedusaContracts.API.Store.ProductTypes.Request {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var xMedusaLocale: String?
 
         public init(xMedusaLocale: String? = nil) {
@@ -120,7 +121,7 @@ extension MedusaContracts.API.Store.ProductTags.Request {
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request {
+extension MedusaContracts.API.Store.ProductTypes.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var fields: String?
@@ -133,8 +134,8 @@ extension MedusaContracts.API.Store.ProductTags.Request {
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+extension MedusaContracts.API.Store.ProductTypes.Request {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var xMedusaLocale: String?
 
         public init(xMedusaLocale: String? = nil) {
@@ -143,7 +144,7 @@ extension MedusaContracts.API.Store.ProductTags.Request {
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.Id {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.Id {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -161,7 +162,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.Id {
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.Value {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.Value {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -179,7 +180,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.Value {
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Eq {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Eq {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -197,7 +198,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Eq {
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not.Object.Eq {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Not.Object.Eq {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -215,7 +216,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not.
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not.Object.Not {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Not.Object.Not {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -235,14 +236,14 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not.
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not.Object {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Not.Object {
     public indirect enum Eq: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not.Object {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Not.Object {
     public indirect enum Not: Hashable, Sendable, Form.Coded {
         case text(String)
         case object([String: String])
@@ -250,18 +251,18 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not.
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Not {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
-                if let value = Medusa.read(MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not.Object.fields, node) { return .object(value) }
+                if let value = Medusa.read(MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Not.Object.fields, node) { return .object(value) }
                 if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
                 if let value = Medusa.read(String.fields, node) { return .text(value) }
                 throw .shape(path: [], expected: "one of 3 forms")
             },
             write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
                 switch value {
-                case .object(let value): try MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not.Object.fields.serialize(value, into: &node)
+                case .object(let value): try MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Not.Object.fields.serialize(value, into: &node)
                 case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
                 case .text(let value): try String.fields.serialize(value, into: &node)
                 }
@@ -270,7 +271,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not 
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Not {
     @Form(keys: .snake, arrays: .repeated)
     public struct Object: Hashable, Sendable, Form.Coded {
         @Named("$and")
@@ -278,7 +279,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not 
         @Named("$or")
         public var or: [[String: String]]?
         @Named("$eq")
-        public var eq: MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not.Object.Eq?
+        public var eq: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Not.Object.Eq?
         @Named("$ne")
         public var ne: String?
         @Named("$in")
@@ -286,7 +287,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not 
         @Named("$nin")
         public var nin: [String]?
         @Named("$not")
-        public var not: MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not.Object.Not?
+        public var not: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Not.Object.Not?
         @Named("$gt")
         public var gt: String?
         @Named("$gte")
@@ -315,11 +316,11 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not 
         public init(
             and: [[String: String]]? = nil,
             or: [[String: String]]? = nil,
-            eq: MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not.Object.Eq? = nil,
+            eq: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Not.Object.Eq? = nil,
             ne: String? = nil,
             in: [String]? = nil,
             nin: [String]? = nil,
-            not: MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not.Object.Not? = nil,
+            not: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Not.Object.Not? = nil,
             gt: String? = nil,
             gte: String? = nil,
             lt: String? = nil,
@@ -356,22 +357,22 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not 
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt {
     public indirect enum Eq: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt {
     public indirect enum Not: Hashable, Sendable, Form.Coded {
         case text(String)
-        case object(MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not.Object)
+        case object(MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Not.Object)
         case list([String])
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Eq {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Eq {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -389,7 +390,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Eq {
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not.Object.Eq {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Not.Object.Eq {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -407,7 +408,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not.
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not.Object.Not {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Not.Object.Not {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -427,14 +428,14 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not.
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not.Object {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Not.Object {
     public indirect enum Eq: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not.Object {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Not.Object {
     public indirect enum Not: Hashable, Sendable, Form.Coded {
         case text(String)
         case object([String: String])
@@ -442,18 +443,18 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not.
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Not {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
-                if let value = Medusa.read(MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not.Object.fields, node) { return .object(value) }
+                if let value = Medusa.read(MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Not.Object.fields, node) { return .object(value) }
                 if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
                 if let value = Medusa.read(String.fields, node) { return .text(value) }
                 throw .shape(path: [], expected: "one of 3 forms")
             },
             write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
                 switch value {
-                case .object(let value): try MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not.Object.fields.serialize(value, into: &node)
+                case .object(let value): try MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Not.Object.fields.serialize(value, into: &node)
                 case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
                 case .text(let value): try String.fields.serialize(value, into: &node)
                 }
@@ -462,7 +463,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not 
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Not {
     @Form(keys: .snake, arrays: .repeated)
     public struct Object: Hashable, Sendable, Form.Coded {
         @Named("$and")
@@ -470,7 +471,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not 
         @Named("$or")
         public var or: [[String: String]]?
         @Named("$eq")
-        public var eq: MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not.Object.Eq?
+        public var eq: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Not.Object.Eq?
         @Named("$ne")
         public var ne: String?
         @Named("$in")
@@ -478,7 +479,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not 
         @Named("$nin")
         public var nin: [String]?
         @Named("$not")
-        public var not: MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not.Object.Not?
+        public var not: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Not.Object.Not?
         @Named("$gt")
         public var gt: String?
         @Named("$gte")
@@ -507,11 +508,11 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not 
         public init(
             and: [[String: String]]? = nil,
             or: [[String: String]]? = nil,
-            eq: MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not.Object.Eq? = nil,
+            eq: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Not.Object.Eq? = nil,
             ne: String? = nil,
             in: [String]? = nil,
             nin: [String]? = nil,
-            not: MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not.Object.Not? = nil,
+            not: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Not.Object.Not? = nil,
             gt: String? = nil,
             gte: String? = nil,
             lt: String? = nil,
@@ -548,22 +549,22 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not 
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt {
     public indirect enum Eq: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt {
     public indirect enum Not: Hashable, Sendable, Form.Coded {
         case text(String)
-        case object(MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not.Object)
+        case object(MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Not.Object)
         case list([String])
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.ExternalId {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery.ExternalId {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -581,21 +582,21 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery.ExternalId {
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery {
     public indirect enum Id: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery {
     public indirect enum Value: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery {
     @Form(keys: .snake, arrays: .repeated)
     public struct CreatedAt: Hashable, Sendable, Form.Coded {
         @Named("$and")
@@ -603,7 +604,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery {
         @Named("$or")
         public var or: [[String: String]]?
         @Named("$eq")
-        public var eq: MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Eq?
+        public var eq: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Eq?
         @Named("$ne")
         public var ne: String?
         @Named("$in")
@@ -611,7 +612,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery {
         @Named("$nin")
         public var nin: [String]?
         @Named("$not")
-        public var not: MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not?
+        public var not: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Not?
         @Named("$gt")
         public var gt: String?
         @Named("$gte")
@@ -640,11 +641,11 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery {
         public init(
             and: [[String: String]]? = nil,
             or: [[String: String]]? = nil,
-            eq: MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Eq? = nil,
+            eq: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Eq? = nil,
             ne: String? = nil,
             in: [String]? = nil,
             nin: [String]? = nil,
-            not: MedusaContracts.API.Store.ProductTags.Request.ListQuery.CreatedAt.Not? = nil,
+            not: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.CreatedAt.Not? = nil,
             gt: String? = nil,
             gte: String? = nil,
             lt: String? = nil,
@@ -681,7 +682,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery {
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery {
     @Form(keys: .snake, arrays: .repeated)
     public struct UpdatedAt: Hashable, Sendable, Form.Coded {
         @Named("$and")
@@ -689,7 +690,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery {
         @Named("$or")
         public var or: [[String: String]]?
         @Named("$eq")
-        public var eq: MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Eq?
+        public var eq: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Eq?
         @Named("$ne")
         public var ne: String?
         @Named("$in")
@@ -697,7 +698,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery {
         @Named("$nin")
         public var nin: [String]?
         @Named("$not")
-        public var not: MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not?
+        public var not: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Not?
         @Named("$gt")
         public var gt: String?
         @Named("$gte")
@@ -726,11 +727,11 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery {
         public init(
             and: [[String: String]]? = nil,
             or: [[String: String]]? = nil,
-            eq: MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Eq? = nil,
+            eq: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Eq? = nil,
             ne: String? = nil,
             in: [String]? = nil,
             nin: [String]? = nil,
-            not: MedusaContracts.API.Store.ProductTags.Request.ListQuery.UpdatedAt.Not? = nil,
+            not: MedusaContracts.API.Store.ProductTypes.Request.ListQuery.UpdatedAt.Not? = nil,
             gt: String? = nil,
             gte: String? = nil,
             lt: String? = nil,
@@ -767,14 +768,14 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListQuery {
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListQuery {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListQuery {
     public indirect enum ExternalId: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListHeaders {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListHeaders {
     public static var names: [String] { ["x-medusa-locale"] }
     public static var lists: [String] { [] }
     public static var prefixes: [String] { [] }
@@ -788,7 +789,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListHeaders {
     public var prefixed: [String: [String: String]] { [:] }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.ListHeaders {
+extension MedusaContracts.API.Store.ProductTypes.Request.ListHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("x-medusa-locale")
@@ -800,7 +801,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.ListHeaders {
     }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.GetHeaders {
+extension MedusaContracts.API.Store.ProductTypes.Request.GetHeaders {
     public static var names: [String] { ["x-medusa-locale"] }
     public static var lists: [String] { [] }
     public static var prefixes: [String] { [] }
@@ -814,7 +815,7 @@ extension MedusaContracts.API.Store.ProductTags.Request.GetHeaders {
     public var prefixed: [String: [String: String]] { [:] }
 }
 
-extension MedusaContracts.API.Store.ProductTags.Request.GetHeaders {
+extension MedusaContracts.API.Store.ProductTypes.Request.GetHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("x-medusa-locale")

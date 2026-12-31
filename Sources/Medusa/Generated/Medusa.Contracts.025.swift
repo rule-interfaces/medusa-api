@@ -8,50 +8,59 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-import JSON
+public import JSON
+public import JSON_Macros
 public import Medusa_Types
+public import Medusa_Types_2
 
-extension MedusaContracts.API.Store {
+extension MedusaContracts.API.Store.Orders.Transfer {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Locales: Locales.Interface, Sendable {
+    public struct Accept: Accept.Interface, Sendable {
         public protocol Interface {
-            func get(
-                _ query: MedusaContracts.API.Store.Locales.Request.GetQuery,
-                _ headers: MedusaContracts.API.Store.Locales.Request.GetHeaders
-            ) async throws(Medusa.Failure) -> Medusa.StoreLocaleListResponse
+            func create(
+                id: String,
+                _ query: MedusaContracts.API.Store.Orders.Transfer.Accept.Request.CreateQuery,
+                _ headers: MedusaContracts.API.Store.Orders.Transfer.Accept.Request.CreateHeaders,
+                _ request: MedusaContracts.API.Store.Orders.Transfer.Accept.Request.Create
+            ) async throws(Medusa.Failure) -> Medusa.StoreOrderResponse
         }
     }
 }
 
-extension MedusaContracts.API.Store.Locales: HTTP.Interface {}
+extension MedusaContracts.API.Store.Orders.Transfer.Accept: HTTP.Interface {}
 
-extension MedusaContracts.API.Store.Locales.Get: HTTP.Operation {
+extension MedusaContracts.API.Store.Orders.Transfer.Accept.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "store/locales"
-        HTTP.Query.form(MedusaContracts.API.Store.Locales.Request.GetQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.Locales.Request.GetHeaders.self)
+        .post
+        "store/orders"
+        \.id
+        "transfer/accept"
+        HTTP.Query.form(MedusaContracts.API.Store.Orders.Transfer.Accept.Request.CreateQuery.self)
+        HTTP.Header.record(MedusaContracts.API.Store.Orders.Transfer.Accept.Request.CreateHeaders.self)
+        HTTP.Body.json(MedusaContracts.API.Store.Orders.Transfer.Accept.Request.Create.self)
     }
 }
 
-extension MedusaContracts.API.Store.Locales {
+extension MedusaContracts.API.Store.Orders.Transfer.Accept {
     public enum Request {}
 }
 
-extension MedusaContracts.API.Store.Locales.Request {
+extension MedusaContracts.API.Store.Orders.Transfer.Accept.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
         public var locale: String?
 
-        public init(locale: String? = nil) {
+        public init(fields: String? = nil, locale: String? = nil) {
+            self.fields = fields
             self.locale = locale
         }
     }
 }
 
-extension MedusaContracts.API.Store.Locales.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+extension MedusaContracts.API.Store.Orders.Transfer.Accept.Request {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xMedusaLocale: String?
 
         public init(xMedusaLocale: String? = nil) {
@@ -60,7 +69,18 @@ extension MedusaContracts.API.Store.Locales.Request {
     }
 }
 
-extension MedusaContracts.API.Store.Locales.Request.GetHeaders {
+extension MedusaContracts.API.Store.Orders.Transfer.Accept.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var token: String
+
+        public init(token: String) {
+            self.token = token
+        }
+    }
+}
+
+extension MedusaContracts.API.Store.Orders.Transfer.Accept.Request.CreateHeaders {
     public static var names: [String] { ["x-medusa-locale"] }
     public static var lists: [String] { [] }
     public static var prefixes: [String] { [] }
@@ -74,7 +94,7 @@ extension MedusaContracts.API.Store.Locales.Request.GetHeaders {
     public var prefixed: [String: [String: String]] { [:] }
 }
 
-extension MedusaContracts.API.Store.Locales.Request.GetHeaders {
+extension MedusaContracts.API.Store.Orders.Transfer.Accept.Request.CreateHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("x-medusa-locale")

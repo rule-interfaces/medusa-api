@@ -12,15 +12,3 @@ extension Medusa {
         }
     }
 }
-
-extension Medusa {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct StoreCartResponse: Hashable, Sendable, JSON.Coded {
-        public var cart: Medusa.StoreCart
-
-        @inline(never)
-        public init(cart: Medusa.StoreCart) {
-            self.cart = cart
-        }
-    }
-}

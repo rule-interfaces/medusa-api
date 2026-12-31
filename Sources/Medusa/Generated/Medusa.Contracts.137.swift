@@ -1,44 +1,24 @@
-public import Medusa_Contracts_5
+import Medusa_Contracts_5
 public import Medusa_Types
+public import Medusa_Types_1
+public import Medusa_Types_2
 
-extension Medusa.Path.Admin {
-    public struct Translations: Sendable {
+extension Medusa.Path.Admin.Translations {
+    public struct Batch: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
-extension Medusa.Path.Admin {
-    public var translations: Medusa.Path.Admin.Translations { .init(contract: contract) }
+extension Medusa.Path.Admin.Translations {
+    public var batch: Medusa.Path.Admin.Translations.Batch { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.Translations {
-    public func list(
-        q: String? = nil,
-        referenceId: MedusaContracts5.Admin.Translations.Request.ListQuery.ReferenceId? = nil,
-        reference: String? = nil,
-        localeCode: MedusaContracts5.Admin.Translations.Request.ListQuery.LocaleCode? = nil,
-        limit: Double? = nil,
-        offset: Double? = nil,
-        order: String? = nil,
-        withDeleted: Bool? = nil,
-        fields: String? = nil,
-        and: [[String: String]]? = nil,
-        or: [[String: String]]? = nil
-    ) async throws(Medusa.Failure) -> MedusaContracts5.Admin.Translations.Reply.List {
-        try await self.contract.admin.translations.list(
-            MedusaContracts5.Admin.Translations.Request.ListQuery(
-                q: q,
-                referenceId: referenceId,
-                reference: reference,
-                localeCode: localeCode,
-                limit: limit,
-                offset: offset,
-                order: order,
-                withDeleted: withDeleted,
-                fields: fields,
-                and: and,
-                or: or
-            )
-        )
+extension Medusa.Path.Admin.Translations.Batch {
+    public func create(
+        create: [Medusa.AdminCreateTranslation]? = nil,
+        update: [Medusa.AdminUpdateTranslation]? = nil,
+        delete: [String]? = nil
+    ) async throws(Medusa.Failure) -> Medusa.AdminTranslationsBatchResponse {
+        try await self.contract.admin.translations.batch.create(MedusaContracts5.Admin.Translations.Batch.Request.Create(create: create, update: update, delete: delete))
     }
 }

@@ -1,30 +1,23 @@
 public import Medusa_Types
+public import Medusa_Types_2
 
-extension Medusa.Path.Store.Cart {
-    public struct LineItem: Sendable {
+extension Medusa.Path.Store {
+    public struct Collection: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
-        package let lineId: String
     }
 }
 
-extension Medusa.Path.Store.Cart {
-    public func lineItem(_ lineId: String) -> Medusa.Path.Store.Cart.LineItem { .init(contract: contract, id: id, lineId: lineId) }
+extension Medusa.Path.Store {
+    public func collection(_ id: String) -> Medusa.Path.Store.Collection { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Store.Cart.LineItem {
-    public func update(
-        _ query: MedusaContracts.API.Store.Carts.LineItems.Request.UpdateQuery,
-        _ headers: MedusaContracts.API.Store.Carts.LineItems.Request.UpdateHeaders,
-        _ request: MedusaContracts.API.Store.Carts.LineItems.Request.Update
-    ) async throws(Medusa.Failure) -> Medusa.StoreCartResponse {
-        try await self.contract.store.carts.lineItems.update(id: self.id, lineId: self.lineId, query, headers, request)
-    }
-
-    public func delete(
-        _ query: MedusaContracts.API.Store.Carts.LineItems.Request.DeleteQuery,
-        _ headers: MedusaContracts.API.Store.Carts.LineItems.Request.DeleteHeaders
-    ) async throws(Medusa.Failure) -> MedusaContracts.API.Store.Carts.LineItems.Reply.Delete {
-        try await self.contract.store.carts.lineItems.delete(id: self.id, lineId: self.lineId, query, headers)
+extension Medusa.Path.Store.Collection {
+    public func get(fields: String? = nil, locale: String? = nil, xMedusaLocale: String? = nil) async throws(Medusa.Failure) -> Medusa.StoreCollectionResponse {
+        try await self.contract.store.collections.get(
+            id: self.id,
+            MedusaContracts.API.Store.Collections.Request.GetQuery(fields: fields, locale: locale),
+            MedusaContracts.API.Store.Collections.Request.GetHeaders(xMedusaLocale: xMedusaLocale)
+        )
     }
 }

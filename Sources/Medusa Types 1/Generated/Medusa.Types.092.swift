@@ -3,17 +3,30 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminPropertyLabelListResponse: Hashable, Sendable, JSON.Coded {
-        public var propertyLabels: [Medusa.AdminPropertyLabel]
-        public var count: Double
-        public var offset: Double
-        public var limit: Double
+    public struct AdminBatchPropertyLabelResponse: Hashable, Sendable, JSON.Coded {
+        public var created: [Medusa.AdminPropertyLabel]
+        public var updated: [Medusa.AdminPropertyLabel]
+        public var deleted: [Medusa.AdminBatchPropertyLabelResponse.Deleted]
 
-        public init(propertyLabels: [Medusa.AdminPropertyLabel], count: Double, offset: Double, limit: Double) {
-            self.propertyLabels = propertyLabels
-            self.count = count
-            self.offset = offset
-            self.limit = limit
+        public init(created: [Medusa.AdminPropertyLabel], updated: [Medusa.AdminPropertyLabel], deleted: [Medusa.AdminBatchPropertyLabelResponse.Deleted]) {
+            self.created = created
+            self.updated = updated
+            self.deleted = deleted
+        }
+    }
+}
+
+extension Medusa.AdminBatchPropertyLabelResponse {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Deleted: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var object: String
+        public var deleted: Bool
+
+        public init(id: String, object: String, deleted: Bool) {
+            self.id = id
+            self.object = object
+            self.deleted = deleted
         }
     }
 }

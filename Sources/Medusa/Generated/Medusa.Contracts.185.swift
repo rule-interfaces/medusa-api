@@ -1,23 +1,12 @@
-import Medusa_Contracts_2
 public import Medusa_Types
 
-extension Medusa.Path.Admin {
-    public struct Exchange: Sendable {
+extension Medusa.Path.Admin.Exchange {
+    public struct Inbound: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
-extension Medusa.Path.Admin {
-    public func exchange(_ id: String) -> Medusa.Path.Admin.Exchange { .init(contract: contract, id: id) }
-}
-
 extension Medusa.Path.Admin.Exchange {
-    public func get(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminExchangeResponse {
-        try await self.contract.admin.exchanges.get(id: self.id, MedusaContracts2.Admin.Exchanges.RequestValues.GetQuery(fields: fields))
-    }
-
-    public func cancel(noNotification: Bool? = nil) async throws(Medusa.Failure) -> Medusa.AdminExchangeResponse {
-        try await self.contract.admin.exchanges.cancel(id: self.id, MedusaContracts2.Admin.Exchanges.RequestValues.Cancel(noNotification: noNotification))
-    }
+    public var inbound: Medusa.Path.Admin.Exchange.Inbound { .init(contract: contract, id: id) }
 }

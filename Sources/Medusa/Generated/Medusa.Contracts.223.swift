@@ -1,41 +1,40 @@
+public import JSON
 public import Medusa_Contracts_3
-public import Medusa_Types
+public import Medusa_Types_1
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin.Order {
-    public struct Changes: Sendable {
+    public struct Fulfillments: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
 extension Medusa.Path.Admin.Order {
-    public var changes: Medusa.Path.Admin.Order.Changes { .init(contract: contract, id: id) }
+    public var fulfillments: Medusa.Path.Admin.Order.Fulfillments { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.Order.Changes {
-    public func get(
+extension Medusa.Path.Admin.Order.Fulfillments {
+    public func create(
+        items: [MedusaContracts3.Admin.Orders.Fulfillments.Request.Create.Items],
+        locationId: String,
+        metadata: JSON,
         fields: String? = nil,
-        createdAt: MedusaContracts3.Admin.Orders.Changes.Request.GetQuery.CreatedAt? = nil,
-        updatedAt: MedusaContracts3.Admin.Orders.Changes.Request.GetQuery.UpdatedAt? = nil,
-        deletedAt: MedusaContracts3.Admin.Orders.Changes.Request.GetQuery.DeletedAt? = nil,
-        id: MedusaContracts3.Admin.Orders.Changes.Request.GetQuery.Id? = nil,
-        status: MedusaContracts3.Admin.Orders.Changes.Request.GetQuery.Status? = nil,
-        changeType: MedusaContracts3.Admin.Orders.Changes.Request.GetQuery.ChangeType? = nil,
-        and: [[String: String]]? = nil,
-        or: [[String: String]]? = nil
-    ) async throws(Medusa.Failure) -> Medusa.AdminOrderChangesResponse {
-        try await self.contract.admin.orders.changes.get(
+        version: Double? = nil,
+        noNotification: Bool? = nil,
+        deliveryAddress: Medusa.AdminFulfillmentDeliveryAddress? = nil,
+        additionalData: JSON? = nil
+    ) async throws(Medusa.Failure) -> Medusa.AdminOrderResponse {
+        try await self.contract.admin.orders.fulfillments.create(
             id: self.id,
-            MedusaContracts3.Admin.Orders.Changes.Request.GetQuery(
-                fields: fields,
-                createdAt: createdAt,
-                updatedAt: updatedAt,
-                deletedAt: deletedAt,
-                id: id,
-                status: status,
-                changeType: changeType,
-                and: and,
-                or: or
+            MedusaContracts3.Admin.Orders.Fulfillments.Request.CreateQuery(fields: fields, version: version),
+            MedusaContracts3.Admin.Orders.Fulfillments.Request.Create(
+                items: items,
+                locationId: locationId,
+                metadata: metadata,
+                noNotification: noNotification,
+                deliveryAddress: deliveryAddress,
+                additionalData: additionalData
             )
         )
     }

@@ -1,21 +1,16 @@
 public import Medusa_Types
 
-extension Medusa.Path.Store {
-    public struct StoreCreditAccount: Sendable {
+extension Medusa.Path {
+    public struct AuthProvider: Sendable {
         package let contract: MedusaContracts.API
-        package let id: String
+        package let authProvider: String
     }
 }
 
-extension Medusa.Path.Store {
-    public func storeCreditAccount(_ id: String) -> Medusa.Path.Store.StoreCreditAccount { .init(contract: contract, id: id) }
+extension Medusa.Path {
+    public func authProvider(_ authProvider: String) -> Medusa.Path.AuthProvider { .init(contract: contract, authProvider: authProvider) }
 }
 
-extension Medusa.Path.Store.StoreCreditAccount {
-    public func get(
-        _ query: MedusaContracts.API.Store.StoreCreditAccounts.Request.GetQuery,
-        _ headers: MedusaContracts.API.Store.StoreCreditAccounts.Request.GetHeaders
-    ) async throws(Medusa.Failure) -> Medusa.StoreStoreCreditAccountResponse {
-        try await self.contract.store.storeCreditAccounts.get(id: self.id, query, headers)
-    }
+extension Medusa.Path.AuthProvider {
+    public func user() async throws(Medusa.Failure) { try await self.contract.auth.userAuthProvider(authProvider: self.authProvider) }
 }

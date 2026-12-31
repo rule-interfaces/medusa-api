@@ -1,144 +1,102 @@
-public import Form
-public import Form_Macros
+public import Coder
 public import HTTP
-import HTTP_Router
-import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import IETF_RFC_3339
 import IETF_RFC_9110
 public import Interface
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Medusa_Types
 public import Medusa_Types_1
+public import Medusa_Types_2
 
 extension MedusaContracts4.Admin {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct PropertyLabels: PropertyLabels.Interface, Sendable {
+    public struct SearchIndexes: SearchIndexes.Interface, Sendable {
         public protocol Interface {
-            var batch: MedusaContracts4.Admin.PropertyLabels.Batch { get }
-            func list(_ query: MedusaContracts4.Admin.PropertyLabels.Request.ListQuery) async throws(Medusa.Failure) -> Medusa.AdminPropertyLabelListResponse
-            func create(_ request: MedusaContracts4.Admin.PropertyLabels.Request.Create) async throws(Medusa.Failure) -> Medusa.AdminPropertyLabelResponse
-            func get(id: String) async throws(Medusa.Failure) -> Medusa.AdminPropertyLabelResponse
-            func update(id: String, _ request: MedusaContracts4.Admin.PropertyLabels.Request.Update) async throws(Medusa.Failure) -> Medusa.AdminPropertyLabelResponse
-            func delete(id: String) async throws(Medusa.Failure) -> Medusa.AdminPropertyLabelDeleteResponse
+            func get() async throws(Medusa.Failure) -> Medusa.AdminSearchIndexListResponse
+            func delete(id: String) async throws(Medusa.Failure) -> Medusa.AdminSearchIndexDeleteResponse
+            func reindex(id: String, _ request: MedusaContracts4.Admin.SearchIndexes.Request.Reindex) async throws(Medusa.Failure) -> Medusa.AdminSearchIndexReindexResponse
         }
     }
 }
 
-extension MedusaContracts4.Admin.PropertyLabels: HTTP.Interface {}
+extension MedusaContracts4.Admin.SearchIndexes: HTTP.Interface {}
 
-extension MedusaContracts4.Admin.PropertyLabels.List: HTTP.Operation {
+extension MedusaContracts4.Admin.SearchIndexes.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "admin/property-labels"
-        HTTP.Query.form(MedusaContracts4.Admin.PropertyLabels.Request.ListQuery.self)
+        "admin/search-indexes"
     }
 }
 
-extension MedusaContracts4.Admin.PropertyLabels.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "admin/property-labels"
-        HTTP.Body.json(MedusaContracts4.Admin.PropertyLabels.Request.Create.self)
-    }
-}
-
-extension MedusaContracts4.Admin.PropertyLabels.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "admin/property-labels"
-        \.id
-    }
-}
-
-extension MedusaContracts4.Admin.PropertyLabels.Update: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        HTTP.Segments.Except("admin/property-labels/batch")
-        "admin/property-labels"
-        \.id
-        HTTP.Body.json(MedusaContracts4.Admin.PropertyLabels.Request.Update.self)
-    }
-}
-
-extension MedusaContracts4.Admin.PropertyLabels.Delete: HTTP.Operation {
+extension MedusaContracts4.Admin.SearchIndexes.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "admin/property-labels"
+        "admin/search-indexes"
         \.id
     }
 }
 
-extension MedusaContracts4.Admin.PropertyLabels {
+extension MedusaContracts4.Admin.SearchIndexes.Reindex: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "admin/search-indexes"
+        \.id
+        "reindex"
+        HTTP.Body.json(MedusaContracts4.Admin.SearchIndexes.Request.Reindex.self)
+    }
+}
+
+extension MedusaContracts4.Admin.SearchIndexes {
     public enum Request {}
 }
 
-extension MedusaContracts4.Admin.PropertyLabels.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var entity: String?
-        public var property: String?
-        public var q: String?
-        public var limit: Double?
-        public var offset: Double?
-        public var order: String?
-        public var withDeleted: Bool?
-        public var fields: String?
+extension MedusaContracts4.Admin.SearchIndexes.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Reindex: Hashable, Sendable, JSON.Coded {
+        public var since: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var filters: JSON?
+        public var strategy: MedusaContracts4.Admin.SearchIndexes.Request.Reindex.Strategy?
 
-        public init(
-            entity: String? = nil,
-            property: String? = nil,
-            q: String? = nil,
-            limit: Double? = nil,
-            offset: Double? = nil,
-            order: String? = nil,
-            withDeleted: Bool? = nil,
-            fields: String? = nil
-        ) {
-            self.entity = entity
-            self.property = property
-            self.q = q
-            self.limit = limit
-            self.offset = offset
-            self.order = order
-            self.withDeleted = withDeleted
-            self.fields = fields
+        public init(since: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil, filters: JSON? = nil, strategy: MedusaContracts4.Admin.SearchIndexes.Request.Reindex.Strategy? = nil) {
+            self.since = since
+            self.filters = filters
+            self.strategy = strategy
         }
     }
 }
 
-extension MedusaContracts4.Admin.PropertyLabels.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var entity: String
-        public var property: String
-        public var label: String
-        public var description: String?
+extension MedusaContracts4.Admin.SearchIndexes.Request.Reindex.Strategy {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "swap": .swap
+            case "in_place": .inPlace
+            default: .other(rawValue)
+            }
+    }
 
-        public init(entity: String, property: String, label: String, description: String? = nil) {
-            self.entity = entity
-            self.property = property
-            self.label = label
-            self.description = description
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .swap: "swap"
+        case .inPlace: "in_place"
+        case .other(let value): value
         }
     }
 }
 
-extension MedusaContracts4.Admin.PropertyLabels.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var label: String?
-        public var description: String?
-
-        public init(label: String? = nil, description: String? = nil) {
-            self.label = label
-            self.description = description
-        }
+extension MedusaContracts4.Admin.SearchIndexes.Request.Reindex {
+    public enum Strategy: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case swap
+        case inPlace
+        case other(String)
     }
 }

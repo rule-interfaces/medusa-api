@@ -1,44 +1,40 @@
 public import Medusa_Contracts_3
-public import Medusa_Types
+public import Medusa_Types_1
 
 extension Medusa.Path.Admin {
-    public struct PriceLists: Sendable {
+    public struct PricePreferences: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
 extension Medusa.Path.Admin {
-    public var priceLists: Medusa.Path.Admin.PriceLists { .init(contract: contract) }
+    public var pricePreferences: Medusa.Path.Admin.PricePreferences { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.PriceLists {
+extension Medusa.Path.Admin.PricePreferences {
     public func list(
         fields: String? = nil,
         offset: Double? = nil,
         limit: Double? = nil,
         order: String? = nil,
+        id: MedusaContracts3.Admin.PricePreferences.Request.ListQuery.Id? = nil,
+        attribute: MedusaContracts3.Admin.PricePreferences.Request.ListQuery.Attribute? = nil,
+        value: MedusaContracts3.Admin.PricePreferences.Request.ListQuery.Value? = nil,
         q: String? = nil,
-        id: MedusaContracts3.Admin.PriceLists.Request.ListQuery.Id? = nil,
-        startsAt: MedusaContracts3.Admin.PriceLists.Request.ListQuery.StartsAt? = nil,
-        endsAt: MedusaContracts3.Admin.PriceLists.Request.ListQuery.EndsAt? = nil,
-        status: [MedusaContracts3.Admin.PriceLists.Request.ListQuery.Status]? = nil,
-        rulesCount: [Double]? = nil,
         and: [[String: String]]? = nil,
         or: [[String: String]]? = nil,
         withDeleted: Bool? = nil
-    ) async throws(Medusa.Failure) -> Medusa.AdminPriceListListResponse {
-        try await self.contract.admin.priceLists.list(
-            MedusaContracts3.Admin.PriceLists.Request.ListQuery(
+    ) async throws(Medusa.Failure) -> Medusa.AdminPricePreferenceListResponse {
+        try await self.contract.admin.pricePreferences.list(
+            MedusaContracts3.Admin.PricePreferences.Request.ListQuery(
                 fields: fields,
                 offset: offset,
                 limit: limit,
                 order: order,
-                q: q,
                 id: id,
-                startsAt: startsAt,
-                endsAt: endsAt,
-                status: status,
-                rulesCount: rulesCount,
+                attribute: attribute,
+                value: value,
+                q: q,
                 and: and,
                 or: or,
                 withDeleted: withDeleted
@@ -46,10 +42,10 @@ extension Medusa.Path.Admin.PriceLists {
         )
     }
 
-    public func create(
-        _ query: MedusaContracts3.Admin.PriceLists.Request.CreateQuery,
-        _ request: MedusaContracts3.Admin.PriceLists.Request.Create
-    ) async throws(Medusa.Failure) -> Medusa.AdminPriceListResponse {
-        try await self.contract.admin.priceLists.create(query, request)
+    public func create(attribute: String, value: String, fields: String? = nil, isTaxInclusive: Bool? = nil) async throws(Medusa.Failure) -> Medusa.AdminPricePreferenceResponse {
+        try await self.contract.admin.pricePreferences.create(
+            MedusaContracts3.Admin.PricePreferences.Request.CreateQuery(fields: fields),
+            MedusaContracts3.Admin.PricePreferences.Request.Create(attribute: attribute, value: value, isTaxInclusive: isTaxInclusive)
+        )
     }
 }

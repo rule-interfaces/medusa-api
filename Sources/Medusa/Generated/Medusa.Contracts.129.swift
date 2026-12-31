@@ -1,63 +1,58 @@
+public import JSON
 public import Medusa_Contracts_5
-public import Medusa_Types
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin {
-    public struct ShippingOptions: Sendable {
+    public struct ShippingProfiles: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
 extension Medusa.Path.Admin {
-    public var shippingOptions: Medusa.Path.Admin.ShippingOptions { .init(contract: contract) }
+    public var shippingProfiles: Medusa.Path.Admin.ShippingProfiles { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.ShippingOptions {
+extension Medusa.Path.Admin.ShippingProfiles {
     public func list(
         fields: String? = nil,
         offset: Double? = nil,
         limit: Double? = nil,
         order: String? = nil,
-        id: MedusaContracts5.Admin.ShippingOptions.Request.ListQuery.Id? = nil,
+        id: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.Id? = nil,
         q: String? = nil,
-        serviceZoneId: MedusaContracts5.Admin.ShippingOptions.Request.ListQuery.ServiceZoneId? = nil,
-        shippingProfileId: MedusaContracts5.Admin.ShippingOptions.Request.ListQuery.ShippingProfileId? = nil,
-        providerId: MedusaContracts5.Admin.ShippingOptions.Request.ListQuery.ProviderId? = nil,
-        shippingOptionTypeId: MedusaContracts5.Admin.ShippingOptions.Request.ListQuery.ShippingOptionTypeId? = nil,
-        createdAt: MedusaContracts5.Admin.ShippingOptions.Request.ListQuery.CreatedAt? = nil,
-        updatedAt: MedusaContracts5.Admin.ShippingOptions.Request.ListQuery.UpdatedAt? = nil,
-        deletedAt: MedusaContracts5.Admin.ShippingOptions.Request.ListQuery.DeletedAt? = nil,
-        stockLocationId: MedusaContracts5.Admin.ShippingOptions.Request.ListQuery.StockLocationId? = nil,
-        isReturn: Bool? = nil,
-        adminOnly: Bool? = nil,
+        type: String? = nil,
+        name: String? = nil,
+        createdAt: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.CreatedAt? = nil,
+        updatedAt: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.UpdatedAt? = nil,
+        deletedAt: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.DeletedAt? = nil,
+        and: [[String: String]]? = nil,
+        or: [[String: String]]? = nil,
         withDeleted: Bool? = nil
-    ) async throws(Medusa.Failure) -> MedusaContracts5.Admin.ShippingOptions.Reply.List {
-        try await self.contract.admin.shippingOptions.list(
-            MedusaContracts5.Admin.ShippingOptions.Request.ListQuery(
+    ) async throws(Medusa.Failure) -> MedusaContracts5.Admin.ShippingProfiles.Reply.List {
+        try await self.contract.admin.shippingProfiles.list(
+            MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery(
                 fields: fields,
                 offset: offset,
                 limit: limit,
                 order: order,
                 id: id,
                 q: q,
-                serviceZoneId: serviceZoneId,
-                shippingProfileId: shippingProfileId,
-                providerId: providerId,
-                shippingOptionTypeId: shippingOptionTypeId,
+                type: type,
+                name: name,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 deletedAt: deletedAt,
-                stockLocationId: stockLocationId,
-                isReturn: isReturn,
-                adminOnly: adminOnly,
+                and: and,
+                or: or,
                 withDeleted: withDeleted
             )
         )
     }
 
-    public func create(
-        _ query: MedusaContracts5.Admin.ShippingOptions.Request.CreateQuery,
-        _ request: MedusaContracts5.Admin.ShippingOptions.Request.CreateBody
-    ) async throws(Medusa.Failure) -> Medusa.AdminShippingOptionResponse {
-        try await self.contract.admin.shippingOptions.create(query, request)
+    public func create(name: String, type: String, fields: String? = nil, metadata: JSON? = nil) async throws(Medusa.Failure) -> Medusa.AdminShippingProfileResponse {
+        try await self.contract.admin.shippingProfiles.create(
+            MedusaContracts5.Admin.ShippingProfiles.Request.CreateQuery(fields: fields),
+            MedusaContracts5.Admin.ShippingProfiles.Request.Create(name: name, type: type, metadata: metadata)
+        )
     }
 }

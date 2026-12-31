@@ -1,36 +1,28 @@
-public import Medusa_Contracts_2
+import Medusa_Contracts_2
 public import Medusa_Types
+public import Medusa_Types_1
 
-extension Medusa.Path.Admin.InventoryItem {
-    public struct LocationLevels: Sendable {
+extension Medusa.Path.Admin.InventoryItem.LocationLevels {
+    public struct Batch: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
-extension Medusa.Path.Admin.InventoryItem {
-    public var locationLevels: Medusa.Path.Admin.InventoryItem.LocationLevels { .init(contract: contract, id: id) }
+extension Medusa.Path.Admin.InventoryItem.LocationLevels {
+    public var batch: Medusa.Path.Admin.InventoryItem.LocationLevels.Batch { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.InventoryItem.LocationLevels {
-    public func list(
-        fields: String? = nil,
-        offset: Double? = nil,
-        limit: Double? = nil,
-        order: String? = nil,
-        withDeleted: Bool? = nil,
-        locationId: MedusaContracts2.Admin.InventoryItems.LocationLevels.Request.ListQuery.LocationId? = nil
-    ) async throws(Medusa.Failure) -> MedusaContracts2.Admin.InventoryItems.LocationLevels.Reply.List {
-        try await self.contract.admin.inventoryItems.locationLevels.list(
-            id: self.id,
-            MedusaContracts2.Admin.InventoryItems.LocationLevels.Request.ListQuery(fields: fields, offset: offset, limit: limit, order: order, withDeleted: withDeleted, locationId: locationId)
-        )
-    }
-
+extension Medusa.Path.Admin.InventoryItem.LocationLevels.Batch {
     public func create(
-        _ query: MedusaContracts2.Admin.InventoryItems.LocationLevels.Request.CreateQuery,
-        _ request: MedusaContracts2.Admin.InventoryItems.LocationLevels.Request.Create
-    ) async throws(Medusa.Failure) -> Medusa.AdminInventoryItemResponse {
-        try await self.contract.admin.inventoryItems.locationLevels.create(id: self.id, query, request)
+        create: [Medusa.AdminBatchCreateInventoryItemLocationLevels]? = nil,
+        update: [Medusa.AdminBatchUpdateInventoryItemLocationLevels]? = nil,
+        delete: [String]? = nil,
+        force: Bool? = nil
+    ) async throws(Medusa.Failure) {
+        try await self.contract.admin.inventoryItems.locationLevels.batch.create(
+            id: self.id,
+            MedusaContracts2.Admin.InventoryItems.LocationLevels.Batch.Request.CreateId(create: create, update: update, delete: delete, force: force)
+        )
     }
 }

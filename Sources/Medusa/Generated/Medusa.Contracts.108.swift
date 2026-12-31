@@ -1,21 +1,76 @@
-public import Medusa_Contracts_4
-public import Medusa_Types
+public import Medusa_Contracts_3
+public import Medusa_Types_1
 
 extension Medusa.Path.Admin.Products {
-    public struct Batch: Sendable {
+    public struct Export: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
 extension Medusa.Path.Admin.Products {
-    public var batch: Medusa.Path.Admin.Products.Batch { .init(contract: contract) }
+    public var export: Medusa.Path.Admin.Products.Export { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.Products.Batch {
+extension Medusa.Path.Admin.Products.Export {
     public func create(
-        _ query: MedusaContracts4.Admin.Products.Batch.Request.CreateQuery,
-        _ request: MedusaContracts4.Admin.Products.Batch.Request.Create
-    ) async throws(Medusa.Failure) -> Medusa.AdminBatchProductResponse {
-        try await self.contract.admin.products.batch.create(query, request)
+        fields: String? = nil,
+        tags: MedusaContracts3.Admin.Products.Export.Request.CreateQuery.Tags? = nil,
+        variants: MedusaContracts3.Admin.Products.Export.Request.CreateQuery.Variants? = nil,
+        title: MedusaContracts3.Admin.Products.Export.Request.CreateQuery.Title? = nil,
+        status: [MedusaContracts3.Admin.Products.Export.Request.CreateQuery.Status]? = nil,
+        id: MedusaContracts3.Admin.Products.Export.Request.CreateQuery.Id? = nil,
+        salesChannelId: MedusaContracts3.Admin.Products.Export.Request.CreateQuery.SalesChannelId? = nil,
+        createdAt: MedusaContracts3.Admin.Products.Export.Request.CreateQuery.CreatedAt? = nil,
+        updatedAt: MedusaContracts3.Admin.Products.Export.Request.CreateQuery.UpdatedAt? = nil,
+        handle: MedusaContracts3.Admin.Products.Export.Request.CreateQuery.Handle? = nil,
+        isGiftcard: Bool? = nil,
+        collectionId: MedusaContracts3.Admin.Products.Export.Request.CreateQuery.CollectionId? = nil,
+        typeId: MedusaContracts3.Admin.Products.Export.Request.CreateQuery.TypeId? = nil,
+        deletedAt: MedusaContracts3.Admin.Products.Export.Request.CreateQuery.DeletedAt? = nil,
+        order: String? = nil,
+        q: String? = nil,
+        categoryId: MedusaContracts3.Admin.Products.Export.Request.CreateQuery.CategoryId? = nil,
+        limit: Double? = nil,
+        offset: Double? = nil,
+        withDeleted: Bool? = nil,
+        and: [[String: String]]? = nil,
+        or: [[String: String]]? = nil,
+        priceListId: MedusaContracts3.Admin.Products.Export.Request.CreateQuery.PriceListId? = nil,
+        externalId: MedusaContracts3.Admin.Products.Export.Request.CreateQuery.ExternalId? = nil,
+        tagId: MedusaContracts3.Admin.Products.Export.Request.CreateQuery.TagId? = nil,
+        optionId: MedusaContracts3.Admin.Products.Export.Request.CreateQuery.OptionId? = nil,
+        optionValueId: MedusaContracts3.Admin.Products.Export.Request.CreateQuery.OptionValueId? = nil
+    ) async throws(Medusa.Failure) -> Medusa.AdminExportProductResponse {
+        try await self.contract.admin.products.export.create(
+            MedusaContracts3.Admin.Products.Export.Request.CreateQuery(
+                fields: fields,
+                tags: tags,
+                variants: variants,
+                title: title,
+                status: status,
+                id: id,
+                salesChannelId: salesChannelId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                handle: handle,
+                isGiftcard: isGiftcard,
+                collectionId: collectionId,
+                typeId: typeId,
+                deletedAt: deletedAt,
+                order: order,
+                q: q,
+                categoryId: categoryId,
+                limit: limit,
+                offset: offset,
+                withDeleted: withDeleted,
+                and: and,
+                or: or,
+                priceListId: priceListId,
+                externalId: externalId,
+                tagId: tagId,
+                optionId: optionId,
+                optionValueId: optionValueId
+            )
+        )
     }
 }

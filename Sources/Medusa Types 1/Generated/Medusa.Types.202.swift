@@ -1,42 +1,72 @@
-public import Coder
-public import IETF_RFC_3339
+import Coder_Macros
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AuthMfaChallenge: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var methods: [String]
-        public var authIdentityId: String?
-        public var authProvider: String?
-        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var attempts: Int64?
-        public var maxAttempts: Int64?
-        public var completedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var metadata: JSON?
+    public struct WorkflowExecutionContext: Hashable, Sendable, JSON.Coded {
+        public var compensate: JSON
+        public var errors: [Medusa.WorkflowExecutionContext.Errors]
+        public var data: Medusa.WorkflowExecutionContext.Data?
 
-        public init(
-            id: String,
-            methods: [String],
-            authIdentityId: String? = nil,
-            authProvider: String? = nil,
-            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            attempts: Int64? = nil,
-            maxAttempts: Int64? = nil,
-            completedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            metadata: JSON? = nil
-        ) {
-            self.id = id
-            self.methods = methods
-            self.authIdentityId = authIdentityId
-            self.authProvider = authProvider
-            self.expiresAt = expiresAt
-            self.attempts = attempts
-            self.maxAttempts = maxAttempts
-            self.completedAt = completedAt
-            self.metadata = metadata
+        public init(compensate: JSON, errors: [Medusa.WorkflowExecutionContext.Errors], data: Medusa.WorkflowExecutionContext.Data? = nil) {
+            self.compensate = compensate
+            self.errors = errors
+            self.data = data
+        }
+    }
+}
+
+extension Medusa.WorkflowExecutionContext.Data.Invoke {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Output: Hashable, Sendable, JSON.Coded {
+        public var output: JSON
+        @Named("compensateInput")
+        public var compensateInput: JSON
+
+        public init(output: JSON, compensateInput: JSON) {
+            self.output = output
+            self.compensateInput = compensateInput
+        }
+    }
+}
+
+extension Medusa.WorkflowExecutionContext.Data {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Invoke: Hashable, Sendable, JSON.Coded {
+        public var output: Medusa.WorkflowExecutionContext.Data.Invoke.Output
+
+        public init(output: Medusa.WorkflowExecutionContext.Data.Invoke.Output) {
+            self.output = output
+        }
+    }
+}
+
+extension Medusa.WorkflowExecutionContext {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Data: Hashable, Sendable, JSON.Coded {
+        public var invoke: [String: Medusa.WorkflowExecutionContext.Data.Invoke]
+        public var payload: JSON?
+
+        public init(invoke: [String: Medusa.WorkflowExecutionContext.Data.Invoke], payload: JSON? = nil) {
+            self.invoke = invoke
+            self.payload = payload
+        }
+    }
+}
+
+extension Medusa.WorkflowExecutionContext {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Errors: Hashable, Sendable, JSON.Coded {
+        public var error: JSON
+        public var action: String
+        @Named("handlerType")
+        public var handlerType: String
+
+        public init(error: JSON, action: String, handlerType: String) {
+            self.error = error
+            self.action = action
+            self.handlerType = handlerType
         }
     }
 }

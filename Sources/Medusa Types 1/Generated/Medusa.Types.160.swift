@@ -3,37 +3,21 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminReturnItem: Hashable, Sendable, JSON.Coded {
+    public struct AdminEventSubscriber: Hashable, Sendable, JSON.Coded {
+        public var registered: Bool
+        public var failedCount: Double
         public var id: String
-        public var quantity: Double
-        public var receivedQuantity: Double
-        public var damagedQuantity: Double
-        public var itemId: String
-        public var returnId: String
-        public var reasonId: String?
-        public var note: String?
-        public var metadata: JSON?
+        public var events: [String]
+        public var source: String
+        public var inProcess: Bool
 
-        public init(
-            id: String,
-            quantity: Double,
-            receivedQuantity: Double,
-            damagedQuantity: Double,
-            itemId: String,
-            returnId: String,
-            reasonId: String? = nil,
-            note: String? = nil,
-            metadata: JSON? = nil
-        ) {
+        public init(registered: Bool, failedCount: Double, id: String, events: [String], source: String, inProcess: Bool) {
+            self.registered = registered
+            self.failedCount = failedCount
             self.id = id
-            self.quantity = quantity
-            self.receivedQuantity = receivedQuantity
-            self.damagedQuantity = damagedQuantity
-            self.itemId = itemId
-            self.returnId = returnId
-            self.reasonId = reasonId
-            self.note = note
-            self.metadata = metadata
+            self.events = events
+            self.source = source
+            self.inProcess = inProcess
         }
     }
 }

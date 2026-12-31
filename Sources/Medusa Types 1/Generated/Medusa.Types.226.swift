@@ -3,30 +3,29 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminFailedEventSubscriber: Hashable, Sendable, JSON.Coded {
+    public struct AdminDeliveredEventSubscriber: Hashable, Sendable, JSON.Coded {
+        public var status: Medusa.AdminDeliveredEventSubscriber.Status
+        public var error: Medusa.AdminDeliveredEventSubscriber.Error
         public var id: String
-        public var status: Medusa.AdminFailedEventSubscriber.Status
         public var registered: Bool
         public var source: String
-        public var error: Medusa.AdminFailedEventError
 
-        public init(id: String, status: Medusa.AdminFailedEventSubscriber.Status, registered: Bool, source: String, error: Medusa.AdminFailedEventError) {
-            self.id = id
+        public init(status: Medusa.AdminDeliveredEventSubscriber.Status, error: Medusa.AdminDeliveredEventSubscriber.Error, id: String, registered: Bool, source: String) {
             self.status = status
+            self.error = error
+            self.id = id
             self.registered = registered
             self.source = source
-            self.error = error
         }
     }
 }
 
-extension Medusa.AdminFailedEventSubscriber.Status {
+extension Medusa.AdminDeliveredEventSubscriber.Status {
     public init(rawValue: String) {
         self =
             switch rawValue {
             case "succeeded": .succeeded
             case "failed": .failed
-            case "unfinished": .unfinished
             case "not_run": .notRun
             default: .other(rawValue)
             }
@@ -38,19 +37,30 @@ extension Medusa.AdminFailedEventSubscriber.Status {
         switch self {
         case .succeeded: "succeeded"
         case .failed: "failed"
-        case .unfinished: "unfinished"
         case .notRun: "not_run"
         case .other(let value): value
         }
     }
 }
 
-extension Medusa.AdminFailedEventSubscriber {
+extension Medusa.AdminDeliveredEventSubscriber {
     public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case succeeded
         case failed
-        case unfinished
         case notRun
         case other(String)
+    }
+}
+
+extension Medusa.AdminDeliveredEventSubscriber {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Error: Hashable, Sendable, JSON.Coded {
+        public var stack: String
+        public var message: String
+
+        public init(stack: String, message: String) {
+            self.stack = stack
+            self.message = message
+        }
     }
 }

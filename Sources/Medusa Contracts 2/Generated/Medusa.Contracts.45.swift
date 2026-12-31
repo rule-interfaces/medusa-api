@@ -14,6 +14,7 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Medusa_Types
+public import Medusa_Types_2
 
 extension MedusaContracts2.Admin {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

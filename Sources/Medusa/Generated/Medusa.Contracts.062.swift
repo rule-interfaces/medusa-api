@@ -1,27 +1,18 @@
-public import Medusa_Contracts_2
+import Medusa_Contracts_2
 public import Medusa_Types
+public import Medusa_Types_2
 
-extension Medusa.Path.Admin.Events {
-    public struct Delivered: Sendable {
+extension Medusa.Path.Admin.Events.Delivered {
+    public struct Item: Sendable {
         package let contract: MedusaContracts.API
+        package let id: String
     }
-}
-
-extension Medusa.Path.Admin.Events {
-    public var delivered: Medusa.Path.Admin.Events.Delivered { .init(contract: contract) }
 }
 
 extension Medusa.Path.Admin.Events.Delivered {
-    public func list(
-        limit: Double? = nil,
-        offset: Double? = nil,
-        id: MedusaContracts2.Admin.Events.Delivered.Request.ListQuery.Id? = nil,
-        name: MedusaContracts2.Admin.Events.Delivered.Request.ListQuery.Name? = nil,
-        subscriberId: MedusaContracts2.Admin.Events.Delivered.Request.ListQuery.SubscriberId? = nil,
-        order: String? = nil
-    ) async throws(Medusa.Failure) -> MedusaContracts2.Admin.Events.Delivered.Reply.List {
-        try await self.contract.admin.events.delivered.list(
-            MedusaContracts2.Admin.Events.Delivered.Request.ListQuery(limit: limit, offset: offset, id: id, name: name, subscriberId: subscriberId, order: order)
-        )
-    }
+    public func callAsFunction(_ id: String) -> Medusa.Path.Admin.Events.Delivered.Item { .init(contract: contract, id: id) }
+}
+
+extension Medusa.Path.Admin.Events.Delivered.Item {
+    public func get() async throws(Medusa.Failure) -> Medusa.AdminDeliveredEventResponse { try await self.contract.admin.events.delivered.get(id: self.id) }
 }

@@ -1,8 +1,10 @@
-import Medusa_Contracts_3
+public import JSON
+import Medusa_Contracts_2
 public import Medusa_Types
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin.OrderEdit {
-    public struct Item: Sendable {
+    public struct ShippingMethodStep: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
         package let actionId: String
@@ -10,22 +12,17 @@ extension Medusa.Path.Admin.OrderEdit {
 }
 
 extension Medusa.Path.Admin.OrderEdit {
-    public func item(_ actionId: String) -> Medusa.Path.Admin.OrderEdit.Item { .init(contract: contract, id: id, actionId: actionId) }
+    public func shippingMethod(_ actionId: String) -> Medusa.Path.Admin.OrderEdit.ShippingMethodStep { .init(contract: contract, id: id, actionId: actionId) }
 }
 
-extension Medusa.Path.Admin.OrderEdit.Item {
-    public func update(
-        quantity: Double? = nil,
-        internalNote: String? = nil,
-        unitPrice: Double? = nil,
-        compareAtUnitPrice: Double? = nil
-    ) async throws(Medusa.Failure) -> Medusa.AdminOrderEditPreviewResponse {
-        try await self.contract.admin.orderEdits.items.update(
+extension Medusa.Path.Admin.OrderEdit.ShippingMethodStep {
+    public func update(customAmount: Double? = nil, internalNote: String? = nil, metadata: JSON? = nil) async throws(Medusa.Failure) -> Medusa.AdminOrderEditPreviewResponse {
+        try await self.contract.admin.orderEdits.shippingMethod.update(
             id: self.id,
             actionId: self.actionId,
-            MedusaContracts3.Admin.OrderEdits.Items.Request.Update(quantity: quantity, internalNote: internalNote, unitPrice: unitPrice, compareAtUnitPrice: compareAtUnitPrice)
+            MedusaContracts2.Admin.OrderEdits.ShippingMethod.Request.Update(customAmount: customAmount, internalNote: internalNote, metadata: metadata)
         )
     }
 
-    public func delete() async throws(Medusa.Failure) -> Medusa.AdminOrderEditPreviewResponse { try await self.contract.admin.orderEdits.items.delete(id: self.id, actionId: self.actionId) }
+    public func delete() async throws(Medusa.Failure) -> Medusa.AdminOrderEditPreviewResponse { try await self.contract.admin.orderEdits.shippingMethod.delete(id: self.id, actionId: self.actionId) }
 }

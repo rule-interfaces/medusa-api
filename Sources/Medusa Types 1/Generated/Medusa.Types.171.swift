@@ -6,55 +6,49 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminOrderFulfillment: Hashable, Sendable, JSON.Coded {
+    public struct AdminNotification: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var locationId: String
-        public var packedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var shippedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var deliveredAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var canceledAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var data: JSON
+        public var to: String
+        public var channel: String
+        public var template: String
         public var providerId: String
-        public var shippingOptionId: String
-        public var metadata: JSON
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var requiresShipping: Bool
-        public var createdBy: String
-        public var markedShippedBy: String
+        public var data: JSON?
+        public var triggerType: String?
+        public var resourceId: String?
+        public var resourceType: String?
+        public var receiverId: String?
+        public var originalNotificationId: String?
+        public var externalId: String?
 
         public init(
             id: String,
-            locationId: String,
-            packedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            shippedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            deliveredAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            canceledAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            data: JSON,
+            to: String,
+            channel: String,
+            template: String,
             providerId: String,
-            shippingOptionId: String,
-            metadata: JSON,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            requiresShipping: Bool,
-            createdBy: String,
-            markedShippedBy: String
+            data: JSON? = nil,
+            triggerType: String? = nil,
+            resourceId: String? = nil,
+            resourceType: String? = nil,
+            receiverId: String? = nil,
+            originalNotificationId: String? = nil,
+            externalId: String? = nil
         ) {
             self.id = id
-            self.locationId = locationId
-            self.packedAt = packedAt
-            self.shippedAt = shippedAt
-            self.deliveredAt = deliveredAt
-            self.canceledAt = canceledAt
-            self.data = data
+            self.to = to
+            self.channel = channel
+            self.template = template
             self.providerId = providerId
-            self.shippingOptionId = shippingOptionId
-            self.metadata = metadata
             self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.requiresShipping = requiresShipping
-            self.createdBy = createdBy
-            self.markedShippedBy = markedShippedBy
+            self.data = data
+            self.triggerType = triggerType
+            self.resourceId = resourceId
+            self.resourceType = resourceType
+            self.receiverId = receiverId
+            self.originalNotificationId = originalNotificationId
+            self.externalId = externalId
         }
     }
 }

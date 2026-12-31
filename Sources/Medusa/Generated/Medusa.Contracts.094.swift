@@ -1,51 +1,51 @@
 public import Medusa_Contracts_3
-public import Medusa_Types
+public import Medusa_Types_1
 
-extension Medusa.Path.Admin {
-    public struct Orders: Sendable {
+extension Medusa.Path.Admin.Orders {
+    public struct Export: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
-extension Medusa.Path.Admin {
-    public var orders: Medusa.Path.Admin.Orders { .init(contract: contract) }
+extension Medusa.Path.Admin.Orders {
+    public var export: Medusa.Path.Admin.Orders.Export { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.Orders {
-    public func list(
-        fields: String? = nil,
-        offset: Double? = nil,
-        limit: Double? = nil,
-        order: String? = nil,
-        id: MedusaContracts3.Admin.Orders.Request.ListQuery.Id? = nil,
-        status: MedusaContracts3.Admin.Orders.Request.ListQuery.Status? = nil,
-        and: [[String: String]]? = nil,
-        or: [[String: String]]? = nil,
+extension Medusa.Path.Admin.Orders.Export {
+    public func create(
+        id: MedusaContracts3.Admin.Orders.Export.Request.CreateQuery.Id? = nil,
         salesChannelId: [String]? = nil,
-        regionId: MedusaContracts3.Admin.Orders.Request.ListQuery.RegionId? = nil,
+        regionId: MedusaContracts3.Admin.Orders.Export.Request.CreateQuery.RegionId? = nil,
+        customerId: MedusaContracts3.Admin.Orders.Export.Request.CreateQuery.CustomerId? = nil,
         q: String? = nil,
-        createdAt: MedusaContracts3.Admin.Orders.Request.ListQuery.CreatedAt? = nil,
-        updatedAt: MedusaContracts3.Admin.Orders.Request.ListQuery.UpdatedAt? = nil,
-        customerId: MedusaContracts3.Admin.Orders.Request.ListQuery.CustomerId? = nil,
-        withDeleted: Bool? = nil
-    ) async throws(Medusa.Failure) -> MedusaContracts3.Admin.Orders.Reply.List {
-        try await self.contract.admin.orders.list(
-            MedusaContracts3.Admin.Orders.Request.ListQuery(
-                fields: fields,
-                offset: offset,
-                limit: limit,
-                order: order,
+        createdAt: MedusaContracts3.Admin.Orders.Export.Request.CreateQuery.CreatedAt? = nil,
+        updatedAt: MedusaContracts3.Admin.Orders.Export.Request.CreateQuery.UpdatedAt? = nil,
+        limit: Double? = nil,
+        offset: Double? = nil,
+        order: String? = nil,
+        withDeleted: Bool? = nil,
+        fields: String? = nil,
+        status: MedusaContracts3.Admin.Orders.Export.Request.CreateQuery.Status? = nil,
+        and: [[String: String]]? = nil,
+        or: [[String: String]]? = nil
+    ) async throws(Medusa.Failure) -> Medusa.AdminExportOrderResponse {
+        try await self.contract.admin.orders.export.create(
+            MedusaContracts3.Admin.Orders.Export.Request.CreateQuery(
                 id: id,
-                status: status,
-                and: and,
-                or: or,
                 salesChannelId: salesChannelId,
                 regionId: regionId,
+                customerId: customerId,
                 q: q,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
-                customerId: customerId,
-                withDeleted: withDeleted
+                limit: limit,
+                offset: offset,
+                order: order,
+                withDeleted: withDeleted,
+                fields: fields,
+                status: status,
+                and: and,
+                or: or
             )
         )
     }

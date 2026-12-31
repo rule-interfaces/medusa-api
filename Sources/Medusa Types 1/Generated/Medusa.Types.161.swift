@@ -1,71 +1,42 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BaseOrderTransaction: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var orderId: String
-        public var amount: Double
-        public var currencyCode: String
-        public var reference: Medusa.BaseOrderTransaction.Reference
-        public var referenceId: String
-        public var metadata: JSON
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+    public struct AdminEventQueueSummary: Hashable, Sendable, JSON.Coded {
+        public var states: Medusa.AdminEventQueueSummary.States
+        public var oldestReadyMs: Double
+        public var failed: Double
+        public var failedEventNames: [String]
+        public var deliveredRetentionMinutes: Double
 
-        public init(
-            id: String,
-            orderId: String,
-            amount: Double,
-            currencyCode: String,
-            reference: Medusa.BaseOrderTransaction.Reference,
-            referenceId: String,
-            metadata: JSON,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        ) {
-            self.id = id
-            self.orderId = orderId
-            self.amount = amount
-            self.currencyCode = currencyCode
-            self.reference = reference
-            self.referenceId = referenceId
-            self.metadata = metadata
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
+        public init(states: Medusa.AdminEventQueueSummary.States, oldestReadyMs: Double, failed: Double, failedEventNames: [String], deliveredRetentionMinutes: Double) {
+            self.states = states
+            self.oldestReadyMs = oldestReadyMs
+            self.failed = failed
+            self.failedEventNames = failedEventNames
+            self.deliveredRetentionMinutes = deliveredRetentionMinutes
         }
     }
 }
 
-extension Medusa.BaseOrderTransaction.Reference {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "capture": .capture
-            case "refund": .refund
-            default: .other(rawValue)
-            }
-    }
+extension Medusa.AdminEventQueueSummary {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct States: Hashable, Sendable, JSON.Coded {
+        public var ready: Double
+        public var delivering: Double
+        public var retrying: Double
+        public var scheduled: Double
+        public var blocked: Double
+        public var held: Double
 
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .capture: "capture"
-        case .refund: "refund"
-        case .other(let value): value
+        public init(ready: Double, delivering: Double, retrying: Double, scheduled: Double, blocked: Double, held: Double) {
+            self.ready = ready
+            self.delivering = delivering
+            self.retrying = retrying
+            self.scheduled = scheduled
+            self.blocked = blocked
+            self.held = held
         }
-    }
-}
-
-extension Medusa.BaseOrderTransaction {
-    public enum Reference: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case capture
-        case refund
-        case other(String)
     }
 }

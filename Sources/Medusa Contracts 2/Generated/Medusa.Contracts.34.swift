@@ -14,6 +14,7 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 public import Medusa_Types
 public import Medusa_Types_1
+public import Medusa_Types_2
 
 extension MedusaContracts2.Admin {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])

@@ -1,4 +1,5 @@
 public import Coder
+import Coder_Macros
 public import IETF_RFC_3339
 public import JSON
 import JSON_IETF_RFC_3339
@@ -6,72 +7,57 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminGeoZone: Hashable, Sendable, JSON.Coded {
+    public struct BaseOrderAddress: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var type: Medusa.AdminGeoZone.TypeValue
-        public var countryCode: String
-        public var provinceCode: String
-        public var city: String
-        public var postalExpression: JSON
+        public var metadata: JSON
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var deletedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var customerId: String?
+        public var firstName: String?
+        public var lastName: String?
+        public var phone: String?
+        public var company: String?
+        @Named("address_1")
+        public var address1: String?
+        @Named("address_2")
+        public var address2: String?
+        public var city: String?
+        public var countryCode: String?
+        public var province: String?
+        public var postalCode: String?
 
         public init(
             id: String,
-            type: Medusa.AdminGeoZone.TypeValue,
-            countryCode: String,
-            provinceCode: String,
-            city: String,
-            postalExpression: JSON,
+            metadata: JSON,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            deletedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+            customerId: String? = nil,
+            firstName: String? = nil,
+            lastName: String? = nil,
+            phone: String? = nil,
+            company: String? = nil,
+            address1: String? = nil,
+            address2: String? = nil,
+            city: String? = nil,
+            countryCode: String? = nil,
+            province: String? = nil,
+            postalCode: String? = nil
         ) {
             self.id = id
-            self.type = type
-            self.countryCode = countryCode
-            self.provinceCode = provinceCode
-            self.city = city
-            self.postalExpression = postalExpression
+            self.metadata = metadata
             self.createdAt = createdAt
             self.updatedAt = updatedAt
-            self.deletedAt = deletedAt
+            self.customerId = customerId
+            self.firstName = firstName
+            self.lastName = lastName
+            self.phone = phone
+            self.company = company
+            self.address1 = address1
+            self.address2 = address2
+            self.city = city
+            self.countryCode = countryCode
+            self.province = province
+            self.postalCode = postalCode
         }
-    }
-}
-
-extension Medusa.AdminGeoZone.TypeValue {
-    public init(rawValue: String) {
-        self =
-            switch rawValue {
-            case "country": .country
-            case "province": .province
-            case "city": .city
-            case "zip": .zip
-            default: .other(rawValue)
-            }
-    }
-
-    public var rawValue: String { description }
-
-    public var description: String {
-        switch self {
-        case .country: "country"
-        case .province: "province"
-        case .city: "city"
-        case .zip: "zip"
-        case .other(let value): value
-        }
-    }
-}
-
-extension Medusa.AdminGeoZone {
-    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case country
-        case province
-        case city
-        case zip
-        case other(String)
     }
 }

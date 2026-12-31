@@ -1,5 +1,4 @@
 public import Medusa_Contracts_2
-public import Medusa_Types
 public import Medusa_Types_1
 
 extension Medusa.Path.Admin.InventoryItems {

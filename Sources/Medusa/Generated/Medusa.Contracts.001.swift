@@ -35,7 +35,7 @@ extension MedusaContracts.API {
             var modules: MedusaContracts2.Admin.Modules { get }
             var notifications: MedusaContracts2.Admin.Notifications { get }
             var orderChanges: MedusaContracts2.Admin.OrderChanges { get }
-            var orderEdits: MedusaContracts3.Admin.OrderEdits { get }
+            var orderEdits: MedusaContracts2.Admin.OrderEdits { get }
             var orders: MedusaContracts3.Admin.Orders { get }
             var paymentCollections: MedusaContracts3.Admin.PaymentCollections { get }
             var payments: MedusaContracts3.Admin.Payments { get }
@@ -47,7 +47,7 @@ extension MedusaContracts.API {
             var productTags: MedusaContracts3.Admin.ProductTags { get }
             var productTypes: MedusaContracts3.Admin.ProductTypes { get }
             var productVariants: MedusaContracts3.Admin.ProductVariants { get }
-            var products: MedusaContracts4.Admin.Products { get }
+            var products: MedusaContracts3.Admin.Products { get }
             var promotions: MedusaContracts4.Admin.Promotions { get }
             var propertyLabels: MedusaContracts4.Admin.PropertyLabels { get }
             var refundReasons: MedusaContracts4.Admin.RefundReasons { get }
@@ -55,11 +55,11 @@ extension MedusaContracts.API {
             var reservations: MedusaContracts4.Admin.Reservations { get }
             var returnReasons: MedusaContracts4.Admin.ReturnReasons { get }
             var returns: MedusaContracts4.Admin.Returns { get }
-            var salesChannels: MedusaContracts5.Admin.SalesChannels { get }
-            var search: MedusaContracts5.Admin.Search { get }
-            var searchIndexes: MedusaContracts5.Admin.SearchIndexes { get }
-            var shippingOptionTypes: MedusaContracts5.Admin.ShippingOptionTypes { get }
-            var shippingOptions: MedusaContracts5.Admin.ShippingOptions { get }
+            var salesChannels: MedusaContracts4.Admin.SalesChannels { get }
+            var search: MedusaContracts4.Admin.Search { get }
+            var searchIndexes: MedusaContracts4.Admin.SearchIndexes { get }
+            var shippingOptionTypes: MedusaContracts4.Admin.ShippingOptionTypes { get }
+            var shippingOptions: MedusaContracts4.Admin.ShippingOptions { get }
             var shippingProfiles: MedusaContracts5.Admin.ShippingProfiles { get }
             var stockLocations: MedusaContracts5.Admin.StockLocations { get }
             var storeCreditAccounts: MedusaContracts5.Admin.StoreCreditAccounts { get }
@@ -175,7 +175,7 @@ extension MedusaContracts.API.Admin {
 }
 
 extension MedusaContracts.API.Admin {
-    public typealias OrderEdits = MedusaContracts3.Admin.OrderEdits
+    public typealias OrderEdits = MedusaContracts2.Admin.OrderEdits
 }
 
 extension MedusaContracts.API.Admin {
@@ -223,7 +223,7 @@ extension MedusaContracts.API.Admin {
 }
 
 extension MedusaContracts.API.Admin {
-    public typealias Products = MedusaContracts4.Admin.Products
+    public typealias Products = MedusaContracts3.Admin.Products
 }
 
 extension MedusaContracts.API.Admin {
@@ -255,23 +255,23 @@ extension MedusaContracts.API.Admin {
 }
 
 extension MedusaContracts.API.Admin {
-    public typealias SalesChannels = MedusaContracts5.Admin.SalesChannels
+    public typealias SalesChannels = MedusaContracts4.Admin.SalesChannels
 }
 
 extension MedusaContracts.API.Admin {
-    public typealias Search = MedusaContracts5.Admin.Search
+    public typealias Search = MedusaContracts4.Admin.Search
 }
 
 extension MedusaContracts.API.Admin {
-    public typealias SearchIndexes = MedusaContracts5.Admin.SearchIndexes
+    public typealias SearchIndexes = MedusaContracts4.Admin.SearchIndexes
 }
 
 extension MedusaContracts.API.Admin {
-    public typealias ShippingOptionTypes = MedusaContracts5.Admin.ShippingOptionTypes
+    public typealias ShippingOptionTypes = MedusaContracts4.Admin.ShippingOptionTypes
 }
 
 extension MedusaContracts.API.Admin {
-    public typealias ShippingOptions = MedusaContracts5.Admin.ShippingOptions
+    public typealias ShippingOptions = MedusaContracts4.Admin.ShippingOptions
 }
 
 extension MedusaContracts.API.Admin {

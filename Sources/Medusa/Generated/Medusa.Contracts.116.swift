@@ -1,29 +1,42 @@
 public import Medusa_Contracts_4
-public import Medusa_Types
 
 extension Medusa.Path.Admin.Promotions {
-    public struct RuleAttributeOption: Sendable {
+    public struct RuleAttribute: Sendable {
         package let contract: MedusaContracts.API
         package let ruleType: String
+        package let ruleAttributeId: String
     }
 }
 
 extension Medusa.Path.Admin.Promotions {
-    public func ruleAttributeOption(_ ruleType: String) -> Medusa.Path.Admin.Promotions.RuleAttributeOption { .init(contract: contract, ruleType: ruleType) }
+    public func ruleAttribute(_ ruleType: String, _ ruleAttributeId: String) -> Medusa.Path.Admin.Promotions.RuleAttribute {
+        .init(contract: contract, ruleType: ruleType, ruleAttributeId: ruleAttributeId)
+    }
 }
 
-extension Medusa.Path.Admin.Promotions.RuleAttributeOption {
-    public func get(
-        promotionType: MedusaContracts4.Admin.Promotions.RuleAttributeOptions.Request.GetQuery.PromotionType? = nil,
-        applicationMethodType: MedusaContracts4.Admin.Promotions.RuleAttributeOptions.Request.GetQuery.ApplicationMethodType? = nil,
-        applicationMethodTargetType: MedusaContracts4.Admin.Promotions.RuleAttributeOptions.Request.GetQuery.ApplicationMethodTargetType? = nil
-    ) async throws(Medusa.Failure) -> MedusaContracts4.Admin.Promotions.RuleAttributeOptions.Reply.Get {
-        try await self.contract.admin.promotions.ruleAttributeOptions.get(
+extension Medusa.Path.Admin.Promotions.RuleAttribute {
+    public func list(
+        offset: Double? = nil,
+        limit: Double? = nil,
+        order: String? = nil,
+        withDeleted: Bool? = nil,
+        applicationMethodTargetType: String? = nil,
+        q: String? = nil,
+        value: MedusaContracts4.Admin.Promotions.RuleValueOptions.Request.ListQuery.Value? = nil,
+        fields: String? = nil
+    ) async throws(Medusa.Failure) -> MedusaContracts4.Admin.Promotions.RuleValueOptions.Reply.List {
+        try await self.contract.admin.promotions.ruleValueOptions.list(
             ruleType: self.ruleType,
-            MedusaContracts4.Admin.Promotions.RuleAttributeOptions.Request.GetQuery(
-                promotionType: promotionType,
-                applicationMethodType: applicationMethodType,
-                applicationMethodTargetType: applicationMethodTargetType
+            ruleAttributeId: self.ruleAttributeId,
+            MedusaContracts4.Admin.Promotions.RuleValueOptions.Request.ListQuery(
+                offset: offset,
+                limit: limit,
+                order: order,
+                withDeleted: withDeleted,
+                applicationMethodTargetType: applicationMethodTargetType,
+                q: q,
+                value: value,
+                fields: fields
             )
         )
     }

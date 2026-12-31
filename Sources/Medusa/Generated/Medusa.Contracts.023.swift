@@ -1,55 +1,43 @@
-public import Coder
 import Coder_Macros
-public import Email
-import Email_Form
-import Email_JSON
 public import Form
 public import Form_Macros
 public import HTTP
 public import HTTP_Router
 public import HTTP_Router_Form
 public import HTTP_Router_Interface
-public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
 public import Medusa_Types
 
 extension MedusaContracts.API.Store {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Customers: Customers.Interface, Sendable {
+    public struct GiftCards: GiftCards.Interface, Sendable {
         public protocol Interface {
-            var me: MedusaContracts.API.Store.Customers.Me { get }
-            func create(
-                _ query: MedusaContracts.API.Store.Customers.Request.CreateQuery,
-                _ headers: MedusaContracts.API.Store.Customers.Request.CreateHeaders,
-                _ request: MedusaContracts.API.Store.Customers.Request.Create
-            ) async throws(Medusa.Failure) -> Medusa.StoreCustomerResponse
+            func get(idOrCode: String, _ query: MedusaContracts.API.Store.GiftCards.Request.GetQuery, _ headers: MedusaContracts.API.Store.GiftCards.Request.GetHeaders) async throws(Medusa.Failure)
         }
     }
 }
 
-extension MedusaContracts.API.Store.Customers: HTTP.Interface {}
+extension MedusaContracts.API.Store.GiftCards: HTTP.Interface {}
 
-extension MedusaContracts.API.Store.Customers.Create: HTTP.Operation {
+extension MedusaContracts.API.Store.GiftCards.Get: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "store/customers"
-        HTTP.Query.form(MedusaContracts.API.Store.Customers.Request.CreateQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.Customers.Request.CreateHeaders.self)
-        HTTP.Body.json(MedusaContracts.API.Store.Customers.Request.Create.self)
+        .get
+        "store/gift-cards"
+        \.idOrCode
+        HTTP.Query.form(MedusaContracts.API.Store.GiftCards.Request.GetQuery.self)
+        HTTP.Header.record(MedusaContracts.API.Store.GiftCards.Request.GetHeaders.self)
     }
 }
 
-extension MedusaContracts.API.Store.Customers {
+extension MedusaContracts.API.Store.GiftCards {
     public enum Request {}
 }
 
-extension MedusaContracts.API.Store.Customers.Request {
+extension MedusaContracts.API.Store.GiftCards.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+    public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var fields: String?
         public var locale: String?
 
@@ -60,8 +48,8 @@ extension MedusaContracts.API.Store.Customers.Request {
     }
 }
 
-extension MedusaContracts.API.Store.Customers.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+extension MedusaContracts.API.Store.GiftCards.Request {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var xMedusaLocale: String?
 
         public init(xMedusaLocale: String? = nil) {
@@ -70,28 +58,7 @@ extension MedusaContracts.API.Store.Customers.Request {
     }
 }
 
-extension MedusaContracts.API.Store.Customers.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var email: Coder::Coder.Text<Email::Email.Address>?
-        public var companyName: String?
-        public var firstName: String?
-        public var lastName: String?
-        public var phone: String?
-        public var metadata: JSON?
-
-        public init(email: Coder::Coder.Text<Email::Email.Address>? = nil, companyName: String? = nil, firstName: String? = nil, lastName: String? = nil, phone: String? = nil, metadata: JSON? = nil) {
-            self.email = email
-            self.companyName = companyName
-            self.firstName = firstName
-            self.lastName = lastName
-            self.phone = phone
-            self.metadata = metadata
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Customers.Request.CreateHeaders {
+extension MedusaContracts.API.Store.GiftCards.Request.GetHeaders {
     public static var names: [String] { ["x-medusa-locale"] }
     public static var lists: [String] { [] }
     public static var prefixes: [String] { [] }
@@ -105,7 +72,7 @@ extension MedusaContracts.API.Store.Customers.Request.CreateHeaders {
     public var prefixed: [String: [String: String]] { [:] }
 }
 
-extension MedusaContracts.API.Store.Customers.Request.CreateHeaders {
+extension MedusaContracts.API.Store.GiftCards.Request.GetHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("x-medusa-locale")

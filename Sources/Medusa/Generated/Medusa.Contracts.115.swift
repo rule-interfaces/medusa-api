@@ -1,21 +1,29 @@
-public import Medusa_Types
+public import Medusa_Contracts_4
 
 extension Medusa.Path.Admin.Promotions {
-    public struct RuleAttributeOptions: Sendable {
+    public struct RuleAttributeOption: Sendable {
         package let contract: MedusaContracts.API
+        package let ruleType: String
     }
 }
 
 extension Medusa.Path.Admin.Promotions {
-    public var ruleAttributeOptions: Medusa.Path.Admin.Promotions.RuleAttributeOptions { .init(contract: contract) }
+    public func ruleAttributeOption(_ ruleType: String) -> Medusa.Path.Admin.Promotions.RuleAttributeOption { .init(contract: contract, ruleType: ruleType) }
 }
 
-extension Medusa.Path.Admin.Promotions {
-    public struct RuleValueOptions: Sendable {
-        package let contract: MedusaContracts.API
+extension Medusa.Path.Admin.Promotions.RuleAttributeOption {
+    public func get(
+        promotionType: MedusaContracts4.Admin.Promotions.RuleAttributeOptions.Request.GetQuery.PromotionType? = nil,
+        applicationMethodType: MedusaContracts4.Admin.Promotions.RuleAttributeOptions.Request.GetQuery.ApplicationMethodType? = nil,
+        applicationMethodTargetType: MedusaContracts4.Admin.Promotions.RuleAttributeOptions.Request.GetQuery.ApplicationMethodTargetType? = nil
+    ) async throws(Medusa.Failure) -> MedusaContracts4.Admin.Promotions.RuleAttributeOptions.Reply.Get {
+        try await self.contract.admin.promotions.ruleAttributeOptions.get(
+            ruleType: self.ruleType,
+            MedusaContracts4.Admin.Promotions.RuleAttributeOptions.Request.GetQuery(
+                promotionType: promotionType,
+                applicationMethodType: applicationMethodType,
+                applicationMethodTargetType: applicationMethodTargetType
+            )
+        )
     }
-}
-
-extension Medusa.Path.Admin.Promotions {
-    public var ruleValueOptions: Medusa.Path.Admin.Promotions.RuleValueOptions { .init(contract: contract) }
 }

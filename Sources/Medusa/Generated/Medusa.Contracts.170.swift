@@ -1,57 +1,68 @@
+public import JSON
 public import Medusa_Contracts_1
-public import Medusa_Types
+public import Medusa_Types_1
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin.Customer {
-    public struct Addresses: Sendable {
+    public struct Address: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
+        package let addressId: String
     }
 }
 
 extension Medusa.Path.Admin.Customer {
-    public var addresses: Medusa.Path.Admin.Customer.Addresses { .init(contract: contract, id: id) }
+    public func address(_ addressId: String) -> Medusa.Path.Admin.Customer.Address { .init(contract: contract, id: id, addressId: addressId) }
 }
 
-extension Medusa.Path.Admin.Customer.Addresses {
-    public func list(
+extension Medusa.Path.Admin.Customer.Address {
+    public func get(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminCustomerAddressResponse {
+        try await self.contract.admin.customers.addresses.get(id: self.id, addressId: self.addressId, MedusaContracts1.Admin.Customers.Addresses.Request.GetQuery(fields: fields))
+    }
+
+    public func update(
+        addressName: String,
+        company: String,
+        firstName: String,
+        lastName: String,
+        address1: String,
+        address2: String,
+        city: String,
+        countryCode: String,
+        province: String,
+        postalCode: String,
+        phone: String,
+        metadata: JSON,
         fields: String? = nil,
-        offset: Double? = nil,
-        limit: Double? = nil,
-        order: String? = nil,
-        q: String? = nil,
-        company: MedusaContracts1.Admin.Customers.Addresses.Request.ListQuery.Company? = nil,
-        city: MedusaContracts1.Admin.Customers.Addresses.Request.ListQuery.City? = nil,
-        countryCode: MedusaContracts1.Admin.Customers.Addresses.Request.ListQuery.CountryCode? = nil,
-        province: MedusaContracts1.Admin.Customers.Addresses.Request.ListQuery.Province? = nil,
-        postalCode: MedusaContracts1.Admin.Customers.Addresses.Request.ListQuery.PostalCode? = nil,
-        and: [[String: String]]? = nil,
-        or: [[String: String]]? = nil,
-        withDeleted: Bool? = nil
-    ) async throws(Medusa.Failure) -> MedusaContracts1.Admin.Customers.Addresses.Reply.List {
-        try await self.contract.admin.customers.addresses.list(
+        isDefaultShipping: Bool? = nil,
+        isDefaultBilling: Bool? = nil,
+        additionalData: JSON? = nil
+    ) async throws(Medusa.Failure) -> Medusa.AdminCustomerResponse {
+        try await self.contract.admin.customers.addresses.update(
             id: self.id,
-            MedusaContracts1.Admin.Customers.Addresses.Request.ListQuery(
-                fields: fields,
-                offset: offset,
-                limit: limit,
-                order: order,
-                q: q,
+            addressId: self.addressId,
+            MedusaContracts1.Admin.Customers.Addresses.Request.UpdateQuery(fields: fields),
+            MedusaContracts1.Admin.Customers.Addresses.Request.Update(
+                addressName: addressName,
                 company: company,
+                firstName: firstName,
+                lastName: lastName,
+                address1: address1,
+                address2: address2,
                 city: city,
                 countryCode: countryCode,
                 province: province,
                 postalCode: postalCode,
-                and: and,
-                or: or,
-                withDeleted: withDeleted
+                phone: phone,
+                metadata: metadata,
+                isDefaultShipping: isDefaultShipping,
+                isDefaultBilling: isDefaultBilling,
+                additionalData: additionalData
             )
         )
     }
 
-    public func create(
-        _ query: MedusaContracts1.Admin.Customers.Addresses.Request.CreateQuery,
-        _ request: MedusaContracts1.Admin.Customers.Addresses.Request.Create
-    ) async throws(Medusa.Failure) -> Medusa.AdminCustomerResponse {
-        try await self.contract.admin.customers.addresses.create(id: self.id, query, request)
+    public func delete(fields: String? = nil) async throws(Medusa.Failure) -> MedusaContracts1.Admin.Customers.Addresses.Reply.Delete {
+        try await self.contract.admin.customers.addresses.delete(id: self.id, addressId: self.addressId, MedusaContracts1.Admin.Customers.Addresses.Request.DeleteQuery(fields: fields))
     }
 }

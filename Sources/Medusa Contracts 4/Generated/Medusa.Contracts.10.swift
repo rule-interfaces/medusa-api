@@ -8,50 +8,77 @@ public import JSON_Macros
 public import Medusa_Types
 public import Medusa_Types_1
 
-extension MedusaContracts4.Admin.Products.Variants.InventoryItems {
+extension MedusaContracts4.Admin.PropertyLabels {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Batch: Batch.Interface, Sendable {
         public protocol Interface {
-            func create(
-                id: String,
-                _ request: MedusaContracts4.Admin.Products.Variants.InventoryItems.Batch.Request.Create
-            ) async throws(Medusa.Failure) -> Medusa.AdminProductVariantInventoryBatchResponse
+            func create(_ request: MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create) async throws(Medusa.Failure) -> Medusa.AdminBatchPropertyLabelResponse
         }
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.InventoryItems.Batch: HTTP.Interface {}
+extension MedusaContracts4.Admin.PropertyLabels.Batch: HTTP.Interface {}
 
-extension MedusaContracts4.Admin.Products.Variants.InventoryItems.Batch.Create: HTTP.Operation {
+extension MedusaContracts4.Admin.PropertyLabels.Batch.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "admin/products"
-        \.id
-        "variants/inventory-items/batch"
-        HTTP.Body.json(MedusaContracts4.Admin.Products.Variants.InventoryItems.Batch.Request.Create.self)
+        "admin/property-labels/batch"
+        HTTP.Body.json(MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create.self)
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.InventoryItems.Batch {
+extension MedusaContracts4.Admin.PropertyLabels.Batch {
     public enum Request {}
 }
 
-extension MedusaContracts4.Admin.Products.Variants.InventoryItems.Batch.Request {
+extension MedusaContracts4.Admin.PropertyLabels.Batch.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var create: [Medusa.AdminBatchCreateVariantInventoryItem]?
-        public var update: [Medusa.AdminBatchUpdateVariantInventoryItem]?
-        public var delete: [Medusa.AdminBatchDeleteVariantInventoryItem]?
+        public var create: [MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create.CreateValue]?
+        public var update: [MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create.Update]?
+        public var delete: [String]?
 
         public init(
-            create: [Medusa.AdminBatchCreateVariantInventoryItem]? = nil,
-            update: [Medusa.AdminBatchUpdateVariantInventoryItem]? = nil,
-            delete: [Medusa.AdminBatchDeleteVariantInventoryItem]? = nil
+            create: [MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create.CreateValue]? = nil,
+            update: [MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create.Update]? = nil,
+            delete: [String]? = nil
         ) {
             self.create = create
             self.update = update
             self.delete = delete
+        }
+    }
+}
+
+extension MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct CreateValue: Hashable, Sendable, JSON.Coded {
+        public var entity: String
+        public var property: String
+        public var label: String
+        public var description: String?
+
+        public init(entity: String, property: String, label: String, description: String? = nil) {
+            self.entity = entity
+            self.property = property
+            self.label = label
+            self.description = description
+        }
+    }
+}
+
+extension MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var label: String?
+        public var description: String?
+
+        public init(id: String, label: String? = nil, description: String? = nil) {
+            self.id = id
+            self.label = label
+            self.description = description
         }
     }
 }

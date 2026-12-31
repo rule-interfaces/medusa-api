@@ -1,20 +1,22 @@
 public import Medusa_Types
+public import Medusa_Types_2
 
 extension Medusa.Path.Store {
-    public struct Orders: Sendable {
+    public struct PaymentCollections: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
 extension Medusa.Path.Store {
-    public var orders: Medusa.Path.Store.Orders { .init(contract: contract) }
+    public var paymentCollections: Medusa.Path.Store.PaymentCollections { .init(contract: contract) }
 }
 
-extension Medusa.Path.Store.Orders {
-    public func list(
-        _ query: MedusaContracts.API.Store.Orders.Request.ListQuery,
-        _ headers: MedusaContracts.API.Store.Orders.Request.ListHeaders
-    ) async throws(Medusa.Failure) -> MedusaContracts.API.Store.Orders.Reply.List {
-        try await self.contract.store.orders.list(query, headers)
+extension Medusa.Path.Store.PaymentCollections {
+    public func create(cartId: String, fields: String? = nil, locale: String? = nil, xMedusaLocale: String? = nil) async throws(Medusa.Failure) -> Medusa.StorePaymentCollectionResponse {
+        try await self.contract.store.paymentCollections.create(
+            MedusaContracts.API.Store.PaymentCollections.Request.CreateQuery(fields: fields, locale: locale),
+            MedusaContracts.API.Store.PaymentCollections.Request.CreateHeaders(xMedusaLocale: xMedusaLocale),
+            MedusaContracts.API.Store.PaymentCollections.Request.Create(cartId: cartId)
+        )
     }
 }

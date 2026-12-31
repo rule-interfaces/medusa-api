@@ -1,36 +1,54 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BaseProductImage: Hashable, Sendable, JSON.Coded {
+    public struct BaseCalculatedPriceSet: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var url: String
-        public var rank: Double
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var deletedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var metadata: JSON?
+        public var calculatedAmount: Double
+        public var originalAmount: Double
+        public var currencyCode: String
+        public var originalAmountWithTax: Double
+        public var originalAmountWithoutTax: Double
+        public var isCalculatedPricePriceList: Bool?
+        public var isCalculatedPriceTaxInclusive: Bool?
+        public var calculatedAmountWithTax: Double?
+        public var calculatedAmountWithoutTax: Double?
+        public var isOriginalPricePriceList: Bool?
+        public var isOriginalPriceTaxInclusive: Bool?
+        public var calculatedPrice: JSON?
+        public var originalPrice: JSON?
 
         public init(
             id: String,
-            url: String,
-            rank: Double,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            deletedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            metadata: JSON? = nil
+            calculatedAmount: Double,
+            originalAmount: Double,
+            currencyCode: String,
+            originalAmountWithTax: Double,
+            originalAmountWithoutTax: Double,
+            isCalculatedPricePriceList: Bool? = nil,
+            isCalculatedPriceTaxInclusive: Bool? = nil,
+            calculatedAmountWithTax: Double? = nil,
+            calculatedAmountWithoutTax: Double? = nil,
+            isOriginalPricePriceList: Bool? = nil,
+            isOriginalPriceTaxInclusive: Bool? = nil,
+            calculatedPrice: JSON? = nil,
+            originalPrice: JSON? = nil
         ) {
             self.id = id
-            self.url = url
-            self.rank = rank
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.deletedAt = deletedAt
-            self.metadata = metadata
+            self.calculatedAmount = calculatedAmount
+            self.originalAmount = originalAmount
+            self.currencyCode = currencyCode
+            self.originalAmountWithTax = originalAmountWithTax
+            self.originalAmountWithoutTax = originalAmountWithoutTax
+            self.isCalculatedPricePriceList = isCalculatedPricePriceList
+            self.isCalculatedPriceTaxInclusive = isCalculatedPriceTaxInclusive
+            self.calculatedAmountWithTax = calculatedAmountWithTax
+            self.calculatedAmountWithoutTax = calculatedAmountWithoutTax
+            self.isOriginalPricePriceList = isOriginalPricePriceList
+            self.isOriginalPriceTaxInclusive = isOriginalPriceTaxInclusive
+            self.calculatedPrice = calculatedPrice
+            self.originalPrice = originalPrice
         }
     }
 }

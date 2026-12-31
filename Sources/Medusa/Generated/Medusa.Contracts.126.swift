@@ -1,18 +1,17 @@
-public import Medusa_Contracts_5
+import Medusa_Contracts_4
 public import Medusa_Types
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin {
-    public struct Search: Sendable {
+    public struct SearchIndexes: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
 extension Medusa.Path.Admin {
-    public var search: Medusa.Path.Admin.Search { .init(contract: contract) }
+    public var searchIndexes: Medusa.Path.Admin.SearchIndexes { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.Search {
-    public func get(q: String? = nil, entity: [String]? = nil, limit: Double? = nil, offset: Double? = nil) async throws(Medusa.Failure) -> MedusaContracts5.Admin.Search.Reply.Get {
-        try await self.contract.admin.search.get(MedusaContracts5.Admin.Search.Request.GetQuery(q: q, entity: entity, limit: limit, offset: offset))
-    }
+extension Medusa.Path.Admin.SearchIndexes {
+    public func get() async throws(Medusa.Failure) -> Medusa.AdminSearchIndexListResponse { try await self.contract.admin.searchIndexes.get() }
 }

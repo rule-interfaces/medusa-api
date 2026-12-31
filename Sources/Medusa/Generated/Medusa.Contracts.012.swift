@@ -9,37 +9,41 @@ public import Medusa_Types
 
 extension MedusaContracts.API.Auth.Verification {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Confirm: Confirm.Interface, Sendable {
+    public struct Request: Request.Interface, Sendable {
         public protocol Interface {
-            func create(_ request: MedusaContracts.API.Auth.Verification.Confirm.Request.Create) async throws(Medusa.Failure)
+            func create(_ request: MedusaContracts.API.Auth.Verification.Request.Request.Create) async throws(Medusa.Failure)
         }
     }
 }
 
-extension MedusaContracts.API.Auth.Verification.Confirm: HTTP.Interface {}
+extension MedusaContracts.API.Auth.Verification.Request: HTTP.Interface {}
 
-extension MedusaContracts.API.Auth.Verification.Confirm.Create: HTTP.Acknowledged {
+extension MedusaContracts.API.Auth.Verification.Request.Create: HTTP.Acknowledged {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "auth/verification/confirm"
-        HTTP.Body.json(MedusaContracts.API.Auth.Verification.Confirm.Request.Create.self)
+        "auth/verification/request"
+        HTTP.Body.json(MedusaContracts.API.Auth.Verification.Request.Request.Create.self)
     }
 }
 
-extension MedusaContracts.API.Auth.Verification.Confirm {
+extension MedusaContracts.API.Auth.Verification.Request {
     public enum Request {}
 }
 
-extension MedusaContracts.API.Auth.Verification.Confirm.Request {
+extension MedusaContracts.API.Auth.Verification.Request.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var code: String
-        public var codeProvider: String?
+        public var entityId: String
+        public var entityType: String
+        public var codeProvider: String
+        public var metadata: JSON?
 
-        public init(code: String, codeProvider: String? = nil) {
-            self.code = code
+        public init(entityId: String, entityType: String, codeProvider: String, metadata: JSON? = nil) {
+            self.entityId = entityId
+            self.entityType = entityType
             self.codeProvider = codeProvider
+            self.metadata = metadata
         }
     }
 }

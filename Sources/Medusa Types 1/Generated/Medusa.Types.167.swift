@@ -1,4 +1,5 @@
 public import Coder
+import Form_IETF_RFC_3339
 public import IETF_RFC_3339
 public import JSON
 import JSON_IETF_RFC_3339
@@ -6,50 +7,56 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminRbacRole: Hashable, Sendable, JSON.Coded {
+    public struct IndexInfo: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var name: String
-        public var description: String
-        public var metadata: JSON
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var entity: String
+        public var status: Medusa.IndexInfo.Status
+        public var fields: [String]
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var deletedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var policies: [Medusa.AdminRbacPolicy]?
-        public var scope: Medusa.AdminRbacRole.Scope?
+        public var lastSyncedKey: String
 
-        public init(
-            id: String,
-            name: String,
-            description: String,
-            metadata: JSON,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            deletedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            policies: [Medusa.AdminRbacPolicy]? = nil,
-            scope: Medusa.AdminRbacRole.Scope? = nil
-        ) {
+        public init(id: String, entity: String, status: Medusa.IndexInfo.Status, fields: [String], updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, lastSyncedKey: String) {
             self.id = id
-            self.name = name
-            self.description = description
-            self.metadata = metadata
-            self.createdAt = createdAt
+            self.entity = entity
+            self.status = status
+            self.fields = fields
             self.updatedAt = updatedAt
-            self.deletedAt = deletedAt
-            self.policies = policies
-            self.scope = scope
+            self.lastSyncedKey = lastSyncedKey
         }
     }
 }
 
-extension Medusa.AdminRbacRole {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Scope: Hashable, Sendable, JSON.Coded {
-        public var type: String
-        public var id: String
+extension Medusa.IndexInfo.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "pending": .pending
+            case "error": .error
+            case "done": .done
+            case "processing": .processing
+            default: .other(rawValue)
+            }
+    }
 
-        public init(type: String, id: String) {
-            self.type = type
-            self.id = id
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .pending: "pending"
+        case .error: "error"
+        case .done: "done"
+        case .processing: "processing"
+        case .other(let value): value
         }
+    }
+}
+
+extension Medusa.IndexInfo {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case pending
+        case error
+        case done
+        case processing
+        case other(String)
     }
 }

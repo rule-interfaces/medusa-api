@@ -1,47 +1,70 @@
+public import Coder
+public import IETF_RFC_3339
+public import JSON
 public import Medusa_Contracts_1
-public import Medusa_Types
+public import Medusa_Types_1
 
 extension Medusa.Path.Admin {
-    public struct AuditLogs: Sendable {
+    public struct Campaigns: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
 extension Medusa.Path.Admin {
-    public var auditLogs: Medusa.Path.Admin.AuditLogs { .init(contract: contract) }
+    public var campaigns: Medusa.Path.Admin.Campaigns { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.AuditLogs {
+extension Medusa.Path.Admin.Campaigns {
     public func list(
-        id: MedusaContracts1.Admin.AuditLogs.Request.ListQuery.Id? = nil,
-        actorType: MedusaContracts1.Admin.AuditLogs.Request.ListQuery.ActorType? = nil,
-        actorId: MedusaContracts1.Admin.AuditLogs.Request.ListQuery.ActorId? = nil,
-        action: MedusaContracts1.Admin.AuditLogs.Request.ListQuery.Action? = nil,
-        resourceType: MedusaContracts1.Admin.AuditLogs.Request.ListQuery.ResourceType? = nil,
-        resourceId: MedusaContracts1.Admin.AuditLogs.Request.ListQuery.ResourceId? = nil,
-        outcome: MedusaContracts1.Admin.AuditLogs.Request.ListQuery.Outcome? = nil,
-        q: String? = nil,
-        limit: Double? = nil,
+        fields: String? = nil,
         offset: Double? = nil,
+        limit: Double? = nil,
         order: String? = nil,
-        startedAt: MedusaContracts1.Admin.AuditLogs.Request.ListQuery.StartedAt? = nil,
-        fields: String? = nil
-    ) async throws(Medusa.Failure) -> MedusaContracts1.Admin.AuditLogs.Reply.List {
-        try await self.contract.admin.auditLogs.list(
-            MedusaContracts1.Admin.AuditLogs.Request.ListQuery(
-                id: id,
-                actorType: actorType,
-                actorId: actorId,
-                action: action,
-                resourceType: resourceType,
-                resourceId: resourceId,
-                outcome: outcome,
-                q: q,
-                limit: limit,
+        withDeleted: Bool? = nil,
+        q: String? = nil,
+        campaignIdentifier: String? = nil,
+        budget: MedusaContracts1.Admin.Campaigns.Request.ListQuery.Budget? = nil,
+        and: [[String: String]]? = nil,
+        or: [[String: String]]? = nil
+    ) async throws(Medusa.Failure) -> MedusaContracts1.Admin.Campaigns.Reply.List {
+        try await self.contract.admin.campaigns.list(
+            MedusaContracts1.Admin.Campaigns.Request.ListQuery(
+                fields: fields,
                 offset: offset,
+                limit: limit,
                 order: order,
-                startedAt: startedAt,
-                fields: fields
+                withDeleted: withDeleted,
+                q: q,
+                campaignIdentifier: campaignIdentifier,
+                budget: budget,
+                and: and,
+                or: or
+            )
+        )
+    }
+
+    public func create(
+        name: String,
+        campaignIdentifier: String,
+        description: String,
+        budget: MedusaContracts1.Admin.Campaigns.Request.Create.Budget,
+        startsAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+        endsAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+        fields: String? = nil,
+        promotions: [MedusaContracts1.Admin.Campaigns.Request.Create.Promotions]? = nil,
+        additionalData: JSON? = nil
+    ) async throws(Medusa.Failure) -> Medusa.AdminCampaignResponse {
+        try await self.contract.admin.campaigns.create(
+            MedusaContracts1.Admin.Campaigns.Request.CreateQuery(fields: fields),
+            MedusaContracts1.Admin.Campaigns.Request.Create(
+                name: name,
+                campaignIdentifier: campaignIdentifier,
+                description: description,
+                budget: budget,
+                startsAt: startsAt,
+                endsAt: endsAt,
+                promotions: promotions,
+                additionalData: additionalData
             )
         )
     }

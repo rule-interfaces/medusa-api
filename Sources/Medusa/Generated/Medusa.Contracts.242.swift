@@ -1,52 +1,31 @@
-public import Medusa_Contracts_3
+public import JSON
+import Medusa_Contracts_3
 public import Medusa_Types
+public import Medusa_Types_1
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin.ProductOption {
-    public struct Values: Sendable {
+    public struct Value: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
+        package let valueId: String
     }
 }
 
 extension Medusa.Path.Admin.ProductOption {
-    public var values: Medusa.Path.Admin.ProductOption.Values { .init(contract: contract, id: id) }
+    public func value(_ valueId: String) -> Medusa.Path.Admin.ProductOption.Value { .init(contract: contract, id: id, valueId: valueId) }
 }
 
-extension Medusa.Path.Admin.ProductOption.Values {
-    public func list(
-        q: String? = nil,
-        id: MedusaContracts3.Admin.ProductOptions.Values.Request.ListQuery.Id? = nil,
-        value: MedusaContracts3.Admin.ProductOptions.Values.Request.ListQuery.Value? = nil,
-        optionId: MedusaContracts3.Admin.ProductOptions.Values.Request.ListQuery.OptionId? = nil,
-        createdAt: MedusaContracts3.Admin.ProductOptions.Values.Request.ListQuery.CreatedAt? = nil,
-        updatedAt: MedusaContracts3.Admin.ProductOptions.Values.Request.ListQuery.UpdatedAt? = nil,
-        deletedAt: MedusaContracts3.Admin.ProductOptions.Values.Request.ListQuery.DeletedAt? = nil,
-        limit: Double? = nil,
-        offset: Double? = nil,
-        order: String? = nil,
-        withDeleted: Bool? = nil,
-        fields: String? = nil,
-        and: [[String: String]]? = nil,
-        or: [[String: String]]? = nil
-    ) async throws(Medusa.Failure) -> MedusaContracts3.Admin.ProductOptions.Values.Reply.List {
-        try await self.contract.admin.productOptions.values.list(
-            id: self.id,
-            MedusaContracts3.Admin.ProductOptions.Values.Request.ListQuery(
-                q: q,
-                id: id,
-                value: value,
-                optionId: optionId,
-                createdAt: createdAt,
-                updatedAt: updatedAt,
-                deletedAt: deletedAt,
-                limit: limit,
-                offset: offset,
-                order: order,
-                withDeleted: withDeleted,
-                fields: fields,
-                and: and,
-                or: or
-            )
-        )
+extension Medusa.Path.Admin.ProductOption.Value {
+    public func get(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminProductOptionValueResponse {
+        try await self.contract.admin.productOptions.values.get(id: self.id, valueId: self.valueId, MedusaContracts3.Admin.ProductOptions.Values.Request.GetQuery(fields: fields))
+    }
+
+    public func update(value: String? = nil, metadata: JSON? = nil) async throws(Medusa.Failure) -> Medusa.AdminProductOptionValueResponse {
+        try await self.contract.admin.productOptions.values.update(id: self.id, valueId: self.valueId, MedusaContracts3.Admin.ProductOptions.Values.Request.Update(value: value, metadata: metadata))
+    }
+
+    public func delete() async throws(Medusa.Failure) -> Medusa.AdminProductOptionValueDeleteResponse {
+        try await self.contract.admin.productOptions.values.delete(id: self.id, valueId: self.valueId)
     }
 }

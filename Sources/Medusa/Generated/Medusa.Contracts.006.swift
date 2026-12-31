@@ -3,83 +3,55 @@ public import HTTP_Router_Interface
 public import HTTP_Router_JSON
 import IETF_RFC_9110
 public import Interface
-public import JSON
-public import JSON_Macros
+import JSON
 public import Medusa_Types
+public import Medusa_Types_2
 
-extension MedusaContracts.API.Auth {
+extension MedusaContracts.API.Auth.Token {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Session: Session.Interface, Sendable {
+    public struct Refresh: Refresh.Interface, Sendable {
         public protocol Interface {
-            func create() async throws(Medusa.Failure) -> MedusaContracts.API.Auth.Session.Reply.Create
-            func delete() async throws(Medusa.Failure) -> MedusaContracts.API.Auth.Session.Reply.Delete
+            func create() async throws(Medusa.Failure) -> Medusa.AuthResponse
         }
     }
 }
 
-extension MedusaContracts.API.Auth.Session: HTTP.Interface {}
+extension MedusaContracts.API.Auth.Token.Refresh: HTTP.Interface {}
 
-extension MedusaContracts.API.Auth.Session.Create: HTTP.Operation {
+extension MedusaContracts.API.Auth.Token.Refresh.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "auth/session"
+        "auth/token/refresh"
     }
 }
 
-extension MedusaContracts.API.Auth.Session.Delete: HTTP.Operation {
+extension MedusaContracts.API.Auth {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct Token: Token.Interface, Sendable {
+        public protocol Interface {
+            var refresh: MedusaContracts.API.Auth.Token.Refresh { get }
+        }
+    }
+}
+
+extension MedusaContracts.API.Auth.Token: HTTP.Interface {}
+
+extension MedusaContracts.API.Auth.User {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+    public struct Providers: Providers.Interface, Sendable {
+        public protocol Interface {
+            func get() async throws(Medusa.Failure) -> Medusa.AuthProvidersListResponse
+        }
+    }
+}
+
+extension MedusaContracts.API.Auth.User.Providers: HTTP.Interface {}
+
+extension MedusaContracts.API.Auth.User.Providers.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .delete
-        "auth/session"
-    }
-}
-
-extension MedusaContracts.API.Auth.Session {
-    public enum Reply {}
-}
-
-extension MedusaContracts.API.Auth.Session.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var user: MedusaContracts.API.Auth.Session.Reply.Create.User
-
-        public init(user: MedusaContracts.API.Auth.Session.Reply.Create.User) {
-            self.user = user
-        }
-    }
-}
-
-extension MedusaContracts.API.Auth.Session.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Delete: Hashable, Sendable, JSON.Coded {
-        public var success: Bool
-
-        public init(success: Bool) {
-            self.success = success
-        }
-    }
-}
-
-extension MedusaContracts.API.Auth.Session.Reply.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct User: Hashable, Sendable, JSON.Coded {
-        public var actorId: String
-        public var actorType: String
-        public var authIdentityId: String
-        public var appMetadata: JSON
-        public var authProvider: String?
-        public var userMetadata: JSON?
-        public var mfaEnabled: Bool?
-
-        public init(actorId: String, actorType: String, authIdentityId: String, appMetadata: JSON, authProvider: String? = nil, userMetadata: JSON? = nil, mfaEnabled: Bool? = nil) {
-            self.actorId = actorId
-            self.actorType = actorType
-            self.authIdentityId = authIdentityId
-            self.appMetadata = appMetadata
-            self.authProvider = authProvider
-            self.userMetadata = userMetadata
-            self.mfaEnabled = mfaEnabled
-        }
+        .get
+        "auth/user/providers"
     }
 }

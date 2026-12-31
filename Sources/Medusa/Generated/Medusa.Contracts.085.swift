@@ -1,5 +1,8 @@
+public import Coder
+public import Email
+public import JSON
 public import Medusa_Contracts_2
-public import Medusa_Types
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin {
     public struct Invites: Sendable {
@@ -47,9 +50,14 @@ extension Medusa.Path.Admin.Invites {
     }
 
     public func create(
-        _ query: MedusaContracts2.Admin.Invites.Request.CreateQuery,
-        _ request: MedusaContracts2.Admin.Invites.Request.Create
+        email: Coder::Coder.Text<Email::Email.Address>,
+        fields: String? = nil,
+        metadata: JSON? = nil,
+        roles: [MedusaContracts2.Admin.Invites.Request.Create.Roles]? = nil
     ) async throws(Medusa.Failure) -> Medusa.AdminInviteResponse {
-        try await self.contract.admin.invites.create(query, request)
+        try await self.contract.admin.invites.create(
+            MedusaContracts2.Admin.Invites.Request.CreateQuery(fields: fields),
+            MedusaContracts2.Admin.Invites.Request.Create(email: email, metadata: metadata, roles: roles)
+        )
     }
 }

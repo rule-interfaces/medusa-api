@@ -2,7 +2,6 @@ import Coder_Macros
 public import Form
 public import Form_Macros
 public import HTTP
-import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -11,109 +10,109 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Medusa_Types
+public import Medusa_Types_1
 
 extension MedusaContracts3.Admin {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Payments: Payments.Interface, Sendable {
+    public struct PricePreferences: PricePreferences.Interface, Sendable {
         public protocol Interface {
-            var paymentProviders: MedusaContracts3.Admin.Payments.PaymentProviders { get }
-            func list(_ query: MedusaContracts3.Admin.Payments.Request.ListQuery) async throws(Medusa.Failure) -> MedusaContracts3.Admin.Payments.Reply.List
-            func get(id: String, _ query: MedusaContracts3.Admin.Payments.Request.GetQuery) async throws(Medusa.Failure) -> Medusa.AdminPaymentResponse
-            func capture(
+            func list(_ query: MedusaContracts3.Admin.PricePreferences.Request.ListQuery) async throws(Medusa.Failure) -> Medusa.AdminPricePreferenceListResponse
+            func create(
+                _ query: MedusaContracts3.Admin.PricePreferences.Request.CreateQuery,
+                _ request: MedusaContracts3.Admin.PricePreferences.Request.Create
+            ) async throws(Medusa.Failure) -> Medusa.AdminPricePreferenceResponse
+            func get(id: String, _ query: MedusaContracts3.Admin.PricePreferences.Request.GetQuery) async throws(Medusa.Failure) -> Medusa.AdminPricePreferenceResponse
+            func update(
                 id: String,
-                _ query: MedusaContracts3.Admin.Payments.Request.CaptureQuery,
-                _ request: MedusaContracts3.Admin.Payments.Request.Capture
-            ) async throws(Medusa.Failure) -> Medusa.AdminPaymentResponse
-            func refund(
-                id: String,
-                _ query: MedusaContracts3.Admin.Payments.Request.RefundQuery,
-                _ request: MedusaContracts3.Admin.Payments.Request.Refund
-            ) async throws(Medusa.Failure) -> Medusa.AdminPaymentResponse
+                _ query: MedusaContracts3.Admin.PricePreferences.Request.UpdateQuery,
+                _ request: MedusaContracts3.Admin.PricePreferences.Request.Update
+            ) async throws(Medusa.Failure) -> Medusa.AdminPricePreferenceResponse
+            func delete(id: String) async throws(Medusa.Failure) -> Medusa.AdminPricePreferenceDeleteResponse
         }
     }
 }
 
-extension MedusaContracts3.Admin.Payments: HTTP.Interface {}
+extension MedusaContracts3.Admin.PricePreferences: HTTP.Interface {}
 
-extension MedusaContracts3.Admin.Payments.List: HTTP.Operation {
+extension MedusaContracts3.Admin.PricePreferences.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "admin/payments"
-        HTTP.Query.form(MedusaContracts3.Admin.Payments.Request.ListQuery.self)
+        "admin/price-preferences"
+        HTTP.Query.form(MedusaContracts3.Admin.PricePreferences.Request.ListQuery.self)
     }
 }
 
-extension MedusaContracts3.Admin.Payments.Get: HTTP.Operation {
+extension MedusaContracts3.Admin.PricePreferences.Create: HTTP.Operation {
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "admin/price-preferences"
+        HTTP.Query.form(MedusaContracts3.Admin.PricePreferences.Request.CreateQuery.self)
+        HTTP.Body.json(MedusaContracts3.Admin.PricePreferences.Request.Create.self)
+    }
+}
+
+extension MedusaContracts3.Admin.PricePreferences.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        HTTP.Segments.Except("admin/payments/payment-providers")
-        "admin/payments"
+        "admin/price-preferences"
         \.id
-        HTTP.Query.form(MedusaContracts3.Admin.Payments.Request.GetQuery.self)
+        HTTP.Query.form(MedusaContracts3.Admin.PricePreferences.Request.GetQuery.self)
     }
 }
 
-extension MedusaContracts3.Admin.Payments.Capture: HTTP.Operation {
+extension MedusaContracts3.Admin.PricePreferences.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "admin/payments"
+        "admin/price-preferences"
         \.id
-        "capture"
-        HTTP.Query.form(MedusaContracts3.Admin.Payments.Request.CaptureQuery.self)
-        HTTP.Body.json(MedusaContracts3.Admin.Payments.Request.Capture.self)
+        HTTP.Query.form(MedusaContracts3.Admin.PricePreferences.Request.UpdateQuery.self)
+        HTTP.Body.json(MedusaContracts3.Admin.PricePreferences.Request.Update.self)
     }
 }
 
-extension MedusaContracts3.Admin.Payments.Refund: HTTP.Operation {
+extension MedusaContracts3.Admin.PricePreferences.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "admin/payments"
+        .delete
+        "admin/price-preferences"
         \.id
-        "refund"
-        HTTP.Query.form(MedusaContracts3.Admin.Payments.Request.RefundQuery.self)
-        HTTP.Body.json(MedusaContracts3.Admin.Payments.Request.Refund.self)
     }
 }
 
-extension MedusaContracts3.Admin.Payments {
+extension MedusaContracts3.Admin.PricePreferences {
     public enum Request {}
 }
 
-extension MedusaContracts3.Admin.Payments.Request {
+extension MedusaContracts3.Admin.PricePreferences.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var fields: String?
         public var offset: Double?
         public var limit: Double?
         public var order: String?
+        public var id: MedusaContracts3.Admin.PricePreferences.Request.ListQuery.Id?
+        public var attribute: MedusaContracts3.Admin.PricePreferences.Request.ListQuery.Attribute?
+        public var value: MedusaContracts3.Admin.PricePreferences.Request.ListQuery.Value?
         public var q: String?
-        public var id: MedusaContracts3.Admin.Payments.Request.ListQuery.Id?
-        public var paymentSessionId: MedusaContracts3.Admin.Payments.Request.ListQuery.PaymentSessionId?
-        public var createdAt: MedusaContracts3.Admin.Payments.Request.ListQuery.CreatedAt?
-        public var updatedAt: MedusaContracts3.Admin.Payments.Request.ListQuery.UpdatedAt?
-        public var deletedAt: MedusaContracts3.Admin.Payments.Request.ListQuery.DeletedAt?
         @Named("$and")
         public var and: [[String: String]]?
         @Named("$or")
         public var or: [[String: String]]?
         public var withDeleted: Bool?
 
-        @inline(never)
         public init(
             fields: String? = nil,
             offset: Double? = nil,
             limit: Double? = nil,
             order: String? = nil,
+            id: MedusaContracts3.Admin.PricePreferences.Request.ListQuery.Id? = nil,
+            attribute: MedusaContracts3.Admin.PricePreferences.Request.ListQuery.Attribute? = nil,
+            value: MedusaContracts3.Admin.PricePreferences.Request.ListQuery.Value? = nil,
             q: String? = nil,
-            id: MedusaContracts3.Admin.Payments.Request.ListQuery.Id? = nil,
-            paymentSessionId: MedusaContracts3.Admin.Payments.Request.ListQuery.PaymentSessionId? = nil,
-            createdAt: MedusaContracts3.Admin.Payments.Request.ListQuery.CreatedAt? = nil,
-            updatedAt: MedusaContracts3.Admin.Payments.Request.ListQuery.UpdatedAt? = nil,
-            deletedAt: MedusaContracts3.Admin.Payments.Request.ListQuery.DeletedAt? = nil,
             and: [[String: String]]? = nil,
             or: [[String: String]]? = nil,
             withDeleted: Bool? = nil
@@ -122,12 +121,10 @@ extension MedusaContracts3.Admin.Payments.Request {
             self.offset = offset
             self.limit = limit
             self.order = order
-            self.q = q
             self.id = id
-            self.paymentSessionId = paymentSessionId
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.deletedAt = deletedAt
+            self.attribute = attribute
+            self.value = value
+            self.q = q
             self.and = and
             self.or = or
             self.withDeleted = withDeleted
@@ -135,7 +132,33 @@ extension MedusaContracts3.Admin.Payments.Request {
     }
 }
 
-extension MedusaContracts3.Admin.Payments.Request {
+extension MedusaContracts3.Admin.PricePreferences.Request {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+        public var fields: String?
+
+        public init(fields: String? = nil) {
+            self.fields = fields
+        }
+    }
+}
+
+extension MedusaContracts3.Admin.PricePreferences.Request {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var attribute: String
+        public var value: String
+        public var isTaxInclusive: Bool?
+
+        public init(attribute: String, value: String, isTaxInclusive: Bool? = nil) {
+            self.attribute = attribute
+            self.value = value
+            self.isTaxInclusive = isTaxInclusive
+        }
+    }
+}
+
+extension MedusaContracts3.Admin.PricePreferences.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var fields: String?
@@ -146,9 +169,9 @@ extension MedusaContracts3.Admin.Payments.Request {
     }
 }
 
-extension MedusaContracts3.Admin.Payments.Request {
+extension MedusaContracts3.Admin.PricePreferences.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct CaptureQuery: Hashable, Sendable, Form.Coded {
+    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         public var fields: String?
 
         public init(fields: String? = nil) {
@@ -157,67 +180,22 @@ extension MedusaContracts3.Admin.Payments.Request {
     }
 }
 
-extension MedusaContracts3.Admin.Payments.Request {
+extension MedusaContracts3.Admin.PricePreferences.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Capture: Hashable, Sendable, JSON.Coded {
-        public var amount: Double?
+    public struct Update: Hashable, Sendable, JSON.Coded {
+        public var attribute: String?
+        public var value: String?
+        public var isTaxInclusive: Bool?
 
-        public init(amount: Double? = nil) {
-            self.amount = amount
+        public init(attribute: String? = nil, value: String? = nil, isTaxInclusive: Bool? = nil) {
+            self.attribute = attribute
+            self.value = value
+            self.isTaxInclusive = isTaxInclusive
         }
     }
 }
 
-extension MedusaContracts3.Admin.Payments.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct RefundQuery: Hashable, Sendable, Form.Coded {
-        public var fields: String?
-
-        public init(fields: String? = nil) {
-            self.fields = fields
-        }
-    }
-}
-
-extension MedusaContracts3.Admin.Payments.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Refund: Hashable, Sendable, JSON.Coded {
-        public var amount: Double?
-        public var refundReasonId: String?
-        public var note: String?
-        public var idempotencyKey: String?
-
-        public init(amount: Double? = nil, refundReasonId: String? = nil, note: String? = nil, idempotencyKey: String? = nil) {
-            self.amount = amount
-            self.refundReasonId = refundReasonId
-            self.note = note
-            self.idempotencyKey = idempotencyKey
-        }
-    }
-}
-
-extension MedusaContracts3.Admin.Payments {
-    public enum Reply {}
-}
-
-extension MedusaContracts3.Admin.Payments.Reply {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct List: Hashable, Sendable, JSON.Coded {
-        public var limit: Double
-        public var offset: Double
-        public var count: Double
-        public var payments: [Medusa.AdminPayment]
-
-        public init(limit: Double, offset: Double, count: Double, payments: [Medusa.AdminPayment]) {
-            self.limit = limit
-            self.offset = offset
-            self.count = count
-            self.payments = payments
-        }
-    }
-}
-
-extension MedusaContracts3.Admin.Payments.Request.ListQuery.Id {
+extension MedusaContracts3.Admin.PricePreferences.Request.ListQuery.Id {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -235,7 +213,7 @@ extension MedusaContracts3.Admin.Payments.Request.ListQuery.Id {
     }
 }
 
-extension MedusaContracts3.Admin.Payments.Request.ListQuery.PaymentSessionId {
+extension MedusaContracts3.Admin.PricePreferences.Request.ListQuery.Attribute {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -253,7 +231,7 @@ extension MedusaContracts3.Admin.Payments.Request.ListQuery.PaymentSessionId {
     }
 }
 
-extension MedusaContracts3.Admin.Payments.Request.ListQuery.CreatedAt.Eq {
+extension MedusaContracts3.Admin.PricePreferences.Request.ListQuery.Value {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -271,415 +249,23 @@ extension MedusaContracts3.Admin.Payments.Request.ListQuery.CreatedAt.Eq {
     }
 }
 
-extension MedusaContracts3.Admin.Payments.Request.ListQuery.CreatedAt.Not {
-    public static var fields: Medusa.Choices<Self> {
-        .init(
-            read: { (node: Form.Node) throws(Form.Error) in
-                if let value = Medusa.read(Form.Dictionary(String.fields), node) { return .object(value) }
-                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
-                if let value = Medusa.read(String.fields, node) { return .text(value) }
-                throw .shape(path: [], expected: "one of 3 forms")
-            },
-            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
-                switch value {
-                case .object(let value): try Form.Dictionary(String.fields).serialize(value, into: &node)
-                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
-                case .text(let value): try String.fields.serialize(value, into: &node)
-                }
-            }
-        )
-    }
-}
-
-extension MedusaContracts3.Admin.Payments.Request.ListQuery.CreatedAt {
-    public indirect enum Eq: Hashable, Sendable, Form.Coded {
-        case text(String)
-        case list([String])
-    }
-}
-
-extension MedusaContracts3.Admin.Payments.Request.ListQuery.CreatedAt {
-    public indirect enum Not: Hashable, Sendable, Form.Coded {
-        case text(String)
-        case object([String: String])
-        case list([String])
-    }
-}
-
-extension MedusaContracts3.Admin.Payments.Request.ListQuery.UpdatedAt.Eq {
-    public static var fields: Medusa.Choices<Self> {
-        .init(
-            read: { (node: Form.Node) throws(Form.Error) in
-                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
-                if let value = Medusa.read(String.fields, node) { return .text(value) }
-                throw .shape(path: [], expected: "one of 2 forms")
-            },
-            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
-                switch value {
-                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
-                case .text(let value): try String.fields.serialize(value, into: &node)
-                }
-            }
-        )
-    }
-}
-
-extension MedusaContracts3.Admin.Payments.Request.ListQuery.UpdatedAt.Not {
-    public static var fields: Medusa.Choices<Self> {
-        .init(
-            read: { (node: Form.Node) throws(Form.Error) in
-                if let value = Medusa.read(Form.Dictionary(String.fields), node) { return .object(value) }
-                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
-                if let value = Medusa.read(String.fields, node) { return .text(value) }
-                throw .shape(path: [], expected: "one of 3 forms")
-            },
-            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
-                switch value {
-                case .object(let value): try Form.Dictionary(String.fields).serialize(value, into: &node)
-                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
-                case .text(let value): try String.fields.serialize(value, into: &node)
-                }
-            }
-        )
-    }
-}
-
-extension MedusaContracts3.Admin.Payments.Request.ListQuery.UpdatedAt {
-    public indirect enum Eq: Hashable, Sendable, Form.Coded {
-        case text(String)
-        case list([String])
-    }
-}
-
-extension MedusaContracts3.Admin.Payments.Request.ListQuery.UpdatedAt {
-    public indirect enum Not: Hashable, Sendable, Form.Coded {
-        case text(String)
-        case object([String: String])
-        case list([String])
-    }
-}
-
-extension MedusaContracts3.Admin.Payments.Request.ListQuery.DeletedAt.Eq {
-    public static var fields: Medusa.Choices<Self> {
-        .init(
-            read: { (node: Form.Node) throws(Form.Error) in
-                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
-                if let value = Medusa.read(String.fields, node) { return .text(value) }
-                throw .shape(path: [], expected: "one of 2 forms")
-            },
-            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
-                switch value {
-                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
-                case .text(let value): try String.fields.serialize(value, into: &node)
-                }
-            }
-        )
-    }
-}
-
-extension MedusaContracts3.Admin.Payments.Request.ListQuery.DeletedAt.Not {
-    public static var fields: Medusa.Choices<Self> {
-        .init(
-            read: { (node: Form.Node) throws(Form.Error) in
-                if let value = Medusa.read(Form.Dictionary(String.fields), node) { return .object(value) }
-                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
-                if let value = Medusa.read(String.fields, node) { return .text(value) }
-                throw .shape(path: [], expected: "one of 3 forms")
-            },
-            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
-                switch value {
-                case .object(let value): try Form.Dictionary(String.fields).serialize(value, into: &node)
-                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
-                case .text(let value): try String.fields.serialize(value, into: &node)
-                }
-            }
-        )
-    }
-}
-
-extension MedusaContracts3.Admin.Payments.Request.ListQuery.DeletedAt {
-    public indirect enum Eq: Hashable, Sendable, Form.Coded {
-        case text(String)
-        case list([String])
-    }
-}
-
-extension MedusaContracts3.Admin.Payments.Request.ListQuery.DeletedAt {
-    public indirect enum Not: Hashable, Sendable, Form.Coded {
-        case text(String)
-        case object([String: String])
-        case list([String])
-    }
-}
-
-extension MedusaContracts3.Admin.Payments.Request.ListQuery {
+extension MedusaContracts3.Admin.PricePreferences.Request.ListQuery {
     public indirect enum Id: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
     }
 }
 
-extension MedusaContracts3.Admin.Payments.Request.ListQuery {
-    public indirect enum PaymentSessionId: Hashable, Sendable, Form.Coded {
+extension MedusaContracts3.Admin.PricePreferences.Request.ListQuery {
+    public indirect enum Attribute: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
     }
 }
 
-extension MedusaContracts3.Admin.Payments.Request.ListQuery {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CreatedAt: Hashable, Sendable, Form.Coded {
-        @Named("$and")
-        public var and: [[String: String]]?
-        @Named("$or")
-        public var or: [[String: String]]?
-        @Named("$eq")
-        public var eq: MedusaContracts3.Admin.Payments.Request.ListQuery.CreatedAt.Eq?
-        @Named("$ne")
-        public var ne: String?
-        @Named("$in")
-        public var `in`: [String]?
-        @Named("$nin")
-        public var nin: [String]?
-        @Named("$not")
-        public var not: MedusaContracts3.Admin.Payments.Request.ListQuery.CreatedAt.Not?
-        @Named("$gt")
-        public var gt: String?
-        @Named("$gte")
-        public var gte: String?
-        @Named("$lt")
-        public var lt: String?
-        @Named("$lte")
-        public var lte: String?
-        @Named("$like")
-        public var like: String?
-        @Named("$re")
-        public var re: String?
-        @Named("$ilike")
-        public var ilike: String?
-        @Named("$fulltext")
-        public var fulltext: String?
-        @Named("$overlap")
-        public var overlap: [String]?
-        @Named("$contains")
-        public var contains: [String]?
-        @Named("$contained")
-        public var contained: [String]?
-        @Named("$exists")
-        public var exists: Bool?
-
-        public init(
-            and: [[String: String]]? = nil,
-            or: [[String: String]]? = nil,
-            eq: MedusaContracts3.Admin.Payments.Request.ListQuery.CreatedAt.Eq? = nil,
-            ne: String? = nil,
-            in: [String]? = nil,
-            nin: [String]? = nil,
-            not: MedusaContracts3.Admin.Payments.Request.ListQuery.CreatedAt.Not? = nil,
-            gt: String? = nil,
-            gte: String? = nil,
-            lt: String? = nil,
-            lte: String? = nil,
-            like: String? = nil,
-            re: String? = nil,
-            ilike: String? = nil,
-            fulltext: String? = nil,
-            overlap: [String]? = nil,
-            contains: [String]? = nil,
-            contained: [String]? = nil,
-            exists: Bool? = nil
-        ) {
-            self.and = and
-            self.or = or
-            self.eq = eq
-            self.ne = ne
-            self.`in` = `in`
-            self.nin = nin
-            self.not = not
-            self.gt = gt
-            self.gte = gte
-            self.lt = lt
-            self.lte = lte
-            self.like = like
-            self.re = re
-            self.ilike = ilike
-            self.fulltext = fulltext
-            self.overlap = overlap
-            self.contains = contains
-            self.contained = contained
-            self.exists = exists
-        }
-    }
-}
-
-extension MedusaContracts3.Admin.Payments.Request.ListQuery {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct UpdatedAt: Hashable, Sendable, Form.Coded {
-        @Named("$and")
-        public var and: [[String: String]]?
-        @Named("$or")
-        public var or: [[String: String]]?
-        @Named("$eq")
-        public var eq: MedusaContracts3.Admin.Payments.Request.ListQuery.UpdatedAt.Eq?
-        @Named("$ne")
-        public var ne: String?
-        @Named("$in")
-        public var `in`: [String]?
-        @Named("$nin")
-        public var nin: [String]?
-        @Named("$not")
-        public var not: MedusaContracts3.Admin.Payments.Request.ListQuery.UpdatedAt.Not?
-        @Named("$gt")
-        public var gt: String?
-        @Named("$gte")
-        public var gte: String?
-        @Named("$lt")
-        public var lt: String?
-        @Named("$lte")
-        public var lte: String?
-        @Named("$like")
-        public var like: String?
-        @Named("$re")
-        public var re: String?
-        @Named("$ilike")
-        public var ilike: String?
-        @Named("$fulltext")
-        public var fulltext: String?
-        @Named("$overlap")
-        public var overlap: [String]?
-        @Named("$contains")
-        public var contains: [String]?
-        @Named("$contained")
-        public var contained: [String]?
-        @Named("$exists")
-        public var exists: Bool?
-
-        public init(
-            and: [[String: String]]? = nil,
-            or: [[String: String]]? = nil,
-            eq: MedusaContracts3.Admin.Payments.Request.ListQuery.UpdatedAt.Eq? = nil,
-            ne: String? = nil,
-            in: [String]? = nil,
-            nin: [String]? = nil,
-            not: MedusaContracts3.Admin.Payments.Request.ListQuery.UpdatedAt.Not? = nil,
-            gt: String? = nil,
-            gte: String? = nil,
-            lt: String? = nil,
-            lte: String? = nil,
-            like: String? = nil,
-            re: String? = nil,
-            ilike: String? = nil,
-            fulltext: String? = nil,
-            overlap: [String]? = nil,
-            contains: [String]? = nil,
-            contained: [String]? = nil,
-            exists: Bool? = nil
-        ) {
-            self.and = and
-            self.or = or
-            self.eq = eq
-            self.ne = ne
-            self.`in` = `in`
-            self.nin = nin
-            self.not = not
-            self.gt = gt
-            self.gte = gte
-            self.lt = lt
-            self.lte = lte
-            self.like = like
-            self.re = re
-            self.ilike = ilike
-            self.fulltext = fulltext
-            self.overlap = overlap
-            self.contains = contains
-            self.contained = contained
-            self.exists = exists
-        }
-    }
-}
-
-extension MedusaContracts3.Admin.Payments.Request.ListQuery {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeletedAt: Hashable, Sendable, Form.Coded {
-        @Named("$and")
-        public var and: [[String: String]]?
-        @Named("$or")
-        public var or: [[String: String]]?
-        @Named("$eq")
-        public var eq: MedusaContracts3.Admin.Payments.Request.ListQuery.DeletedAt.Eq?
-        @Named("$ne")
-        public var ne: String?
-        @Named("$in")
-        public var `in`: [String]?
-        @Named("$nin")
-        public var nin: [String]?
-        @Named("$not")
-        public var not: MedusaContracts3.Admin.Payments.Request.ListQuery.DeletedAt.Not?
-        @Named("$gt")
-        public var gt: String?
-        @Named("$gte")
-        public var gte: String?
-        @Named("$lt")
-        public var lt: String?
-        @Named("$lte")
-        public var lte: String?
-        @Named("$like")
-        public var like: String?
-        @Named("$re")
-        public var re: String?
-        @Named("$ilike")
-        public var ilike: String?
-        @Named("$fulltext")
-        public var fulltext: String?
-        @Named("$overlap")
-        public var overlap: [String]?
-        @Named("$contains")
-        public var contains: [String]?
-        @Named("$contained")
-        public var contained: [String]?
-        @Named("$exists")
-        public var exists: Bool?
-
-        public init(
-            and: [[String: String]]? = nil,
-            or: [[String: String]]? = nil,
-            eq: MedusaContracts3.Admin.Payments.Request.ListQuery.DeletedAt.Eq? = nil,
-            ne: String? = nil,
-            in: [String]? = nil,
-            nin: [String]? = nil,
-            not: MedusaContracts3.Admin.Payments.Request.ListQuery.DeletedAt.Not? = nil,
-            gt: String? = nil,
-            gte: String? = nil,
-            lt: String? = nil,
-            lte: String? = nil,
-            like: String? = nil,
-            re: String? = nil,
-            ilike: String? = nil,
-            fulltext: String? = nil,
-            overlap: [String]? = nil,
-            contains: [String]? = nil,
-            contained: [String]? = nil,
-            exists: Bool? = nil
-        ) {
-            self.and = and
-            self.or = or
-            self.eq = eq
-            self.ne = ne
-            self.`in` = `in`
-            self.nin = nin
-            self.not = not
-            self.gt = gt
-            self.gte = gte
-            self.lt = lt
-            self.lte = lte
-            self.like = like
-            self.re = re
-            self.ilike = ilike
-            self.fulltext = fulltext
-            self.overlap = overlap
-            self.contains = contains
-            self.contained = contained
-            self.exists = exists
-        }
+extension MedusaContracts3.Admin.PricePreferences.Request.ListQuery {
+    public indirect enum Value: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case list([String])
     }
 }

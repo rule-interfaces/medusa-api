@@ -1,23 +1,20 @@
-public import HTTP
-public import HTTP_Router_Stream
 import Medusa_Contracts_5
 public import Medusa_Types
-public import Medusa_Types_1
+public import Medusa_Types_2
 
-extension Medusa.Path.Admin.WorkflowTransaction {
-    public struct Subscribe: Sendable {
+extension Medusa.Path.Admin {
+    public struct WorkflowExecution: Sendable {
         package let contract: MedusaContracts.API
-        package let workflowId: String
-        package let transactionId: String
+        package let id: String
     }
 }
 
-extension Medusa.Path.Admin.WorkflowTransaction {
-    public var subscribe: Medusa.Path.Admin.WorkflowTransaction.Subscribe { .init(contract: contract, workflowId: workflowId, transactionId: transactionId) }
+extension Medusa.Path.Admin {
+    public func workflowExecution(_ id: String) -> Medusa.Path.Admin.WorkflowExecution { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.WorkflowTransaction.Subscribe {
-    public func get() async throws(Medusa.Failure) -> HTTP.Stream<Medusa.WorkflowExecutionEvent, Medusa.Failure> {
-        try await self.contract.admin.workflowsExecutions.subscribe.get(workflowId: self.workflowId, transactionId: self.transactionId)
+extension Medusa.Path.Admin.WorkflowExecution {
+    public func get(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminWorkflowExecutionResponse {
+        try await self.contract.admin.workflowsExecutions.get(id: self.id, MedusaContracts5.Admin.WorkflowsExecutions.Request.GetIdQuery(fields: fields))
     }
 }

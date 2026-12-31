@@ -1,17 +1,18 @@
-import Medusa_Contracts_2
-public import Medusa_Types
+public import Medusa_Contracts_2
 
 extension Medusa.Path.Admin.DraftOrder.Edit {
-    public struct Confirm: Sendable {
+    public struct Items: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
 extension Medusa.Path.Admin.DraftOrder.Edit {
-    public var confirm: Medusa.Path.Admin.DraftOrder.Edit.Confirm { .init(contract: contract, id: id) }
+    public var items: Medusa.Path.Admin.DraftOrder.Edit.Items { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.DraftOrder.Edit.Confirm {
-    public func create() async throws(Medusa.Failure) { try await self.contract.admin.draftOrders.edit.confirm.create(id: self.id) }
+extension Medusa.Path.Admin.DraftOrder.Edit.Items {
+    public func create(items: [MedusaContracts2.Admin.DraftOrders.Edit.Items.Request.Create.Items]? = nil) async throws(Medusa.Failure) {
+        try await self.contract.admin.draftOrders.edit.items.create(id: self.id, MedusaContracts2.Admin.DraftOrders.Edit.Items.Request.Create(items: items))
+    }
 }

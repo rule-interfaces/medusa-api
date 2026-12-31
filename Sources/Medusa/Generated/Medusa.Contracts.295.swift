@@ -1,58 +1,48 @@
 public import Medusa_Contracts_5
-public import Medusa_Types
+public import Medusa_Types_2
 
-extension Medusa.Path.Admin {
-    public struct StoreCreditAccount: Sendable {
+extension Medusa.Path.Admin.StoreCreditAccount {
+    public struct Transactions: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
-extension Medusa.Path.Admin {
-    public func storeCreditAccount(_ id: String) -> Medusa.Path.Admin.StoreCreditAccount { .init(contract: contract, id: id) }
+extension Medusa.Path.Admin.StoreCreditAccount {
+    public var transactions: Medusa.Path.Admin.StoreCreditAccount.Transactions { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.StoreCreditAccount {
-    public func get(
-        fields: String? = nil,
-        id: MedusaContracts5.Admin.StoreCreditAccounts.Request.GetQuery.Id? = nil,
-        customerId: MedusaContracts5.Admin.StoreCreditAccounts.Request.GetQuery.CustomerId? = nil,
-        currencyCode: MedusaContracts5.Admin.StoreCreditAccounts.Request.GetQuery.CurrencyCode? = nil,
-        createdAt: MedusaContracts5.Admin.StoreCreditAccounts.Request.GetQuery.CreatedAt? = nil,
-        updatedAt: MedusaContracts5.Admin.StoreCreditAccounts.Request.GetQuery.UpdatedAt? = nil,
-        and: [[String: String]]? = nil,
-        or: [[String: String]]? = nil,
+extension Medusa.Path.Admin.StoreCreditAccount.Transactions {
+    public func list(
+        id: MedusaContracts5.Admin.StoreCreditAccounts.Transactions.Request.ListQuery.Id? = nil,
+        transactionGroupId: MedusaContracts5.Admin.StoreCreditAccounts.Transactions.Request.ListQuery.TransactionGroupId? = nil,
+        createdAt: MedusaContracts5.Admin.StoreCreditAccounts.Transactions.Request.ListQuery.CreatedAt? = nil,
+        updatedAt: MedusaContracts5.Admin.StoreCreditAccounts.Transactions.Request.ListQuery.UpdatedAt? = nil,
         limit: Double? = nil,
         offset: Double? = nil,
         order: String? = nil,
-        code: MedusaContracts5.Admin.StoreCreditAccounts.Request.GetQuery.Code? = nil,
+        fields: String? = nil,
+        and: [[String: String]]? = nil,
+        or: [[String: String]]? = nil,
+        q: String? = nil,
         withDeleted: Bool? = nil
-    ) async throws(Medusa.Failure) -> Medusa.AdminStoreCreditAccountResponse {
-        try await self.contract.admin.storeCreditAccounts.get(
+    ) async throws(Medusa.Failure) -> Medusa.AdminTransactionsResponse {
+        try await self.contract.admin.storeCreditAccounts.transactions.list(
             id: self.id,
-            MedusaContracts5.Admin.StoreCreditAccounts.Request.GetQuery(
-                fields: fields,
+            MedusaContracts5.Admin.StoreCreditAccounts.Transactions.Request.ListQuery(
                 id: id,
-                customerId: customerId,
-                currencyCode: currencyCode,
+                transactionGroupId: transactionGroupId,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
-                and: and,
-                or: or,
                 limit: limit,
                 offset: offset,
                 order: order,
-                code: code,
+                fields: fields,
+                and: and,
+                or: or,
+                q: q,
                 withDeleted: withDeleted
             )
         )
-    }
-
-    public func credit(amount: Double, note: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminStoreCreditAccountResponse {
-        try await self.contract.admin.storeCreditAccounts.credit(id: self.id, MedusaContracts5.Admin.StoreCreditAccounts.Request.Credit(amount: amount, note: note))
-    }
-
-    public func debit(amount: Double, note: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminStoreCreditAccountResponse {
-        try await self.contract.admin.storeCreditAccounts.debit(id: self.id, MedusaContracts5.Admin.StoreCreditAccounts.Request.Debit(amount: amount, note: note))
     }
 }

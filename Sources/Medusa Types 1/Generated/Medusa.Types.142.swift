@@ -4,7 +4,8 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct CreateAddress: Hashable, Sendable, JSON.Coded {
+    public struct UpdateAddress: Hashable, Sendable, JSON.Coded {
+        public var id: String
         public var customerId: String?
         public var company: String?
         public var firstName: String?
@@ -21,6 +22,7 @@ extension Medusa {
         public var metadata: JSON?
 
         public init(
+            id: String,
             customerId: String? = nil,
             company: String? = nil,
             firstName: String? = nil,
@@ -34,6 +36,7 @@ extension Medusa {
             phone: String? = nil,
             metadata: JSON? = nil
         ) {
+            self.id = id
             self.customerId = customerId
             self.company = company
             self.firstName = firstName

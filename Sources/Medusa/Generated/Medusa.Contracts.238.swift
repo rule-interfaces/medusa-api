@@ -1,23 +1,30 @@
-public import Medusa_Contracts_3
+import Medusa_Contracts_3
 public import Medusa_Types
 public import Medusa_Types_1
 
-extension Medusa.Path.Admin.PriceList.Prices {
-    public struct Batch: Sendable {
+extension Medusa.Path.Admin {
+    public struct PricePreference: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
-extension Medusa.Path.Admin.PriceList.Prices {
-    public var batch: Medusa.Path.Admin.PriceList.Prices.Batch { .init(contract: contract, id: id) }
+extension Medusa.Path.Admin {
+    public func pricePreference(_ id: String) -> Medusa.Path.Admin.PricePreference { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.PriceList.Prices.Batch {
-    public func create(
-        _ query: MedusaContracts3.Admin.PriceLists.Prices.Batch.Request.CreateQuery,
-        _ request: MedusaContracts3.Admin.PriceLists.Prices.Batch.Request.Create
-    ) async throws(Medusa.Failure) -> Medusa.AdminPriceListBatchResponse {
-        try await self.contract.admin.priceLists.prices.batch.create(id: self.id, query, request)
+extension Medusa.Path.Admin.PricePreference {
+    public func get(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminPricePreferenceResponse {
+        try await self.contract.admin.pricePreferences.get(id: self.id, MedusaContracts3.Admin.PricePreferences.Request.GetQuery(fields: fields))
     }
+
+    public func update(fields: String? = nil, attribute: String? = nil, value: String? = nil, isTaxInclusive: Bool? = nil) async throws(Medusa.Failure) -> Medusa.AdminPricePreferenceResponse {
+        try await self.contract.admin.pricePreferences.update(
+            id: self.id,
+            MedusaContracts3.Admin.PricePreferences.Request.UpdateQuery(fields: fields),
+            MedusaContracts3.Admin.PricePreferences.Request.Update(attribute: attribute, value: value, isTaxInclusive: isTaxInclusive)
+        )
+    }
+
+    public func delete() async throws(Medusa.Failure) -> Medusa.AdminPricePreferenceDeleteResponse { try await self.contract.admin.pricePreferences.delete(id: self.id) }
 }

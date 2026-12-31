@@ -6,46 +6,40 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BaseOrderLineItemTaxLine: Hashable, Sendable, JSON.Coded {
-        public var item: JSON
-        public var itemId: String
-        public var total: Double
-        public var subtotal: Double
+    public struct AdminRbacPolicy: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var code: String
-        public var rate: Double
+        public var key: String
+        public var resource: String
+        public var operation: String
+        public var name: String
+        public var description: String
+        public var metadata: JSON
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var description: String?
-        public var taxRateId: String?
-        public var providerId: String?
+        public var deletedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
 
         public init(
-            item: JSON,
-            itemId: String,
-            total: Double,
-            subtotal: Double,
             id: String,
-            code: String,
-            rate: Double,
+            key: String,
+            resource: String,
+            operation: String,
+            name: String,
+            description: String,
+            metadata: JSON,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            description: String? = nil,
-            taxRateId: String? = nil,
-            providerId: String? = nil
+            deletedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         ) {
-            self.item = item
-            self.itemId = itemId
-            self.total = total
-            self.subtotal = subtotal
             self.id = id
-            self.code = code
-            self.rate = rate
+            self.key = key
+            self.resource = resource
+            self.operation = operation
+            self.name = name
+            self.description = description
+            self.metadata = metadata
             self.createdAt = createdAt
             self.updatedAt = updatedAt
-            self.description = description
-            self.taxRateId = taxRateId
-            self.providerId = providerId
+            self.deletedAt = deletedAt
         }
     }
 }

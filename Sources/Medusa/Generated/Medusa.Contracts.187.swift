@@ -1,22 +1,36 @@
-public import Medusa_Contracts_2
+public import JSON
+import Medusa_Contracts_2
 public import Medusa_Types
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin.Exchange.Inbound {
-    public struct Items: Sendable {
+    public struct ShippingMethod: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
 extension Medusa.Path.Admin.Exchange.Inbound {
-    public var items: Medusa.Path.Admin.Exchange.Inbound.Items { .init(contract: contract, id: id) }
+    public var shippingMethod: Medusa.Path.Admin.Exchange.Inbound.ShippingMethod { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.Exchange.Inbound.Items {
+extension Medusa.Path.Admin.Exchange.Inbound.ShippingMethod {
     public func create(
-        _ query: MedusaContracts2.Admin.Exchanges.Inbound.Items.Request.CreateQuery,
-        _ request: MedusaContracts2.Admin.Exchanges.Inbound.Items.Request.Create
+        shippingOptionId: String,
+        customAmount: Double? = nil,
+        description: String? = nil,
+        internalNote: String? = nil,
+        metadata: JSON? = nil
     ) async throws(Medusa.Failure) -> Medusa.AdminExchangeReturnResponse {
-        try await self.contract.admin.exchanges.inbound.items.create(id: self.id, query, request)
+        try await self.contract.admin.exchanges.inbound.shippingMethod.create(
+            id: self.id,
+            MedusaContracts2.Admin.Exchanges.Inbound.ShippingMethod.Request.Create(
+                shippingOptionId: shippingOptionId,
+                customAmount: customAmount,
+                description: description,
+                internalNote: internalNote,
+                metadata: metadata
+            )
+        )
     }
 }

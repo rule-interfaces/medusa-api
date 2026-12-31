@@ -1,61 +1,65 @@
+public import JSON
 public import Medusa_Contracts_4
-public import Medusa_Types
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin {
-    public struct ReturnReasons: Sendable {
+    public struct Returns: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
 extension Medusa.Path.Admin {
-    public var returnReasons: Medusa.Path.Admin.ReturnReasons { .init(contract: contract) }
+    public var returns: Medusa.Path.Admin.Returns { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.ReturnReasons {
+extension Medusa.Path.Admin.Returns {
     public func list(
         fields: String? = nil,
         offset: Double? = nil,
         limit: Double? = nil,
         order: String? = nil,
-        q: String? = nil,
-        id: MedusaContracts4.Admin.ReturnReasons.Request.ListQuery.Id? = nil,
-        value: MedusaContracts4.Admin.ReturnReasons.Request.ListQuery.Value? = nil,
-        label: MedusaContracts4.Admin.ReturnReasons.Request.ListQuery.Label? = nil,
-        description: MedusaContracts4.Admin.ReturnReasons.Request.ListQuery.Description? = nil,
-        parentReturnReasonId: MedusaContracts4.Admin.ReturnReasons.Request.ListQuery.ParentReturnReasonId? = nil,
-        createdAt: MedusaContracts4.Admin.ReturnReasons.Request.ListQuery.CreatedAt? = nil,
-        updatedAt: MedusaContracts4.Admin.ReturnReasons.Request.ListQuery.UpdatedAt? = nil,
-        deletedAt: MedusaContracts4.Admin.ReturnReasons.Request.ListQuery.DeletedAt? = nil,
-        and: [[String: String]]? = nil,
-        or: [[String: String]]? = nil,
-        withDeleted: Bool? = nil
-    ) async throws(Medusa.Failure) -> Medusa.AdminReturnReasonListResponse {
-        try await self.contract.admin.returnReasons.list(
-            MedusaContracts4.Admin.ReturnReasons.Request.ListQuery(
+        id: MedusaContracts4.Admin.Returns.RequestValues.ListQuery.Id? = nil,
+        status: MedusaContracts4.Admin.Returns.RequestValues.ListQuery.Status? = nil,
+        createdAt: MedusaContracts4.Admin.Returns.RequestValues.ListQuery.CreatedAt? = nil,
+        updatedAt: MedusaContracts4.Admin.Returns.RequestValues.ListQuery.UpdatedAt? = nil,
+        withDeleted: Bool? = nil,
+        orderId: MedusaContracts4.Admin.Returns.RequestValues.ListQuery.OrderId? = nil
+    ) async throws(Medusa.Failure) -> MedusaContracts4.Admin.Returns.Reply.List {
+        try await self.contract.admin.returns.list(
+            MedusaContracts4.Admin.Returns.RequestValues.ListQuery(
                 fields: fields,
                 offset: offset,
                 limit: limit,
                 order: order,
-                q: q,
                 id: id,
-                value: value,
-                label: label,
-                description: description,
-                parentReturnReasonId: parentReturnReasonId,
+                status: status,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
-                deletedAt: deletedAt,
-                and: and,
-                or: or,
-                withDeleted: withDeleted
+                withDeleted: withDeleted,
+                orderId: orderId
             )
         )
     }
 
     public func create(
-        _ query: MedusaContracts4.Admin.ReturnReasons.Request.CreateQuery,
-        _ request: MedusaContracts4.Admin.ReturnReasons.Request.Create
-    ) async throws(Medusa.Failure) -> Medusa.AdminReturnReasonResponse {
-        try await self.contract.admin.returnReasons.create(query, request)
+        orderId: String,
+        fields: String? = nil,
+        locationId: String? = nil,
+        description: String? = nil,
+        internalNote: String? = nil,
+        noNotification: Bool? = nil,
+        metadata: JSON? = nil
+    ) async throws(Medusa.Failure) -> Medusa.AdminOrderReturnResponse {
+        try await self.contract.admin.returns.create(
+            MedusaContracts4.Admin.Returns.RequestValues.CreateQuery(fields: fields),
+            MedusaContracts4.Admin.Returns.RequestValues.Create(
+                orderId: orderId,
+                locationId: locationId,
+                description: description,
+                internalNote: internalNote,
+                noNotification: noNotification,
+                metadata: metadata
+            )
+        )
     }
 }

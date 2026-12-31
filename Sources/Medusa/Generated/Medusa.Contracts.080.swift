@@ -1,5 +1,4 @@
 public import Medusa_Contracts_2
-public import Medusa_Types
 
 extension Medusa.Path.Admin.Index {
     public struct Sync: Sendable {

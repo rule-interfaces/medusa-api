@@ -2,7 +2,6 @@ import Coder_Macros
 public import Form
 public import Form_Macros
 public import HTTP
-import HTTP_Router
 import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
@@ -11,123 +10,101 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Medusa_Types
-public import Medusa_Types_1
+public import Medusa_Types_2
 
-extension MedusaContracts4.Admin.Products {
+extension MedusaContracts4.Admin {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Variants: Variants.Interface, Sendable {
+    public struct Reservations: Reservations.Interface, Sendable {
         public protocol Interface {
-            var batch: MedusaContracts4.Admin.Products.Variants.Batch { get }
-            var inventoryItems: MedusaContracts4.Admin.Products.Variants.InventoryItems { get }
-            var images: MedusaContracts4.Admin.Products.Variants.Images { get }
-            func list(id: String, _ query: MedusaContracts4.Admin.Products.Variants.Request.ListQuery) async throws(Medusa.Failure) -> MedusaContracts4.Admin.Products.Variants.Reply.List
+            func list(_ query: MedusaContracts4.Admin.Reservations.Request.ListQuery) async throws(Medusa.Failure) -> MedusaContracts4.Admin.Reservations.Reply.List
             func create(
-                id: String,
-                _ query: MedusaContracts4.Admin.Products.Variants.Request.CreateQuery,
-                _ request: MedusaContracts4.Admin.Products.Variants.Request.Create
-            ) async throws(Medusa.Failure) -> Medusa.AdminProductResponse
-            func get(id: String, variantId: String, _ query: MedusaContracts4.Admin.Products.Variants.Request.GetQuery) async throws(Medusa.Failure) -> Medusa.AdminProductVariantResponse
+                _ query: MedusaContracts4.Admin.Reservations.Request.CreateQuery,
+                _ request: MedusaContracts4.Admin.Reservations.Request.Create
+            ) async throws(Medusa.Failure) -> Medusa.AdminReservationResponse
+            func get(id: String, _ query: MedusaContracts4.Admin.Reservations.Request.GetQuery) async throws(Medusa.Failure) -> Medusa.AdminReservationResponse
             func update(
                 id: String,
-                variantId: String,
-                _ query: MedusaContracts4.Admin.Products.Variants.Request.UpdateQuery,
-                _ request: MedusaContracts4.Admin.Products.Variants.Request.Update
-            ) async throws(Medusa.Failure) -> Medusa.AdminProductResponse
-            func delete(id: String, variantId: String, _ query: MedusaContracts4.Admin.Products.Variants.Request.DeleteQuery) async throws(Medusa.Failure) -> Medusa.AdminProductVariantDeleteResponse
+                _ query: MedusaContracts4.Admin.Reservations.Request.UpdateQuery,
+                _ request: MedusaContracts4.Admin.Reservations.Request.Update
+            ) async throws(Medusa.Failure) -> Medusa.AdminReservationResponse
+            func delete(id: String) async throws(Medusa.Failure) -> MedusaContracts4.Admin.Reservations.Reply.Delete
         }
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants: HTTP.Interface {}
+extension MedusaContracts4.Admin.Reservations: HTTP.Interface {}
 
-extension MedusaContracts4.Admin.Products.Variants.List: HTTP.Operation {
+extension MedusaContracts4.Admin.Reservations.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "admin/products"
-        \.id
-        "variants"
-        HTTP.Query.form(MedusaContracts4.Admin.Products.Variants.Request.ListQuery.self)
+        "admin/reservations"
+        HTTP.Query.form(MedusaContracts4.Admin.Reservations.Request.ListQuery.self)
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Create: HTTP.Operation {
+extension MedusaContracts4.Admin.Reservations.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "admin/products"
-        \.id
-        "variants"
-        HTTP.Query.form(MedusaContracts4.Admin.Products.Variants.Request.CreateQuery.self)
-        HTTP.Body.json(MedusaContracts4.Admin.Products.Variants.Request.Create.self)
+        "admin/reservations"
+        HTTP.Query.form(MedusaContracts4.Admin.Reservations.Request.CreateQuery.self)
+        HTTP.Body.json(MedusaContracts4.Admin.Reservations.Request.Create.self)
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Get: HTTP.Operation {
+extension MedusaContracts4.Admin.Reservations.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "admin/products"
+        "admin/reservations"
         \.id
-        "variants"
-        \.variantId
-        HTTP.Query.form(MedusaContracts4.Admin.Products.Variants.Request.GetQuery.self)
+        HTTP.Query.form(MedusaContracts4.Admin.Reservations.Request.GetQuery.self)
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Update: HTTP.Operation {
+extension MedusaContracts4.Admin.Reservations.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        HTTP.Segments.Except("admin/products/import/{}/confirm", "admin/products/imports/{}/confirm", "admin/products/{}/variants/batch")
-        "admin/products"
+        "admin/reservations"
         \.id
-        "variants"
-        \.variantId
-        HTTP.Query.form(MedusaContracts4.Admin.Products.Variants.Request.UpdateQuery.self)
-        HTTP.Body.json(MedusaContracts4.Admin.Products.Variants.Request.Update.self)
+        HTTP.Query.form(MedusaContracts4.Admin.Reservations.Request.UpdateQuery.self)
+        HTTP.Body.json(MedusaContracts4.Admin.Reservations.Request.Update.self)
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Delete: HTTP.Operation {
+extension MedusaContracts4.Admin.Reservations.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "admin/products"
+        "admin/reservations"
         \.id
-        "variants"
-        \.variantId
-        HTTP.Query.form(MedusaContracts4.Admin.Products.Variants.Request.DeleteQuery.self)
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants {
+extension MedusaContracts4.Admin.Reservations {
     public enum Request {}
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request {
+extension MedusaContracts4.Admin.Reservations.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var fields: String?
         public var offset: Double?
         public var limit: Double?
         public var order: String?
-        public var q: String?
-        public var id: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Id?
-        public var manageInventory: Bool?
-        public var allowBackorder: Bool?
-        public var createdAt: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.CreatedAt?
-        public var updatedAt: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.UpdatedAt?
-        public var deletedAt: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.DeletedAt?
-        @Named("$and")
-        public var and: [[String: String]]?
-        @Named("$or")
-        public var or: [[String: String]]?
+        public var locationId: MedusaContracts4.Admin.Reservations.Request.ListQuery.LocationId?
+        public var inventoryItemId: MedusaContracts4.Admin.Reservations.Request.ListQuery.InventoryItemId?
+        public var lineItemId: MedusaContracts4.Admin.Reservations.Request.ListQuery.LineItemId?
+        public var createdBy: MedusaContracts4.Admin.Reservations.Request.ListQuery.CreatedBy?
+        public var description: MedusaContracts4.Admin.Reservations.Request.ListQuery.Description?
+        public var createdAt: MedusaContracts4.Admin.Reservations.Request.ListQuery.CreatedAt?
+        public var updatedAt: MedusaContracts4.Admin.Reservations.Request.ListQuery.UpdatedAt?
+        public var deletedAt: MedusaContracts4.Admin.Reservations.Request.ListQuery.DeletedAt?
         public var withDeleted: Bool?
-        public var ean: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Ean?
-        public var upc: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Upc?
-        public var barcode: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Barcode?
-        public var sku: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Sku?
+        public var q: String?
+        public var quantity: MedusaContracts4.Admin.Reservations.Request.ListQuery.Quantity?
 
         @inline(never)
         public init(
@@ -135,44 +112,38 @@ extension MedusaContracts4.Admin.Products.Variants.Request {
             offset: Double? = nil,
             limit: Double? = nil,
             order: String? = nil,
-            q: String? = nil,
-            id: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Id? = nil,
-            manageInventory: Bool? = nil,
-            allowBackorder: Bool? = nil,
-            createdAt: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.CreatedAt? = nil,
-            updatedAt: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.UpdatedAt? = nil,
-            deletedAt: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.DeletedAt? = nil,
-            and: [[String: String]]? = nil,
-            or: [[String: String]]? = nil,
+            locationId: MedusaContracts4.Admin.Reservations.Request.ListQuery.LocationId? = nil,
+            inventoryItemId: MedusaContracts4.Admin.Reservations.Request.ListQuery.InventoryItemId? = nil,
+            lineItemId: MedusaContracts4.Admin.Reservations.Request.ListQuery.LineItemId? = nil,
+            createdBy: MedusaContracts4.Admin.Reservations.Request.ListQuery.CreatedBy? = nil,
+            description: MedusaContracts4.Admin.Reservations.Request.ListQuery.Description? = nil,
+            createdAt: MedusaContracts4.Admin.Reservations.Request.ListQuery.CreatedAt? = nil,
+            updatedAt: MedusaContracts4.Admin.Reservations.Request.ListQuery.UpdatedAt? = nil,
+            deletedAt: MedusaContracts4.Admin.Reservations.Request.ListQuery.DeletedAt? = nil,
             withDeleted: Bool? = nil,
-            ean: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Ean? = nil,
-            upc: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Upc? = nil,
-            barcode: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Barcode? = nil,
-            sku: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Sku? = nil
+            q: String? = nil,
+            quantity: MedusaContracts4.Admin.Reservations.Request.ListQuery.Quantity? = nil
         ) {
             self.fields = fields
             self.offset = offset
             self.limit = limit
             self.order = order
-            self.q = q
-            self.id = id
-            self.manageInventory = manageInventory
-            self.allowBackorder = allowBackorder
+            self.locationId = locationId
+            self.inventoryItemId = inventoryItemId
+            self.lineItemId = lineItemId
+            self.createdBy = createdBy
+            self.description = description
             self.createdAt = createdAt
             self.updatedAt = updatedAt
             self.deletedAt = deletedAt
-            self.and = and
-            self.or = or
             self.withDeleted = withDeleted
-            self.ean = ean
-            self.upc = upc
-            self.barcode = barcode
-            self.sku = sku
+            self.q = q
+            self.quantity = quantity
         }
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request {
+extension MedusaContracts4.Admin.Reservations.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         public var fields: String?
@@ -183,80 +154,28 @@ extension MedusaContracts4.Admin.Products.Variants.Request {
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request {
+extension MedusaContracts4.Admin.Reservations.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var title: String
-        public var prices: [Medusa.AdminCreateProductVariantPrice]
-        public var sku: String?
-        public var ean: String?
-        public var upc: String?
-        public var barcode: String?
-        public var hsCode: String?
-        public var midCode: String?
-        public var allowBackorder: Bool?
-        public var manageInventory: Bool?
-        public var variantRank: Double?
-        public var weight: Double?
-        public var length: Double?
-        public var height: Double?
-        public var width: Double?
-        public var originCountry: String?
-        public var material: String?
+        public var locationId: String
+        public var inventoryItemId: String
+        public var quantity: Double
+        public var lineItemId: String?
+        public var description: String?
         public var metadata: JSON?
-        public var options: JSON?
-        public var inventoryItems: [Medusa.AdminCreateProductVariantInventoryKit]?
-        public var additionalData: JSON?
 
-        public init(
-            title: String,
-            prices: [Medusa.AdminCreateProductVariantPrice],
-            sku: String? = nil,
-            ean: String? = nil,
-            upc: String? = nil,
-            barcode: String? = nil,
-            hsCode: String? = nil,
-            midCode: String? = nil,
-            allowBackorder: Bool? = nil,
-            manageInventory: Bool? = nil,
-            variantRank: Double? = nil,
-            weight: Double? = nil,
-            length: Double? = nil,
-            height: Double? = nil,
-            width: Double? = nil,
-            originCountry: String? = nil,
-            material: String? = nil,
-            metadata: JSON? = nil,
-            options: JSON? = nil,
-            inventoryItems: [Medusa.AdminCreateProductVariantInventoryKit]? = nil,
-            additionalData: JSON? = nil
-        ) {
-            self.title = title
-            self.prices = prices
-            self.sku = sku
-            self.ean = ean
-            self.upc = upc
-            self.barcode = barcode
-            self.hsCode = hsCode
-            self.midCode = midCode
-            self.allowBackorder = allowBackorder
-            self.manageInventory = manageInventory
-            self.variantRank = variantRank
-            self.weight = weight
-            self.length = length
-            self.height = height
-            self.width = width
-            self.originCountry = originCountry
-            self.material = material
+        public init(locationId: String, inventoryItemId: String, quantity: Double, lineItemId: String? = nil, description: String? = nil, metadata: JSON? = nil) {
+            self.locationId = locationId
+            self.inventoryItemId = inventoryItemId
+            self.quantity = quantity
+            self.lineItemId = lineItemId
+            self.description = description
             self.metadata = metadata
-            self.options = options
-            self.inventoryItems = inventoryItems
-            self.additionalData = additionalData
         }
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request {
+extension MedusaContracts4.Admin.Reservations.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var fields: String?
@@ -267,7 +186,7 @@ extension MedusaContracts4.Admin.Products.Variants.Request {
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request {
+extension MedusaContracts4.Admin.Reservations.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         public var fields: String?
@@ -278,109 +197,60 @@ extension MedusaContracts4.Admin.Products.Variants.Request {
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request {
+extension MedusaContracts4.Admin.Reservations.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
-        public var title: String?
-        public var sku: String?
-        public var ean: String?
-        public var upc: String?
-        public var barcode: String?
-        public var hsCode: String?
-        public var midCode: String?
-        public var allowBackorder: Bool?
-        public var manageInventory: Bool?
-        public var variantRank: Double?
-        public var weight: Double?
-        public var length: Double?
-        public var height: Double?
-        public var width: Double?
-        public var originCountry: String?
-        public var material: String?
+        public var locationId: String?
+        public var quantity: Double?
+        public var description: String?
         public var metadata: JSON?
-        public var prices: [Medusa.AdminCreateProductVariantPrice]?
-        public var options: JSON?
-        public var additionalData: JSON?
 
-        public init(
-            title: String? = nil,
-            sku: String? = nil,
-            ean: String? = nil,
-            upc: String? = nil,
-            barcode: String? = nil,
-            hsCode: String? = nil,
-            midCode: String? = nil,
-            allowBackorder: Bool? = nil,
-            manageInventory: Bool? = nil,
-            variantRank: Double? = nil,
-            weight: Double? = nil,
-            length: Double? = nil,
-            height: Double? = nil,
-            width: Double? = nil,
-            originCountry: String? = nil,
-            material: String? = nil,
-            metadata: JSON? = nil,
-            prices: [Medusa.AdminCreateProductVariantPrice]? = nil,
-            options: JSON? = nil,
-            additionalData: JSON? = nil
-        ) {
-            self.title = title
-            self.sku = sku
-            self.ean = ean
-            self.upc = upc
-            self.barcode = barcode
-            self.hsCode = hsCode
-            self.midCode = midCode
-            self.allowBackorder = allowBackorder
-            self.manageInventory = manageInventory
-            self.variantRank = variantRank
-            self.weight = weight
-            self.length = length
-            self.height = height
-            self.width = width
-            self.originCountry = originCountry
-            self.material = material
+        public init(locationId: String? = nil, quantity: Double? = nil, description: String? = nil, metadata: JSON? = nil) {
+            self.locationId = locationId
+            self.quantity = quantity
+            self.description = description
             self.metadata = metadata
-            self.prices = prices
-            self.options = options
-            self.additionalData = additionalData
         }
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct DeleteQuery: Hashable, Sendable, Form.Coded {
-        public var fields: String?
-
-        public init(fields: String? = nil) {
-            self.fields = fields
-        }
-    }
-}
-
-extension MedusaContracts4.Admin.Products.Variants {
+extension MedusaContracts4.Admin.Reservations {
     public enum Reply {}
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Reply {
+extension MedusaContracts4.Admin.Reservations.Reply {
     @Coded(keys: .snake, nulls: .omitted)
     public struct List: Hashable, Sendable, JSON.Coded {
         public var limit: Double
         public var offset: Double
         public var count: Double
-        public var variants: [Medusa.AdminProductVariant]
+        public var reservations: [Medusa.AdminReservation]
 
-        public init(limit: Double, offset: Double, count: Double, variants: [Medusa.AdminProductVariant]) {
+        public init(limit: Double, offset: Double, count: Double, reservations: [Medusa.AdminReservation]) {
             self.limit = limit
             self.offset = offset
             self.count = count
-            self.variants = variants
+            self.reservations = reservations
         }
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Id {
+extension MedusaContracts4.Admin.Reservations.Reply {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Delete: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var object: String
+        public var deleted: Bool
+
+        public init(id: String, object: String, deleted: Bool) {
+            self.id = id
+            self.object = object
+            self.deleted = deleted
+        }
+    }
+}
+
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.LocationId {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -398,7 +268,7 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Id {
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.CreatedAt.Eq {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.InventoryItemId {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -416,7 +286,137 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.CreatedAt.E
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.CreatedAt.Not {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.LineItemId {
+    public static var fields: Medusa.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 2 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
+            }
+        )
+    }
+}
+
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.CreatedBy {
+    public static var fields: Medusa.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 2 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
+            }
+        )
+    }
+}
+
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.Description {
+    public static var fields: Medusa.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(MedusaContracts4.Admin.Reservations.Request.ListQuery.Description.Object.fields, node) { return .object(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 2 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .object(let value): try MedusaContracts4.Admin.Reservations.Request.ListQuery.Description.Object.fields.serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
+            }
+        )
+    }
+}
+
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.Description {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Object: Hashable, Sendable, Form.Coded {
+        @Named("$eq")
+        public var eq: String?
+        @Named("$ne")
+        public var ne: String?
+        @Named("$in")
+        public var `in`: [String]?
+        @Named("$nin")
+        public var nin: [String]?
+        @Named("$like")
+        public var like: String?
+        @Named("$ilike")
+        public var ilike: String?
+        @Named("$re")
+        public var re: String?
+        @Named("$contains")
+        public var contains: [String]?
+        @Named("$gt")
+        public var gt: String?
+        @Named("$gte")
+        public var gte: String?
+        @Named("$lt")
+        public var lt: String?
+        @Named("$lte")
+        public var lte: String?
+
+        public init(
+            eq: String? = nil,
+            ne: String? = nil,
+            in: [String]? = nil,
+            nin: [String]? = nil,
+            like: String? = nil,
+            ilike: String? = nil,
+            re: String? = nil,
+            contains: [String]? = nil,
+            gt: String? = nil,
+            gte: String? = nil,
+            lt: String? = nil,
+            lte: String? = nil
+        ) {
+            self.eq = eq
+            self.ne = ne
+            self.`in` = `in`
+            self.nin = nin
+            self.like = like
+            self.ilike = ilike
+            self.re = re
+            self.contains = contains
+            self.gt = gt
+            self.gte = gte
+            self.lt = lt
+            self.lte = lte
+        }
+    }
+}
+
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.CreatedAt.Eq {
+    public static var fields: Medusa.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 2 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
+            }
+        )
+    }
+}
+
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.CreatedAt.Not {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -436,14 +436,14 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.CreatedAt.N
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.CreatedAt {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.CreatedAt {
     public indirect enum Eq: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.CreatedAt {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.CreatedAt {
     public indirect enum Not: Hashable, Sendable, Form.Coded {
         case text(String)
         case object([String: String])
@@ -451,7 +451,7 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.CreatedAt {
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.UpdatedAt.Eq {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.UpdatedAt.Eq {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -469,7 +469,7 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.UpdatedAt.E
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.UpdatedAt.Not {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.UpdatedAt.Not {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -489,14 +489,14 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.UpdatedAt.N
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.UpdatedAt {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.UpdatedAt {
     public indirect enum Eq: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.UpdatedAt {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.UpdatedAt {
     public indirect enum Not: Hashable, Sendable, Form.Coded {
         case text(String)
         case object([String: String])
@@ -504,7 +504,7 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.UpdatedAt {
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.DeletedAt.Eq {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.DeletedAt.Eq {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -522,7 +522,7 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.DeletedAt.E
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.DeletedAt.Not {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.DeletedAt.Not {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -542,14 +542,14 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.DeletedAt.N
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.DeletedAt {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.DeletedAt {
     public indirect enum Eq: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.DeletedAt {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.DeletedAt {
     public indirect enum Not: Hashable, Sendable, Form.Coded {
         case text(String)
         case object([String: String])
@@ -557,7 +557,7 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.DeletedAt {
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Ean {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.Quantity.Eq {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -575,16 +575,18 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Ean {
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Upc {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.Quantity.Not {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(Form.Dictionary(String.fields), node) { return .object(value) }
                 if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
                 if let value = Medusa.read(String.fields, node) { return .text(value) }
-                throw .shape(path: [], expected: "one of 2 forms")
+                throw .shape(path: [], expected: "one of 3 forms")
             },
             write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
                 switch value {
+                case .object(let value): try Form.Dictionary(String.fields).serialize(value, into: &node)
                 case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
                 case .text(let value): try String.fields.serialize(value, into: &node)
                 }
@@ -593,50 +595,57 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Upc {
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Barcode {
-    public static var fields: Medusa.Choices<Self> {
-        .init(
-            read: { (node: Form.Node) throws(Form.Error) in
-                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
-                if let value = Medusa.read(String.fields, node) { return .text(value) }
-                throw .shape(path: [], expected: "one of 2 forms")
-            },
-            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
-                switch value {
-                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
-                case .text(let value): try String.fields.serialize(value, into: &node)
-                }
-            }
-        )
-    }
-}
-
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery.Sku {
-    public static var fields: Medusa.Choices<Self> {
-        .init(
-            read: { (node: Form.Node) throws(Form.Error) in
-                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
-                if let value = Medusa.read(String.fields, node) { return .text(value) }
-                throw .shape(path: [], expected: "one of 2 forms")
-            },
-            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
-                switch value {
-                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
-                case .text(let value): try String.fields.serialize(value, into: &node)
-                }
-            }
-        )
-    }
-}
-
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
-    public indirect enum Id: Hashable, Sendable, Form.Coded {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.Quantity {
+    public indirect enum Eq: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery.Quantity {
+    public indirect enum Not: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case object([String: String])
+        case list([String])
+    }
+}
+
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery {
+    public indirect enum LocationId: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case list([String])
+    }
+}
+
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery {
+    public indirect enum InventoryItemId: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case list([String])
+    }
+}
+
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery {
+    public indirect enum LineItemId: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case list([String])
+    }
+}
+
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery {
+    public indirect enum CreatedBy: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case list([String])
+    }
+}
+
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery {
+    public indirect enum Description: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case object(MedusaContracts4.Admin.Reservations.Request.ListQuery.Description.Object)
+    }
+}
+
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery {
     @Form(keys: .snake, arrays: .repeated)
     public struct CreatedAt: Hashable, Sendable, Form.Coded {
         @Named("$and")
@@ -644,7 +653,7 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
         @Named("$or")
         public var or: [[String: String]]?
         @Named("$eq")
-        public var eq: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.CreatedAt.Eq?
+        public var eq: MedusaContracts4.Admin.Reservations.Request.ListQuery.CreatedAt.Eq?
         @Named("$ne")
         public var ne: String?
         @Named("$in")
@@ -652,7 +661,7 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
         @Named("$nin")
         public var nin: [String]?
         @Named("$not")
-        public var not: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.CreatedAt.Not?
+        public var not: MedusaContracts4.Admin.Reservations.Request.ListQuery.CreatedAt.Not?
         @Named("$gt")
         public var gt: String?
         @Named("$gte")
@@ -681,11 +690,11 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
         public init(
             and: [[String: String]]? = nil,
             or: [[String: String]]? = nil,
-            eq: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.CreatedAt.Eq? = nil,
+            eq: MedusaContracts4.Admin.Reservations.Request.ListQuery.CreatedAt.Eq? = nil,
             ne: String? = nil,
             in: [String]? = nil,
             nin: [String]? = nil,
-            not: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.CreatedAt.Not? = nil,
+            not: MedusaContracts4.Admin.Reservations.Request.ListQuery.CreatedAt.Not? = nil,
             gt: String? = nil,
             gte: String? = nil,
             lt: String? = nil,
@@ -722,7 +731,7 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery {
     @Form(keys: .snake, arrays: .repeated)
     public struct UpdatedAt: Hashable, Sendable, Form.Coded {
         @Named("$and")
@@ -730,7 +739,7 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
         @Named("$or")
         public var or: [[String: String]]?
         @Named("$eq")
-        public var eq: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.UpdatedAt.Eq?
+        public var eq: MedusaContracts4.Admin.Reservations.Request.ListQuery.UpdatedAt.Eq?
         @Named("$ne")
         public var ne: String?
         @Named("$in")
@@ -738,7 +747,7 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
         @Named("$nin")
         public var nin: [String]?
         @Named("$not")
-        public var not: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.UpdatedAt.Not?
+        public var not: MedusaContracts4.Admin.Reservations.Request.ListQuery.UpdatedAt.Not?
         @Named("$gt")
         public var gt: String?
         @Named("$gte")
@@ -767,11 +776,11 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
         public init(
             and: [[String: String]]? = nil,
             or: [[String: String]]? = nil,
-            eq: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.UpdatedAt.Eq? = nil,
+            eq: MedusaContracts4.Admin.Reservations.Request.ListQuery.UpdatedAt.Eq? = nil,
             ne: String? = nil,
             in: [String]? = nil,
             nin: [String]? = nil,
-            not: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.UpdatedAt.Not? = nil,
+            not: MedusaContracts4.Admin.Reservations.Request.ListQuery.UpdatedAt.Not? = nil,
             gt: String? = nil,
             gte: String? = nil,
             lt: String? = nil,
@@ -808,7 +817,7 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery {
     @Form(keys: .snake, arrays: .repeated)
     public struct DeletedAt: Hashable, Sendable, Form.Coded {
         @Named("$and")
@@ -816,7 +825,7 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
         @Named("$or")
         public var or: [[String: String]]?
         @Named("$eq")
-        public var eq: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.DeletedAt.Eq?
+        public var eq: MedusaContracts4.Admin.Reservations.Request.ListQuery.DeletedAt.Eq?
         @Named("$ne")
         public var ne: String?
         @Named("$in")
@@ -824,7 +833,7 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
         @Named("$nin")
         public var nin: [String]?
         @Named("$not")
-        public var not: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.DeletedAt.Not?
+        public var not: MedusaContracts4.Admin.Reservations.Request.ListQuery.DeletedAt.Not?
         @Named("$gt")
         public var gt: String?
         @Named("$gte")
@@ -853,11 +862,11 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
         public init(
             and: [[String: String]]? = nil,
             or: [[String: String]]? = nil,
-            eq: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.DeletedAt.Eq? = nil,
+            eq: MedusaContracts4.Admin.Reservations.Request.ListQuery.DeletedAt.Eq? = nil,
             ne: String? = nil,
             in: [String]? = nil,
             nin: [String]? = nil,
-            not: MedusaContracts4.Admin.Products.Variants.Request.ListQuery.DeletedAt.Not? = nil,
+            not: MedusaContracts4.Admin.Reservations.Request.ListQuery.DeletedAt.Not? = nil,
             gt: String? = nil,
             gte: String? = nil,
             lt: String? = nil,
@@ -894,30 +903,88 @@ extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
     }
 }
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
-    public indirect enum Ean: Hashable, Sendable, Form.Coded {
-        case text(String)
-        case list([String])
-    }
-}
+extension MedusaContracts4.Admin.Reservations.Request.ListQuery {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Quantity: Hashable, Sendable, Form.Coded {
+        @Named("$and")
+        public var and: [[String: String]]?
+        @Named("$or")
+        public var or: [[String: String]]?
+        @Named("$eq")
+        public var eq: MedusaContracts4.Admin.Reservations.Request.ListQuery.Quantity.Eq?
+        @Named("$ne")
+        public var ne: Double?
+        @Named("$in")
+        public var `in`: [Double]?
+        @Named("$nin")
+        public var nin: [Double]?
+        @Named("$not")
+        public var not: MedusaContracts4.Admin.Reservations.Request.ListQuery.Quantity.Not?
+        @Named("$gt")
+        public var gt: Double?
+        @Named("$gte")
+        public var gte: Double?
+        @Named("$lt")
+        public var lt: Double?
+        @Named("$lte")
+        public var lte: Double?
+        @Named("$like")
+        public var like: Double?
+        @Named("$re")
+        public var re: Double?
+        @Named("$ilike")
+        public var ilike: Double?
+        @Named("$fulltext")
+        public var fulltext: Double?
+        @Named("$overlap")
+        public var overlap: [Double]?
+        @Named("$contains")
+        public var contains: [Double]?
+        @Named("$contained")
+        public var contained: [Double]?
+        @Named("$exists")
+        public var exists: Bool?
 
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
-    public indirect enum Upc: Hashable, Sendable, Form.Coded {
-        case text(String)
-        case list([String])
-    }
-}
-
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
-    public indirect enum Barcode: Hashable, Sendable, Form.Coded {
-        case text(String)
-        case list([String])
-    }
-}
-
-extension MedusaContracts4.Admin.Products.Variants.Request.ListQuery {
-    public indirect enum Sku: Hashable, Sendable, Form.Coded {
-        case text(String)
-        case list([String])
+        public init(
+            and: [[String: String]]? = nil,
+            or: [[String: String]]? = nil,
+            eq: MedusaContracts4.Admin.Reservations.Request.ListQuery.Quantity.Eq? = nil,
+            ne: Double? = nil,
+            in: [Double]? = nil,
+            nin: [Double]? = nil,
+            not: MedusaContracts4.Admin.Reservations.Request.ListQuery.Quantity.Not? = nil,
+            gt: Double? = nil,
+            gte: Double? = nil,
+            lt: Double? = nil,
+            lte: Double? = nil,
+            like: Double? = nil,
+            re: Double? = nil,
+            ilike: Double? = nil,
+            fulltext: Double? = nil,
+            overlap: [Double]? = nil,
+            contains: [Double]? = nil,
+            contained: [Double]? = nil,
+            exists: Bool? = nil
+        ) {
+            self.and = and
+            self.or = or
+            self.eq = eq
+            self.ne = ne
+            self.`in` = `in`
+            self.nin = nin
+            self.not = not
+            self.gt = gt
+            self.gte = gte
+            self.lt = lt
+            self.lte = lte
+            self.like = like
+            self.re = re
+            self.ilike = ilike
+            self.fulltext = fulltext
+            self.overlap = overlap
+            self.contains = contains
+            self.contained = contained
+            self.exists = exists
+        }
     }
 }

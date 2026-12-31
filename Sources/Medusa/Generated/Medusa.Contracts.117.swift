@@ -1,44 +1,34 @@
-public import Medusa_Contracts_4
+import Medusa_Contracts_4
 public import Medusa_Types
+public import Medusa_Types_1
 
-extension Medusa.Path.Admin.Promotions {
-    public struct RuleAttribute: Sendable {
+extension Medusa.Path.Admin {
+    public struct PropertyLabels: Sendable {
         package let contract: MedusaContracts.API
-        package let ruleType: String
-        package let ruleAttributeId: String
     }
 }
 
-extension Medusa.Path.Admin.Promotions {
-    public func ruleAttribute(_ ruleType: String, _ ruleAttributeId: String) -> Medusa.Path.Admin.Promotions.RuleAttribute {
-        .init(contract: contract, ruleType: ruleType, ruleAttributeId: ruleAttributeId)
-    }
+extension Medusa.Path.Admin {
+    public var propertyLabels: Medusa.Path.Admin.PropertyLabels { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.Promotions.RuleAttribute {
+extension Medusa.Path.Admin.PropertyLabels {
     public func list(
-        offset: Double? = nil,
+        entity: String? = nil,
+        property: String? = nil,
+        q: String? = nil,
         limit: Double? = nil,
+        offset: Double? = nil,
         order: String? = nil,
         withDeleted: Bool? = nil,
-        applicationMethodTargetType: String? = nil,
-        q: String? = nil,
-        value: MedusaContracts4.Admin.Promotions.RuleValueOptions.Request.ListQuery.Value? = nil,
         fields: String? = nil
-    ) async throws(Medusa.Failure) -> MedusaContracts4.Admin.Promotions.RuleValueOptions.Reply.List {
-        try await self.contract.admin.promotions.ruleValueOptions.list(
-            ruleType: self.ruleType,
-            ruleAttributeId: self.ruleAttributeId,
-            MedusaContracts4.Admin.Promotions.RuleValueOptions.Request.ListQuery(
-                offset: offset,
-                limit: limit,
-                order: order,
-                withDeleted: withDeleted,
-                applicationMethodTargetType: applicationMethodTargetType,
-                q: q,
-                value: value,
-                fields: fields
-            )
+    ) async throws(Medusa.Failure) -> Medusa.AdminPropertyLabelListResponse {
+        try await self.contract.admin.propertyLabels.list(
+            MedusaContracts4.Admin.PropertyLabels.Request.ListQuery(entity: entity, property: property, q: q, limit: limit, offset: offset, order: order, withDeleted: withDeleted, fields: fields)
         )
+    }
+
+    public func create(entity: String, property: String, label: String, description: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminPropertyLabelResponse {
+        try await self.contract.admin.propertyLabels.create(MedusaContracts4.Admin.PropertyLabels.Request.Create(entity: entity, property: property, label: label, description: description))
     }
 }

@@ -1,23 +1,19 @@
-public import Medusa_Contracts_3
-public import Medusa_Types
+public import Medusa_Contracts_2
+public import Medusa_Types_2
 
-extension Medusa.Path.Admin {
-    public struct OrderEdit: Sendable {
+extension Medusa.Path.Admin.OrderEdit {
+    public struct Items: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
-extension Medusa.Path.Admin {
-    public func orderEdit(_ id: String) -> Medusa.Path.Admin.OrderEdit { .init(contract: contract, id: id) }
+extension Medusa.Path.Admin.OrderEdit {
+    public var items: Medusa.Path.Admin.OrderEdit.Items { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.OrderEdit {
-    public func delete() async throws(Medusa.Failure) -> MedusaContracts3.Admin.OrderEdits.Reply.Delete { try await self.contract.admin.orderEdits.delete(id: self.id) }
-
-    public func confirm() async throws(Medusa.Failure) -> Medusa.AdminOrderEditPreviewResponse { try await self.contract.admin.orderEdits.confirm(id: self.id) }
-
-    public func request(noNotification: Bool? = nil) async throws(Medusa.Failure) -> Medusa.AdminOrderEditPreviewResponse {
-        try await self.contract.admin.orderEdits.request(id: self.id, MedusaContracts3.Admin.OrderEdits.RequestValues.Request(noNotification: noNotification))
+extension Medusa.Path.Admin.OrderEdit.Items {
+    public func create(items: [MedusaContracts2.Admin.OrderEdits.Items.Request.Create.Items]? = nil) async throws(Medusa.Failure) -> Medusa.AdminOrderEditPreviewResponse {
+        try await self.contract.admin.orderEdits.items.create(id: self.id, MedusaContracts2.Admin.OrderEdits.Items.Request.Create(items: items))
     }
 }

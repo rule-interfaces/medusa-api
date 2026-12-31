@@ -1,21 +1,23 @@
 public import Medusa_Types
+public import Medusa_Types_2
 
 extension Medusa.Path.Store {
-    public struct Region: Sendable {
+    public struct ReturnReason: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
 extension Medusa.Path.Store {
-    public func region(_ id: String) -> Medusa.Path.Store.Region { .init(contract: contract, id: id) }
+    public func returnReason(_ id: String) -> Medusa.Path.Store.ReturnReason { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Store.Region {
-    public func get(
-        _ query: MedusaContracts.API.Store.Regions.Request.GetQuery,
-        _ headers: MedusaContracts.API.Store.Regions.Request.GetHeaders
-    ) async throws(Medusa.Failure) -> MedusaContracts.API.Store.Regions.Reply.Get {
-        try await self.contract.store.regions.get(id: self.id, query, headers)
+extension Medusa.Path.Store.ReturnReason {
+    public func get(fields: String? = nil, locale: String? = nil, xMedusaLocale: String? = nil) async throws(Medusa.Failure) -> Medusa.StoreReturnReasonResponse {
+        try await self.contract.store.returnReasons.get(
+            id: self.id,
+            MedusaContracts.API.Store.ReturnReasons.Request.GetQuery(fields: fields, locale: locale),
+            MedusaContracts.API.Store.ReturnReasons.Request.GetHeaders(xMedusaLocale: xMedusaLocale)
+        )
     }
 }

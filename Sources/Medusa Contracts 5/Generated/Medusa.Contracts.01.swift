@@ -11,116 +11,97 @@ public import JSON
 public import JSON_Macros
 public import Medusa_Types
 public import Medusa_Types_1
+public import Medusa_Types_2
 
 extension MedusaContracts5.Admin {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct SalesChannels: SalesChannels.Interface, Sendable {
+    public struct ShippingProfiles: ShippingProfiles.Interface, Sendable {
         public protocol Interface {
-            func list(_ query: MedusaContracts5.Admin.SalesChannels.Request.ListQuery) async throws(Medusa.Failure) -> MedusaContracts5.Admin.SalesChannels.Reply.List
+            func list(_ query: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery) async throws(Medusa.Failure) -> MedusaContracts5.Admin.ShippingProfiles.Reply.List
             func create(
-                _ query: MedusaContracts5.Admin.SalesChannels.Request.CreateQuery,
-                _ request: MedusaContracts5.Admin.SalesChannels.Request.Create
-            ) async throws(Medusa.Failure) -> Medusa.AdminSalesChannelResponse
-            func get(id: String, _ query: MedusaContracts5.Admin.SalesChannels.Request.GetQuery) async throws(Medusa.Failure) -> Medusa.AdminSalesChannelResponse
+                _ query: MedusaContracts5.Admin.ShippingProfiles.Request.CreateQuery,
+                _ request: MedusaContracts5.Admin.ShippingProfiles.Request.Create
+            ) async throws(Medusa.Failure) -> Medusa.AdminShippingProfileResponse
+            func get(id: String, _ query: MedusaContracts5.Admin.ShippingProfiles.Request.GetQuery) async throws(Medusa.Failure) -> Medusa.AdminShippingProfileResponse
             func update(
                 id: String,
-                _ query: MedusaContracts5.Admin.SalesChannels.Request.UpdateQuery,
-                _ request: MedusaContracts5.Admin.SalesChannels.Request.Update
-            ) async throws(Medusa.Failure) -> Medusa.AdminSalesChannelResponse
-            func delete(id: String) async throws(Medusa.Failure) -> Medusa.AdminSalesChannelDeleteResponse
-            func products(
-                id: String,
-                _ query: MedusaContracts5.Admin.SalesChannels.Request.ProductsQuery,
-                _ request: MedusaContracts5.Admin.SalesChannels.Request.Products
-            ) async throws(Medusa.Failure) -> Medusa.AdminSalesChannelResponse
+                _ query: MedusaContracts5.Admin.ShippingProfiles.Request.UpdateQuery,
+                _ request: MedusaContracts5.Admin.ShippingProfiles.Request.Update
+            ) async throws(Medusa.Failure) -> Medusa.AdminShippingProfileResponse
+            func delete(id: String) async throws(Medusa.Failure) -> Medusa.AdminShippingProfileDeleteResponse
         }
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels: HTTP.Interface {}
+extension MedusaContracts5.Admin.ShippingProfiles: HTTP.Interface {}
 
-extension MedusaContracts5.Admin.SalesChannels.List: HTTP.Operation {
+extension MedusaContracts5.Admin.ShippingProfiles.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "admin/sales-channels"
-        HTTP.Query.form(MedusaContracts5.Admin.SalesChannels.Request.ListQuery.self)
+        "admin/shipping-profiles"
+        HTTP.Query.form(MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.self)
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Create: HTTP.Operation {
+extension MedusaContracts5.Admin.ShippingProfiles.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "admin/sales-channels"
-        HTTP.Query.form(MedusaContracts5.Admin.SalesChannels.Request.CreateQuery.self)
-        HTTP.Body.json(MedusaContracts5.Admin.SalesChannels.Request.Create.self)
+        "admin/shipping-profiles"
+        HTTP.Query.form(MedusaContracts5.Admin.ShippingProfiles.Request.CreateQuery.self)
+        HTTP.Body.json(MedusaContracts5.Admin.ShippingProfiles.Request.Create.self)
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Get: HTTP.Operation {
+extension MedusaContracts5.Admin.ShippingProfiles.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "admin/sales-channels"
+        "admin/shipping-profiles"
         \.id
-        HTTP.Query.form(MedusaContracts5.Admin.SalesChannels.Request.GetQuery.self)
+        HTTP.Query.form(MedusaContracts5.Admin.ShippingProfiles.Request.GetQuery.self)
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Update: HTTP.Operation {
+extension MedusaContracts5.Admin.ShippingProfiles.Update: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "admin/sales-channels"
+        "admin/shipping-profiles"
         \.id
-        HTTP.Query.form(MedusaContracts5.Admin.SalesChannels.Request.UpdateQuery.self)
-        HTTP.Body.json(MedusaContracts5.Admin.SalesChannels.Request.Update.self)
+        HTTP.Query.form(MedusaContracts5.Admin.ShippingProfiles.Request.UpdateQuery.self)
+        HTTP.Body.json(MedusaContracts5.Admin.ShippingProfiles.Request.Update.self)
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Delete: HTTP.Operation {
+extension MedusaContracts5.Admin.ShippingProfiles.Delete: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .delete
-        "admin/sales-channels"
+        "admin/shipping-profiles"
         \.id
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Products: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "admin/sales-channels"
-        \.id
-        "products"
-        HTTP.Query.form(MedusaContracts5.Admin.SalesChannels.Request.ProductsQuery.self)
-        HTTP.Body.json(MedusaContracts5.Admin.SalesChannels.Request.Products.self)
-    }
-}
-
-extension MedusaContracts5.Admin.SalesChannels {
+extension MedusaContracts5.Admin.ShippingProfiles {
     public enum Request {}
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request {
+extension MedusaContracts5.Admin.ShippingProfiles.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var fields: String?
         public var offset: Double?
         public var limit: Double?
         public var order: String?
+        public var id: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.Id?
         public var q: String?
-        public var id: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.Id?
-        public var name: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.Name?
-        public var description: String?
-        public var isDisabled: Bool?
-        public var createdAt: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.CreatedAt?
-        public var updatedAt: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.UpdatedAt?
-        public var deletedAt: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.DeletedAt?
-        public var locationId: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.LocationId?
-        public var publishableKeyId: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.PublishableKeyId?
+        public var type: String?
+        public var name: String?
+        public var createdAt: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.CreatedAt?
+        public var updatedAt: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.UpdatedAt?
+        public var deletedAt: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.DeletedAt?
         @Named("$and")
         public var and: [[String: String]]?
         @Named("$or")
@@ -133,16 +114,13 @@ extension MedusaContracts5.Admin.SalesChannels.Request {
             offset: Double? = nil,
             limit: Double? = nil,
             order: String? = nil,
+            id: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.Id? = nil,
             q: String? = nil,
-            id: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.Id? = nil,
-            name: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.Name? = nil,
-            description: String? = nil,
-            isDisabled: Bool? = nil,
-            createdAt: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.CreatedAt? = nil,
-            updatedAt: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.UpdatedAt? = nil,
-            deletedAt: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.DeletedAt? = nil,
-            locationId: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.LocationId? = nil,
-            publishableKeyId: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.PublishableKeyId? = nil,
+            type: String? = nil,
+            name: String? = nil,
+            createdAt: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.CreatedAt? = nil,
+            updatedAt: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.UpdatedAt? = nil,
+            deletedAt: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.DeletedAt? = nil,
             and: [[String: String]]? = nil,
             or: [[String: String]]? = nil,
             withDeleted: Bool? = nil
@@ -151,16 +129,13 @@ extension MedusaContracts5.Admin.SalesChannels.Request {
             self.offset = offset
             self.limit = limit
             self.order = order
-            self.q = q
             self.id = id
+            self.q = q
+            self.type = type
             self.name = name
-            self.description = description
-            self.isDisabled = isDisabled
             self.createdAt = createdAt
             self.updatedAt = updatedAt
             self.deletedAt = deletedAt
-            self.locationId = locationId
-            self.publishableKeyId = publishableKeyId
             self.and = and
             self.or = or
             self.withDeleted = withDeleted
@@ -168,7 +143,7 @@ extension MedusaContracts5.Admin.SalesChannels.Request {
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request {
+extension MedusaContracts5.Admin.ShippingProfiles.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         public var fields: String?
@@ -179,24 +154,22 @@ extension MedusaContracts5.Admin.SalesChannels.Request {
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request {
+extension MedusaContracts5.Admin.ShippingProfiles.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
         public var name: String
-        public var description: String?
-        public var isDisabled: Bool?
+        public var type: String
         public var metadata: JSON?
 
-        public init(name: String, description: String? = nil, isDisabled: Bool? = nil, metadata: JSON? = nil) {
+        public init(name: String, type: String, metadata: JSON? = nil) {
             self.name = name
-            self.description = description
-            self.isDisabled = isDisabled
+            self.type = type
             self.metadata = metadata
         }
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request {
+extension MedusaContracts5.Admin.ShippingProfiles.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var fields: String?
@@ -207,7 +180,7 @@ extension MedusaContracts5.Admin.SalesChannels.Request {
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request {
+extension MedusaContracts5.Admin.ShippingProfiles.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct UpdateQuery: Hashable, Sendable, Form.Coded {
         public var fields: String?
@@ -218,69 +191,43 @@ extension MedusaContracts5.Admin.SalesChannels.Request {
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request {
+extension MedusaContracts5.Admin.ShippingProfiles.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Update: Hashable, Sendable, JSON.Coded {
         public var name: String?
-        public var description: String?
-        public var isDisabled: Bool?
+        public var type: String?
         public var metadata: JSON?
 
-        public init(name: String? = nil, description: String? = nil, isDisabled: Bool? = nil, metadata: JSON? = nil) {
+        public init(name: String? = nil, type: String? = nil, metadata: JSON? = nil) {
             self.name = name
-            self.description = description
-            self.isDisabled = isDisabled
+            self.type = type
             self.metadata = metadata
         }
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ProductsQuery: Hashable, Sendable, Form.Coded {
-        public var fields: String?
-
-        public init(fields: String? = nil) {
-            self.fields = fields
-        }
-    }
-}
-
-extension MedusaContracts5.Admin.SalesChannels.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Products: Hashable, Sendable, JSON.Coded {
-        public var add: [String]?
-        public var remove: [String]?
-
-        public init(add: [String]? = nil, remove: [String]? = nil) {
-            self.add = add
-            self.remove = remove
-        }
-    }
-}
-
-extension MedusaContracts5.Admin.SalesChannels {
+extension MedusaContracts5.Admin.ShippingProfiles {
     public enum Reply {}
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Reply {
+extension MedusaContracts5.Admin.ShippingProfiles.Reply {
     @Coded(keys: .snake, nulls: .omitted)
     public struct List: Hashable, Sendable, JSON.Coded {
         public var limit: Double
         public var offset: Double
         public var count: Double
-        public var salesChannels: [Medusa.AdminSalesChannel]
+        public var shippingProfiles: [Medusa.AdminShippingProfile]
 
-        public init(limit: Double, offset: Double, count: Double, salesChannels: [Medusa.AdminSalesChannel]) {
+        public init(limit: Double, offset: Double, count: Double, shippingProfiles: [Medusa.AdminShippingProfile]) {
             self.limit = limit
             self.offset = offset
             self.count = count
-            self.salesChannels = salesChannels
+            self.shippingProfiles = shippingProfiles
         }
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.Id {
+extension MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.Id {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -298,7 +245,7 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.Id {
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.Name {
+extension MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.CreatedAt.Eq {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -316,25 +263,7 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.Name {
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.CreatedAt.Eq {
-    public static var fields: Medusa.Choices<Self> {
-        .init(
-            read: { (node: Form.Node) throws(Form.Error) in
-                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
-                if let value = Medusa.read(String.fields, node) { return .text(value) }
-                throw .shape(path: [], expected: "one of 2 forms")
-            },
-            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
-                switch value {
-                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
-                case .text(let value): try String.fields.serialize(value, into: &node)
-                }
-            }
-        )
-    }
-}
-
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.CreatedAt.Not {
+extension MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.CreatedAt.Not {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -354,14 +283,14 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.CreatedAt.Not {
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.CreatedAt {
+extension MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.CreatedAt {
     public indirect enum Eq: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.CreatedAt {
+extension MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.CreatedAt {
     public indirect enum Not: Hashable, Sendable, Form.Coded {
         case text(String)
         case object([String: String])
@@ -369,7 +298,7 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.CreatedAt {
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.UpdatedAt.Eq {
+extension MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.UpdatedAt.Eq {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -387,7 +316,7 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.UpdatedAt.Eq {
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.UpdatedAt.Not {
+extension MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.UpdatedAt.Not {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -407,14 +336,14 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.UpdatedAt.Not {
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.UpdatedAt {
+extension MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.UpdatedAt {
     public indirect enum Eq: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.UpdatedAt {
+extension MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.UpdatedAt {
     public indirect enum Not: Hashable, Sendable, Form.Coded {
         case text(String)
         case object([String: String])
@@ -422,7 +351,7 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.UpdatedAt {
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.DeletedAt.Eq {
+extension MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.DeletedAt.Eq {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -440,7 +369,7 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.DeletedAt.Eq {
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.DeletedAt.Not {
+extension MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.DeletedAt.Not {
     public static var fields: Medusa.Choices<Self> {
         .init(
             read: { (node: Form.Node) throws(Form.Error) in
@@ -460,14 +389,14 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.DeletedAt.Not {
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.DeletedAt {
+extension MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.DeletedAt {
     public indirect enum Eq: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.DeletedAt {
+extension MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.DeletedAt {
     public indirect enum Not: Hashable, Sendable, Form.Coded {
         case text(String)
         case object([String: String])
@@ -475,57 +404,14 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.DeletedAt {
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.LocationId {
-    public static var fields: Medusa.Choices<Self> {
-        .init(
-            read: { (node: Form.Node) throws(Form.Error) in
-                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
-                if let value = Medusa.read(String.fields, node) { return .text(value) }
-                throw .shape(path: [], expected: "one of 2 forms")
-            },
-            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
-                switch value {
-                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
-                case .text(let value): try String.fields.serialize(value, into: &node)
-                }
-            }
-        )
-    }
-}
-
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery.PublishableKeyId {
-    public static var fields: Medusa.Choices<Self> {
-        .init(
-            read: { (node: Form.Node) throws(Form.Error) in
-                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
-                if let value = Medusa.read(String.fields, node) { return .text(value) }
-                throw .shape(path: [], expected: "one of 2 forms")
-            },
-            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
-                switch value {
-                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
-                case .text(let value): try String.fields.serialize(value, into: &node)
-                }
-            }
-        )
-    }
-}
-
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
+extension MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery {
     public indirect enum Id: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
-    public indirect enum Name: Hashable, Sendable, Form.Coded {
-        case text(String)
-        case list([String])
-    }
-}
-
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
+extension MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery {
     @Form(keys: .snake, arrays: .repeated)
     public struct CreatedAt: Hashable, Sendable, Form.Coded {
         @Named("$and")
@@ -533,7 +419,7 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
         @Named("$or")
         public var or: [[String: String]]?
         @Named("$eq")
-        public var eq: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.CreatedAt.Eq?
+        public var eq: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.CreatedAt.Eq?
         @Named("$ne")
         public var ne: String?
         @Named("$in")
@@ -541,7 +427,7 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
         @Named("$nin")
         public var nin: [String]?
         @Named("$not")
-        public var not: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.CreatedAt.Not?
+        public var not: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.CreatedAt.Not?
         @Named("$gt")
         public var gt: String?
         @Named("$gte")
@@ -570,11 +456,11 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
         public init(
             and: [[String: String]]? = nil,
             or: [[String: String]]? = nil,
-            eq: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.CreatedAt.Eq? = nil,
+            eq: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.CreatedAt.Eq? = nil,
             ne: String? = nil,
             in: [String]? = nil,
             nin: [String]? = nil,
-            not: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.CreatedAt.Not? = nil,
+            not: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.CreatedAt.Not? = nil,
             gt: String? = nil,
             gte: String? = nil,
             lt: String? = nil,
@@ -611,7 +497,7 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
+extension MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery {
     @Form(keys: .snake, arrays: .repeated)
     public struct UpdatedAt: Hashable, Sendable, Form.Coded {
         @Named("$and")
@@ -619,7 +505,7 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
         @Named("$or")
         public var or: [[String: String]]?
         @Named("$eq")
-        public var eq: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.UpdatedAt.Eq?
+        public var eq: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.UpdatedAt.Eq?
         @Named("$ne")
         public var ne: String?
         @Named("$in")
@@ -627,7 +513,7 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
         @Named("$nin")
         public var nin: [String]?
         @Named("$not")
-        public var not: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.UpdatedAt.Not?
+        public var not: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.UpdatedAt.Not?
         @Named("$gt")
         public var gt: String?
         @Named("$gte")
@@ -656,11 +542,11 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
         public init(
             and: [[String: String]]? = nil,
             or: [[String: String]]? = nil,
-            eq: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.UpdatedAt.Eq? = nil,
+            eq: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.UpdatedAt.Eq? = nil,
             ne: String? = nil,
             in: [String]? = nil,
             nin: [String]? = nil,
-            not: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.UpdatedAt.Not? = nil,
+            not: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.UpdatedAt.Not? = nil,
             gt: String? = nil,
             gte: String? = nil,
             lt: String? = nil,
@@ -697,7 +583,7 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
     }
 }
 
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
+extension MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery {
     @Form(keys: .snake, arrays: .repeated)
     public struct DeletedAt: Hashable, Sendable, Form.Coded {
         @Named("$and")
@@ -705,7 +591,7 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
         @Named("$or")
         public var or: [[String: String]]?
         @Named("$eq")
-        public var eq: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.DeletedAt.Eq?
+        public var eq: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.DeletedAt.Eq?
         @Named("$ne")
         public var ne: String?
         @Named("$in")
@@ -713,7 +599,7 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
         @Named("$nin")
         public var nin: [String]?
         @Named("$not")
-        public var not: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.DeletedAt.Not?
+        public var not: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.DeletedAt.Not?
         @Named("$gt")
         public var gt: String?
         @Named("$gte")
@@ -742,11 +628,11 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
         public init(
             and: [[String: String]]? = nil,
             or: [[String: String]]? = nil,
-            eq: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.DeletedAt.Eq? = nil,
+            eq: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.DeletedAt.Eq? = nil,
             ne: String? = nil,
             in: [String]? = nil,
             nin: [String]? = nil,
-            not: MedusaContracts5.Admin.SalesChannels.Request.ListQuery.DeletedAt.Not? = nil,
+            not: MedusaContracts5.Admin.ShippingProfiles.Request.ListQuery.DeletedAt.Not? = nil,
             gt: String? = nil,
             gte: String? = nil,
             lt: String? = nil,
@@ -780,19 +666,5 @@ extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
             self.contained = contained
             self.exists = exists
         }
-    }
-}
-
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
-    public indirect enum LocationId: Hashable, Sendable, Form.Coded {
-        case text(String)
-        case list([String])
-    }
-}
-
-extension MedusaContracts5.Admin.SalesChannels.Request.ListQuery {
-    public indirect enum PublishableKeyId: Hashable, Sendable, Form.Coded {
-        case text(String)
-        case list([String])
     }
 }

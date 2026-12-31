@@ -3,11 +3,11 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminFileResponse: Hashable, Sendable, JSON.Coded {
-        public var file: Medusa.AdminFile
+    public struct AdminUserAuthProvidersResponse: Hashable, Sendable, JSON.Coded {
+        public var providers: [String]
 
-        public init(file: Medusa.AdminFile) {
-            self.file = file
+        public init(providers: [String]) {
+            self.providers = providers
         }
     }
 }

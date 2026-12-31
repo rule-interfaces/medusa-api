@@ -1,32 +1,19 @@
-public import Medusa_Contracts_2
+import Medusa_Contracts_2
 public import Medusa_Types
 
-extension Medusa.Path.Admin {
-    public struct DraftOrder: Sendable {
+extension Medusa.Path.Admin.DraftOrder {
+    public struct Edit: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
-extension Medusa.Path.Admin {
-    public func draftOrder(_ id: String) -> Medusa.Path.Admin.DraftOrder { .init(contract: contract, id: id) }
+extension Medusa.Path.Admin.DraftOrder {
+    public var edit: Medusa.Path.Admin.DraftOrder.Edit { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.DraftOrder {
-    public func get(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminDraftOrderResponse {
-        try await self.contract.admin.draftOrders.get(id: self.id, MedusaContracts2.Admin.DraftOrders.Request.GetQuery(fields: fields))
-    }
+extension Medusa.Path.Admin.DraftOrder.Edit {
+    public func create() async throws(Medusa.Failure) { try await self.contract.admin.draftOrders.edit.create(id: self.id) }
 
-    public func update(
-        _ query: MedusaContracts2.Admin.DraftOrders.Request.UpdateQuery,
-        _ request: MedusaContracts2.Admin.DraftOrders.Request.Update
-    ) async throws(Medusa.Failure) -> Medusa.AdminDraftOrderResponse {
-        try await self.contract.admin.draftOrders.update(id: self.id, query, request)
-    }
-
-    public func delete() async throws(Medusa.Failure) { try await self.contract.admin.draftOrders.delete(id: self.id) }
-
-    public func convertToOrder(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminOrderResponse {
-        try await self.contract.admin.draftOrders.convertToOrder(id: self.id, MedusaContracts2.Admin.DraftOrders.Request.ConvertToOrder(fields: fields))
-    }
+    public func delete() async throws(Medusa.Failure) { try await self.contract.admin.draftOrders.edit.delete(id: self.id) }
 }

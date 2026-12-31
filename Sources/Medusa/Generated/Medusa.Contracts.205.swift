@@ -1,28 +1,37 @@
 public import Medusa_Contracts_2
-public import Medusa_Types
+public import Medusa_Types_2
 
-extension Medusa.Path.Admin {
-    public struct InventoryItem: Sendable {
+extension Medusa.Path.Admin.InventoryItem {
+    public struct LocationLevels: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
-extension Medusa.Path.Admin {
-    public func inventoryItem(_ id: String) -> Medusa.Path.Admin.InventoryItem { .init(contract: contract, id: id) }
+extension Medusa.Path.Admin.InventoryItem {
+    public var locationLevels: Medusa.Path.Admin.InventoryItem.LocationLevels { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.InventoryItem {
-    public func get(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminInventoryItemResponse {
-        try await self.contract.admin.inventoryItems.get(id: self.id, MedusaContracts2.Admin.InventoryItems.Request.GetQuery(fields: fields))
+extension Medusa.Path.Admin.InventoryItem.LocationLevels {
+    public func list(
+        fields: String? = nil,
+        offset: Double? = nil,
+        limit: Double? = nil,
+        order: String? = nil,
+        withDeleted: Bool? = nil,
+        locationId: MedusaContracts2.Admin.InventoryItems.LocationLevels.Request.ListQuery.LocationId? = nil
+    ) async throws(Medusa.Failure) -> MedusaContracts2.Admin.InventoryItems.LocationLevels.Reply.List {
+        try await self.contract.admin.inventoryItems.locationLevels.list(
+            id: self.id,
+            MedusaContracts2.Admin.InventoryItems.LocationLevels.Request.ListQuery(fields: fields, offset: offset, limit: limit, order: order, withDeleted: withDeleted, locationId: locationId)
+        )
     }
 
-    public func update(
-        _ query: MedusaContracts2.Admin.InventoryItems.Request.UpdateQuery,
-        _ request: MedusaContracts2.Admin.InventoryItems.Request.Update
-    ) async throws(Medusa.Failure) -> Medusa.AdminInventoryItemResponse {
-        try await self.contract.admin.inventoryItems.update(id: self.id, query, request)
+    public func create(locationId: String, fields: String? = nil, stockedQuantity: Double? = nil, incomingQuantity: Double? = nil) async throws(Medusa.Failure) -> Medusa.AdminInventoryItemResponse {
+        try await self.contract.admin.inventoryItems.locationLevels.create(
+            id: self.id,
+            MedusaContracts2.Admin.InventoryItems.LocationLevels.Request.CreateQuery(fields: fields),
+            MedusaContracts2.Admin.InventoryItems.LocationLevels.Request.Create(locationId: locationId, stockedQuantity: stockedQuantity, incomingQuantity: incomingQuantity)
+        )
     }
-
-    public func delete() async throws(Medusa.Failure) -> MedusaContracts2.Admin.InventoryItems.Reply.Delete { try await self.contract.admin.inventoryItems.delete(id: self.id) }
 }

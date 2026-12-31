@@ -1,28 +1,19 @@
-public import Medusa_Contracts_5
+import Medusa_Contracts_5
 public import Medusa_Types
+public import Medusa_Types_1
 
 extension Medusa.Path.Admin.Translations {
-    public struct Entities: Sendable {
+    public struct Settings: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
 extension Medusa.Path.Admin.Translations {
-    public var entities: Medusa.Path.Admin.Translations.Entities { .init(contract: contract) }
+    public var settings: Medusa.Path.Admin.Translations.Settings { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.Translations.Entities {
-    public func list(
-        type: String,
-        id: MedusaContracts5.Admin.Translations.Entities.Request.ListQuery.Id? = nil,
-        limit: Double? = nil,
-        offset: Double? = nil,
-        order: String? = nil,
-        withDeleted: Bool? = nil,
-        fields: String? = nil
-    ) async throws(Medusa.Failure) -> Medusa.AdminTranslationEntitiesResponse {
-        try await self.contract.admin.translations.entities.list(
-            MedusaContracts5.Admin.Translations.Entities.Request.ListQuery(type: type, id: id, limit: limit, offset: offset, order: order, withDeleted: withDeleted, fields: fields)
-        )
+extension Medusa.Path.Admin.Translations.Settings {
+    public func get(entityType: String? = nil, isActive: Bool? = nil) async throws(Medusa.Failure) -> Medusa.AdminTranslationSettingsResponse {
+        try await self.contract.admin.translations.settings.get(MedusaContracts5.Admin.Translations.Settings.Request.GetQuery(entityType: entityType, isActive: isActive))
     }
 }

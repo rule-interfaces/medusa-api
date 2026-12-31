@@ -56,9 +56,25 @@ let package = Package(
             ]
         ),
         .target(
+            name: "Medusa Types 2",
+            dependencies: [
+                .target(name: "Medusa Types 1"),
+                .product(name: "Coder", package: "coder"),
+                .product(name: "Coder Macros", package: "coder"),
+                .product(name: "Email", package: "email"),
+                .product(name: "Email JSON", package: "email"),
+                .product(name: "Form IETF RFC 3339", package: "form"),
+                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
+                .product(name: "JSON", package: "json"),
+                .product(name: "JSON IETF RFC 3339", package: "json"),
+                .product(name: "JSON Macros", package: "json"),
+            ]
+        ),
+        .target(
             name: "Medusa Types",
             dependencies: [
                 .target(name: "Medusa Types 1"),
+                .target(name: "Medusa Types 2"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
@@ -79,6 +95,7 @@ let package = Package(
             name: "Medusa Contracts 1",
             dependencies: [
                 .target(name: "Medusa Types 1"),
+                .target(name: "Medusa Types 2"),
                 .target(name: "Medusa Types"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
@@ -105,6 +122,7 @@ let package = Package(
             name: "Medusa Contracts 2",
             dependencies: [
                 .target(name: "Medusa Types 1"),
+                .target(name: "Medusa Types 2"),
                 .target(name: "Medusa Types"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
@@ -132,6 +150,7 @@ let package = Package(
             name: "Medusa Contracts 3",
             dependencies: [
                 .target(name: "Medusa Types 1"),
+                .target(name: "Medusa Types 2"),
                 .target(name: "Medusa Types"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
@@ -158,6 +177,7 @@ let package = Package(
             name: "Medusa Contracts 4",
             dependencies: [
                 .target(name: "Medusa Types 1"),
+                .target(name: "Medusa Types 2"),
                 .target(name: "Medusa Types"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
@@ -181,6 +201,7 @@ let package = Package(
             name: "Medusa Contracts 5",
             dependencies: [
                 .target(name: "Medusa Types 1"),
+                .target(name: "Medusa Types 2"),
                 .target(name: "Medusa Types"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
@@ -208,6 +229,7 @@ let package = Package(
             name: "Medusa",
             dependencies: [
                 .target(name: "Medusa Types 1"),
+                .target(name: "Medusa Types 2"),
                 .target(name: "Medusa Types"),
                 .target(name: "Medusa Contracts 1"),
                 .target(name: "Medusa Contracts 2"),

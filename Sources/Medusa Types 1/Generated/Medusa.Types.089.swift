@@ -3,24 +3,22 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminUpdatePromotionRule: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var values: Medusa.AdminUpdatePromotionRule.Values
-        public var `operator`: Medusa.AdminUpdatePromotionRule.Operator?
+    public struct AdminCreatePromotionRule: Hashable, Sendable, JSON.Coded {
+        public var `operator`: Medusa.AdminCreatePromotionRule.Operator
+        public var attribute: String
+        public var values: Medusa.AdminCreatePromotionRule.Values
         public var description: String?
-        public var attribute: String?
 
-        public init(id: String, values: Medusa.AdminUpdatePromotionRule.Values, operator: Medusa.AdminUpdatePromotionRule.Operator? = nil, description: String? = nil, attribute: String? = nil) {
-            self.id = id
-            self.values = values
+        public init(operator: Medusa.AdminCreatePromotionRule.Operator, attribute: String, values: Medusa.AdminCreatePromotionRule.Values, description: String? = nil) {
             self.`operator` = `operator`
-            self.description = description
             self.attribute = attribute
+            self.values = values
+            self.description = description
         }
     }
 }
 
-extension Medusa.AdminUpdatePromotionRule.Operator {
+extension Medusa.AdminCreatePromotionRule.Operator {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -51,7 +49,7 @@ extension Medusa.AdminUpdatePromotionRule.Operator {
     }
 }
 
-extension Medusa.AdminUpdatePromotionRule.Values {
+extension Medusa.AdminCreatePromotionRule.Values {
     public static var coder: Medusa.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -70,7 +68,7 @@ extension Medusa.AdminUpdatePromotionRule.Values {
     }
 }
 
-extension Medusa.AdminUpdatePromotionRule {
+extension Medusa.AdminCreatePromotionRule {
     public enum Operator: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case gte
         case lte
@@ -83,7 +81,7 @@ extension Medusa.AdminUpdatePromotionRule {
     }
 }
 
-extension Medusa.AdminUpdatePromotionRule {
+extension Medusa.AdminCreatePromotionRule {
     public enum Values: Hashable, Sendable, JSON.Coded {
         indirect case text(String)
         indirect case list([String])

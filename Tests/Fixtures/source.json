@@ -1,7 +1,7 @@
 [
   {
     "url": "https://raw.githubusercontent.com/medusajs/medusa/develop/www/apps/api-reference/specs/admin/openapi.full.yaml",
-    "file": "Tests/Fixtures/admin.yaml"
+    "file": "Tests/Fixtures/openapi.yaml"
   },
   {
     "url": "https://raw.githubusercontent.com/medusajs/medusa/develop/www/apps/api-reference/specs/store/openapi.full.yaml",

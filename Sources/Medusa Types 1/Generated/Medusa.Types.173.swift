@@ -1,4 +1,5 @@
 public import Coder
+import Coder_Macros
 public import IETF_RFC_3339
 public import JSON
 import JSON_IETF_RFC_3339
@@ -6,76 +7,60 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminOrderShippingMethod: Hashable, Sendable, JSON.Coded {
+    public struct AdminOrderAddress: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var orderId: String
-        public var name: String
-        public var amount: Double
-        public var isTaxInclusive: Bool
-        public var shippingOptionId: String
-        public var data: JSON
         public var metadata: JSON
-        public var originalTotal: Double
-        public var originalSubtotal: Double
-        public var originalTaxTotal: Double
-        public var total: Double
-        public var subtotal: Double
-        public var taxTotal: Double
-        public var discountTotal: Double
-        public var discountTaxTotal: Double
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var description: String?
-        public var taxLines: [Medusa.BaseOrderShippingMethodTaxLine]?
-        public var adjustments: [Medusa.BaseOrderShippingMethodAdjustment]?
-        public var detail: Medusa.BaseOrderShippingDetail?
+        public var customerId: String?
+        public var firstName: String?
+        public var lastName: String?
+        public var phone: String?
+        public var company: String?
+        @Named("address_1")
+        public var address1: String?
+        @Named("address_2")
+        public var address2: String?
+        public var city: String?
+        public var countryCode: String?
+        public var country: Medusa.AdminRegionCountry?
+        public var province: String?
+        public var postalCode: String?
 
         public init(
             id: String,
-            orderId: String,
-            name: String,
-            amount: Double,
-            isTaxInclusive: Bool,
-            shippingOptionId: String,
-            data: JSON,
             metadata: JSON,
-            originalTotal: Double,
-            originalSubtotal: Double,
-            originalTaxTotal: Double,
-            total: Double,
-            subtotal: Double,
-            taxTotal: Double,
-            discountTotal: Double,
-            discountTaxTotal: Double,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            description: String? = nil,
-            taxLines: [Medusa.BaseOrderShippingMethodTaxLine]? = nil,
-            adjustments: [Medusa.BaseOrderShippingMethodAdjustment]? = nil,
-            detail: Medusa.BaseOrderShippingDetail? = nil
+            customerId: String? = nil,
+            firstName: String? = nil,
+            lastName: String? = nil,
+            phone: String? = nil,
+            company: String? = nil,
+            address1: String? = nil,
+            address2: String? = nil,
+            city: String? = nil,
+            countryCode: String? = nil,
+            country: Medusa.AdminRegionCountry? = nil,
+            province: String? = nil,
+            postalCode: String? = nil
         ) {
             self.id = id
-            self.orderId = orderId
-            self.name = name
-            self.amount = amount
-            self.isTaxInclusive = isTaxInclusive
-            self.shippingOptionId = shippingOptionId
-            self.data = data
             self.metadata = metadata
-            self.originalTotal = originalTotal
-            self.originalSubtotal = originalSubtotal
-            self.originalTaxTotal = originalTaxTotal
-            self.total = total
-            self.subtotal = subtotal
-            self.taxTotal = taxTotal
-            self.discountTotal = discountTotal
-            self.discountTaxTotal = discountTaxTotal
             self.createdAt = createdAt
             self.updatedAt = updatedAt
-            self.description = description
-            self.taxLines = taxLines
-            self.adjustments = adjustments
-            self.detail = detail
+            self.customerId = customerId
+            self.firstName = firstName
+            self.lastName = lastName
+            self.phone = phone
+            self.company = company
+            self.address1 = address1
+            self.address2 = address2
+            self.city = city
+            self.countryCode = countryCode
+            self.country = country
+            self.province = province
+            self.postalCode = postalCode
         }
     }
 }

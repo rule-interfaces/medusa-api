@@ -1,21 +1,22 @@
 public import Medusa_Types
 
 extension Medusa.Path.Store {
-    public struct Currency: Sendable {
+    public struct GiftCard: Sendable {
         package let contract: MedusaContracts.API
-        package let code: String
+        package let idOrCode: String
     }
 }
 
 extension Medusa.Path.Store {
-    public func currency(_ code: String) -> Medusa.Path.Store.Currency { .init(contract: contract, code: code) }
+    public func giftCard(_ idOrCode: String) -> Medusa.Path.Store.GiftCard { .init(contract: contract, idOrCode: idOrCode) }
 }
 
-extension Medusa.Path.Store.Currency {
-    public func get(
-        _ query: MedusaContracts.API.Store.Currencies.Request.GetQuery,
-        _ headers: MedusaContracts.API.Store.Currencies.Request.GetHeaders
-    ) async throws(Medusa.Failure) -> Medusa.StoreCurrencyResponse {
-        try await self.contract.store.currencies.get(code: self.code, query, headers)
+extension Medusa.Path.Store.GiftCard {
+    public func get(fields: String? = nil, locale: String? = nil, xMedusaLocale: String? = nil) async throws(Medusa.Failure) {
+        try await self.contract.store.giftCards.get(
+            idOrCode: self.idOrCode,
+            MedusaContracts.API.Store.GiftCards.Request.GetQuery(fields: fields, locale: locale),
+            MedusaContracts.API.Store.GiftCards.Request.GetHeaders(xMedusaLocale: xMedusaLocale)
+        )
     }
 }

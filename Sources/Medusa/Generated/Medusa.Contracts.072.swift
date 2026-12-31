@@ -3,15 +3,15 @@ public import Medusa_Types
 public import Medusa_Types_1
 
 extension Medusa.Path.Admin.Events {
-    public struct Subscribers: Sendable {
+    public struct Summary: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
 extension Medusa.Path.Admin.Events {
-    public var subscribers: Medusa.Path.Admin.Events.Subscribers { .init(contract: contract) }
+    public var summary: Medusa.Path.Admin.Events.Summary { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.Events.Subscribers {
-    public func list() async throws(Medusa.Failure) -> Medusa.AdminEventSubscriberListResponse { try await self.contract.admin.events.subscribers.list() }
+extension Medusa.Path.Admin.Events.Summary {
+    public func get() async throws(Medusa.Failure) -> Medusa.AdminEventSummaryResponse { try await self.contract.admin.events.summary.get() }
 }

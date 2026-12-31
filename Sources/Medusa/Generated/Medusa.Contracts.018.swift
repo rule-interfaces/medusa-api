@@ -1,8 +1,4 @@
-public import Coder
 import Coder_Macros
-public import Email
-import Email_Form
-import Email_JSON
 public import Form
 public import Form_Macros
 public import HTTP
@@ -16,180 +12,112 @@ public import JSON
 public import JSON_Macros
 public import Medusa_Types
 public import Medusa_Types_1
+public import Medusa_Types_2
 
 extension MedusaContracts.API.Store {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Carts: Carts.Interface, Sendable {
+    public struct Collections: Collections.Interface, Sendable {
         public protocol Interface {
-            var giftCards: MedusaContracts.API.Store.Carts.GiftCards { get }
-            var lineItems: MedusaContracts.API.Store.Carts.LineItems { get }
-            var promotions: MedusaContracts.API.Store.Carts.Promotions { get }
-            func create(
-                _ query: MedusaContracts.API.Store.Carts.Request.CreateQuery,
-                _ headers: MedusaContracts.API.Store.Carts.Request.CreateHeaders,
-                _ request: MedusaContracts.API.Store.Carts.Request.Create
-            ) async throws(Medusa.Failure) -> Medusa.StoreCartResponse
+            func list(
+                _ query: MedusaContracts.API.Store.Collections.Request.ListQuery,
+                _ headers: MedusaContracts.API.Store.Collections.Request.ListHeaders
+            ) async throws(Medusa.Failure) -> MedusaContracts.API.Store.Collections.Reply.List
             func get(
                 id: String,
-                _ query: MedusaContracts.API.Store.Carts.Request.GetQuery,
-                _ headers: MedusaContracts.API.Store.Carts.Request.GetHeaders
-            ) async throws(Medusa.Failure) -> Medusa.StoreCartResponse
-            func update(
-                id: String,
-                _ query: MedusaContracts.API.Store.Carts.Request.UpdateQuery,
-                _ headers: MedusaContracts.API.Store.Carts.Request.UpdateHeaders,
-                _ request: MedusaContracts.API.Store.Carts.Request.Update
-            ) async throws(Medusa.Failure) -> MedusaContracts.API.Store.Carts.Reply.Update
-            func complete(
-                id: String,
-                _ query: MedusaContracts.API.Store.Carts.Request.CompleteQuery,
-                _ headers: MedusaContracts.API.Store.Carts.Request.CompleteHeaders
-            ) async throws(Medusa.Failure) -> MedusaContracts.API.Store.Carts.Reply.Complete
-            func customer(
-                id: String,
-                _ query: MedusaContracts.API.Store.Carts.Request.CustomerQuery,
-                _ headers: MedusaContracts.API.Store.Carts.Request.CustomerHeaders,
-                _ request: MedusaContracts.API.Store.Carts.Request.Customer
-            ) async throws(Medusa.Failure) -> Medusa.StoreCartResponse
-            func shippingMethods(
-                id: String,
-                _ query: MedusaContracts.API.Store.Carts.Request.ShippingMethodsQuery,
-                _ headers: MedusaContracts.API.Store.Carts.Request.ShippingMethodsHeaders,
-                _ request: MedusaContracts.API.Store.Carts.Request.ShippingMethodsBody
-            ) async throws(Medusa.Failure) -> Medusa.StoreCartResponse
-            func storeCredits(
-                id: String,
-                _ query: MedusaContracts.API.Store.Carts.Request.StoreCreditsQuery,
-                _ headers: MedusaContracts.API.Store.Carts.Request.StoreCreditsHeaders,
-                _ request: MedusaContracts.API.Store.Carts.Request.StoreCredits
-            ) async throws(Medusa.Failure) -> Medusa.StoreCartResponse
-            func taxes(
-                id: String,
-                _ query: MedusaContracts.API.Store.Carts.Request.TaxesQuery,
-                _ headers: MedusaContracts.API.Store.Carts.Request.TaxesHeaders
-            ) async throws(Medusa.Failure) -> Medusa.StoreCartResponse
+                _ query: MedusaContracts.API.Store.Collections.Request.GetQuery,
+                _ headers: MedusaContracts.API.Store.Collections.Request.GetHeaders
+            ) async throws(Medusa.Failure) -> Medusa.StoreCollectionResponse
         }
     }
 }
 
-extension MedusaContracts.API.Store.Carts: HTTP.Interface {}
+extension MedusaContracts.API.Store.Collections: HTTP.Interface {}
 
-extension MedusaContracts.API.Store.Carts.Create: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "store/carts"
-        HTTP.Query.form(MedusaContracts.API.Store.Carts.Request.CreateQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.Carts.Request.CreateHeaders.self)
-        HTTP.Body.json(MedusaContracts.API.Store.Carts.Request.Create.self)
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Get: HTTP.Operation {
+extension MedusaContracts.API.Store.Collections.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .get
-        "store/carts"
-        \.id
-        HTTP.Query.form(MedusaContracts.API.Store.Carts.Request.GetQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.Carts.Request.GetHeaders.self)
+        "store/collections"
+        HTTP.Query.form(MedusaContracts.API.Store.Collections.Request.ListQuery.self)
+        HTTP.Header.record(MedusaContracts.API.Store.Collections.Request.ListHeaders.self)
     }
 }
 
-extension MedusaContracts.API.Store.Carts.Update: HTTP.Operation {
+extension MedusaContracts.API.Store.Collections.Get: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "store/carts"
+        .get
+        "store/collections"
         \.id
-        HTTP.Query.form(MedusaContracts.API.Store.Carts.Request.UpdateQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.Carts.Request.UpdateHeaders.self)
-        HTTP.Body.json(MedusaContracts.API.Store.Carts.Request.Update.self)
+        HTTP.Query.form(MedusaContracts.API.Store.Collections.Request.GetQuery.self)
+        HTTP.Header.record(MedusaContracts.API.Store.Collections.Request.GetHeaders.self)
     }
 }
 
-extension MedusaContracts.API.Store.Carts.Complete: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "store/carts"
-        \.id
-        "complete"
-        HTTP.Query.form(MedusaContracts.API.Store.Carts.Request.CompleteQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.Carts.Request.CompleteHeaders.self)
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Customer: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "store/carts"
-        \.id
-        "customer"
-        HTTP.Query.form(MedusaContracts.API.Store.Carts.Request.CustomerQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.Carts.Request.CustomerHeaders.self)
-        HTTP.Body.json(MedusaContracts.API.Store.Carts.Request.Customer.self)
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.ShippingMethods: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "store/carts"
-        \.id
-        "shipping-methods"
-        HTTP.Query.form(MedusaContracts.API.Store.Carts.Request.ShippingMethodsQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.Carts.Request.ShippingMethodsHeaders.self)
-        HTTP.Body.json(MedusaContracts.API.Store.Carts.Request.ShippingMethodsBody.self)
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.StoreCredits: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "store/carts"
-        \.id
-        "store-credits"
-        HTTP.Query.form(MedusaContracts.API.Store.Carts.Request.StoreCreditsQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.Carts.Request.StoreCreditsHeaders.self)
-        HTTP.Body.json(MedusaContracts.API.Store.Carts.Request.StoreCredits.self)
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Taxes: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .post
-        "store/carts"
-        \.id
-        "taxes"
-        HTTP.Query.form(MedusaContracts.API.Store.Carts.Request.TaxesQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.Carts.Request.TaxesHeaders.self)
-    }
-}
-
-extension MedusaContracts.API.Store.Carts {
+extension MedusaContracts.API.Store.Collections {
     public enum Request {}
 }
 
-extension MedusaContracts.API.Store.Carts.Request {
+extension MedusaContracts.API.Store.Collections.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
         public var fields: String?
+        public var offset: Double?
+        public var limit: Double?
+        public var order: String?
+        public var title: MedusaContracts.API.Store.Collections.Request.ListQuery.Title?
+        public var createdAt: MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt?
+        public var updatedAt: MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt?
+        public var handle: MedusaContracts.API.Store.Collections.Request.ListQuery.Handle?
+        public var q: String?
+        @Named("$and")
+        public var and: [[String: String]]?
+        @Named("$or")
+        public var or: [[String: String]]?
+        public var withDeleted: Bool?
+        public var id: MedusaContracts.API.Store.Collections.Request.ListQuery.Id?
         public var locale: String?
+        public var externalId: MedusaContracts.API.Store.Collections.Request.ListQuery.ExternalId?
 
-        public init(fields: String? = nil, locale: String? = nil) {
+        @inline(never)
+        public init(
+            fields: String? = nil,
+            offset: Double? = nil,
+            limit: Double? = nil,
+            order: String? = nil,
+            title: MedusaContracts.API.Store.Collections.Request.ListQuery.Title? = nil,
+            createdAt: MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt? = nil,
+            updatedAt: MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt? = nil,
+            handle: MedusaContracts.API.Store.Collections.Request.ListQuery.Handle? = nil,
+            q: String? = nil,
+            and: [[String: String]]? = nil,
+            or: [[String: String]]? = nil,
+            withDeleted: Bool? = nil,
+            id: MedusaContracts.API.Store.Collections.Request.ListQuery.Id? = nil,
+            locale: String? = nil,
+            externalId: MedusaContracts.API.Store.Collections.Request.ListQuery.ExternalId? = nil
+        ) {
             self.fields = fields
+            self.offset = offset
+            self.limit = limit
+            self.order = order
+            self.title = title
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.handle = handle
+            self.q = q
+            self.and = and
+            self.or = or
+            self.withDeleted = withDeleted
+            self.id = id
             self.locale = locale
+            self.externalId = externalId
         }
     }
 }
 
-extension MedusaContracts.API.Store.Carts.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+extension MedusaContracts.API.Store.Collections.Request {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var xMedusaLocale: String?
 
         public init(xMedusaLocale: String? = nil) {
@@ -198,45 +126,7 @@ extension MedusaContracts.API.Store.Carts.Request {
     }
 }
 
-extension MedusaContracts.API.Store.Carts.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var regionId: String?
-        public var shippingAddress: Medusa.StoreCartAddress?
-        public var billingAddress: Medusa.StoreCartAddress?
-        public var email: Coder::Coder.Text<Email::Email.Address>?
-        public var currencyCode: String?
-        public var items: [Medusa.StoreCartLineItem]?
-        public var salesChannelId: String?
-        public var metadata: JSON?
-        public var additionalData: JSON?
-
-        @inline(never)
-        public init(
-            regionId: String? = nil,
-            shippingAddress: Medusa.StoreCartAddress? = nil,
-            billingAddress: Medusa.StoreCartAddress? = nil,
-            email: Coder::Coder.Text<Email::Email.Address>? = nil,
-            currencyCode: String? = nil,
-            items: [Medusa.StoreCartLineItem]? = nil,
-            salesChannelId: String? = nil,
-            metadata: JSON? = nil,
-            additionalData: JSON? = nil
-        ) {
-            self.regionId = regionId
-            self.shippingAddress = shippingAddress
-            self.billingAddress = billingAddress
-            self.email = email
-            self.currencyCode = currencyCode
-            self.items = items
-            self.salesChannelId = salesChannelId
-            self.metadata = metadata
-            self.additionalData = additionalData
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request {
+extension MedusaContracts.API.Store.Collections.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct GetQuery: Hashable, Sendable, Form.Coded {
         public var fields: String?
@@ -249,8 +139,8 @@ extension MedusaContracts.API.Store.Carts.Request {
     }
 }
 
-extension MedusaContracts.API.Store.Carts.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+extension MedusaContracts.API.Store.Collections.Request {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var xMedusaLocale: String?
 
         public init(xMedusaLocale: String? = nil) {
@@ -259,550 +149,684 @@ extension MedusaContracts.API.Store.Carts.Request {
     }
 }
 
-extension MedusaContracts.API.Store.Carts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct UpdateQuery: Hashable, Sendable, Form.Coded {
-        public var fields: String?
-        public var locale: String?
-
-        public init(fields: String? = nil, locale: String? = nil) {
-            self.fields = fields
-            self.locale = locale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request {
-    public struct UpdateHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var xMedusaLocale: String?
-
-        public init(xMedusaLocale: String? = nil) {
-            self.xMedusaLocale = xMedusaLocale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var regionId: String?
-        public var customerId: String?
-        public var salesChannelId: String?
-        public var email: Coder::Coder.Text<Email::Email.Address>?
-        public var currencyCode: String?
-        public var shippingAddressId: String?
-        public var billingAddressId: String?
-        public var billingAddress: MedusaContracts.API.Store.Carts.Request.Update.BillingAddress?
-        public var shippingAddress: MedusaContracts.API.Store.Carts.Request.Update.ShippingAddress?
-        public var metadata: JSON?
-        public var additionalData: JSON?
-
-        public init(
-            regionId: String? = nil,
-            customerId: String? = nil,
-            salesChannelId: String? = nil,
-            email: Coder::Coder.Text<Email::Email.Address>? = nil,
-            currencyCode: String? = nil,
-            shippingAddressId: String? = nil,
-            billingAddressId: String? = nil,
-            billingAddress: MedusaContracts.API.Store.Carts.Request.Update.BillingAddress? = nil,
-            shippingAddress: MedusaContracts.API.Store.Carts.Request.Update.ShippingAddress? = nil,
-            metadata: JSON? = nil,
-            additionalData: JSON? = nil
-        ) {
-            self.regionId = regionId
-            self.customerId = customerId
-            self.salesChannelId = salesChannelId
-            self.email = email
-            self.currencyCode = currencyCode
-            self.shippingAddressId = shippingAddressId
-            self.billingAddressId = billingAddressId
-            self.billingAddress = billingAddress
-            self.shippingAddress = shippingAddress
-            self.metadata = metadata
-            self.additionalData = additionalData
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CompleteQuery: Hashable, Sendable, Form.Coded {
-        public var fields: String?
-        public var locale: String?
-
-        public init(fields: String? = nil, locale: String? = nil) {
-            self.fields = fields
-            self.locale = locale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request {
-    public struct CompleteHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var xMedusaLocale: String?
-
-        public init(xMedusaLocale: String? = nil) {
-            self.xMedusaLocale = xMedusaLocale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CustomerQuery: Hashable, Sendable, Form.Coded {
-        public var fields: String?
-        public var locale: String?
-
-        public init(fields: String? = nil, locale: String? = nil) {
-            self.fields = fields
-            self.locale = locale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request {
-    public struct CustomerHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var xMedusaLocale: String?
-
-        public init(xMedusaLocale: String? = nil) {
-            self.xMedusaLocale = xMedusaLocale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Customer: Hashable, Sendable, JSON.Coded {
-        public var additionalData: JSON?
-
-        public init(additionalData: JSON? = nil) {
-            self.additionalData = additionalData
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct ShippingMethodsQuery: Hashable, Sendable, Form.Coded {
-        public var locale: String?
-        public var fields: String?
-
-        public init(locale: String? = nil, fields: String? = nil) {
-            self.locale = locale
-            self.fields = fields
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request {
-    public struct ShippingMethodsHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var xMedusaLocale: String?
-
-        public init(xMedusaLocale: String? = nil) {
-            self.xMedusaLocale = xMedusaLocale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request {
-    public enum ShippingMethodsBody: Hashable, Sendable, JSON.Coded {
-        indirect case storeAddCartShippingMethodsBase(MedusaContracts.API.Store.Carts.Request.ShippingMethodsBody.StoreAddCartShippingMethodsBase)
-        indirect case list([JSON])
-        case other(JSON)
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct StoreCreditsQuery: Hashable, Sendable, Form.Coded {
-        public var locale: String?
-
-        public init(locale: String? = nil) {
-            self.locale = locale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request {
-    public struct StoreCreditsHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var xMedusaLocale: String?
-
-        public init(xMedusaLocale: String? = nil) {
-            self.xMedusaLocale = xMedusaLocale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct StoreCredits: Hashable, Sendable, JSON.Coded {
-        public var amount: Double
-
-        public init(amount: Double) {
-            self.amount = amount
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct TaxesQuery: Hashable, Sendable, Form.Coded {
-        public var locale: String?
-        public var fields: String?
-
-        public init(locale: String? = nil, fields: String? = nil) {
-            self.locale = locale
-            self.fields = fields
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request {
-    public struct TaxesHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var xMedusaLocale: String?
-
-        public init(xMedusaLocale: String? = nil) {
-            self.xMedusaLocale = xMedusaLocale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts {
+extension MedusaContracts.API.Store.Collections {
     public enum Reply {}
 }
 
-extension MedusaContracts.API.Store.Carts.Reply {
+extension MedusaContracts.API.Store.Collections.Reply {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Update: Hashable, Sendable, JSON.Coded {
-        public var cart: Medusa.StoreCart
+    public struct List: Hashable, Sendable, JSON.Coded {
+        public var limit: Double
+        public var offset: Double
+        public var count: Double
+        public var collections: [Medusa.StoreCollection]
 
-        @inline(never)
-        public init(cart: Medusa.StoreCart) {
-            self.cart = cart
+        public init(limit: Double, offset: Double, count: Double, collections: [Medusa.StoreCollection]) {
+            self.limit = limit
+            self.offset = offset
+            self.count = count
+            self.collections = collections
         }
     }
 }
 
-extension MedusaContracts.API.Store.Carts.Reply {
-    public enum Complete: Hashable, Sendable, JSON.Coded {
-        indirect case order(MedusaContracts.API.Store.Carts.Reply.Complete.Order)
-        indirect case cart(MedusaContracts.API.Store.Carts.Reply.Complete.Cart)
-        case other(JSON)
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request.CreateHeaders {
-    public static var names: [String] { ["x-medusa-locale"] }
-    public static var lists: [String] { [] }
-    public static var prefixes: [String] { [] }
-
-    public init(values: Values, prefixed: [String: [String: String]]) {
-        self.init(xMedusaLocale: values.xMedusaLocale)
-    }
-
-    public var values: Values { .init(xMedusaLocale: xMedusaLocale) }
-
-    public var prefixed: [String: [String: String]] { [:] }
-}
-
-extension MedusaContracts.API.Store.Carts.Request.CreateHeaders {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Values: Hashable, Sendable, Form.Coded {
-        @Named("x-medusa-locale")
-        public var xMedusaLocale: String?
-
-        public init(xMedusaLocale: String? = nil) {
-            self.xMedusaLocale = xMedusaLocale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request.GetHeaders {
-    public static var names: [String] { ["x-medusa-locale"] }
-    public static var lists: [String] { [] }
-    public static var prefixes: [String] { [] }
-
-    public init(values: Values, prefixed: [String: [String: String]]) {
-        self.init(xMedusaLocale: values.xMedusaLocale)
-    }
-
-    public var values: Values { .init(xMedusaLocale: xMedusaLocale) }
-
-    public var prefixed: [String: [String: String]] { [:] }
-}
-
-extension MedusaContracts.API.Store.Carts.Request.GetHeaders {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Values: Hashable, Sendable, Form.Coded {
-        @Named("x-medusa-locale")
-        public var xMedusaLocale: String?
-
-        public init(xMedusaLocale: String? = nil) {
-            self.xMedusaLocale = xMedusaLocale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request.UpdateHeaders {
-    public static var names: [String] { ["x-medusa-locale"] }
-    public static var lists: [String] { [] }
-    public static var prefixes: [String] { [] }
-
-    public init(values: Values, prefixed: [String: [String: String]]) {
-        self.init(xMedusaLocale: values.xMedusaLocale)
-    }
-
-    public var values: Values { .init(xMedusaLocale: xMedusaLocale) }
-
-    public var prefixed: [String: [String: String]] { [:] }
-}
-
-extension MedusaContracts.API.Store.Carts.Request.UpdateHeaders {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Values: Hashable, Sendable, Form.Coded {
-        @Named("x-medusa-locale")
-        public var xMedusaLocale: String?
-
-        public init(xMedusaLocale: String? = nil) {
-            self.xMedusaLocale = xMedusaLocale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request.Update.BillingAddress {
-    public static var coder: Medusa.Alternatives<Self> {
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.Title {
+    public static var fields: Medusa.Choices<Self> {
         .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && Medusa.has(json, ["id"]) { return .updateAddress(try Medusa.UpdateAddress.coder.parse(json: json)) }
-                if json.isObject { return .createAddress(try Medusa.CreateAddress.coder.parse(json: json)) }
-                return .other(json)
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 2 forms")
             },
-            write: { (value: Self) throws(JSON.Error) in
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
                 switch value {
-                case .createAddress(let value): try Medusa.CreateAddress.coder.json(value)
-                case .updateAddress(let value): try Medusa.UpdateAddress.coder.json(value)
-                case .other(let value): value
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
                 }
             }
         )
     }
 }
 
-extension MedusaContracts.API.Store.Carts.Request.Update.ShippingAddress {
-    public static var coder: Medusa.Alternatives<Self> {
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Eq {
+    public static var fields: Medusa.Choices<Self> {
         .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && Medusa.has(json, ["id"]) { return .updateAddress(try Medusa.UpdateAddress.coder.parse(json: json)) }
-                if json.isObject { return .createAddress(try Medusa.CreateAddress.coder.parse(json: json)) }
-                return .other(json)
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 2 forms")
             },
-            write: { (value: Self) throws(JSON.Error) in
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
                 switch value {
-                case .createAddress(let value): try Medusa.CreateAddress.coder.json(value)
-                case .updateAddress(let value): try Medusa.UpdateAddress.coder.json(value)
-                case .other(let value): value
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
                 }
             }
         )
     }
 }
 
-extension MedusaContracts.API.Store.Carts.Request.Update {
-    public enum BillingAddress: Hashable, Sendable, JSON.Coded {
-        indirect case createAddress(Medusa.CreateAddress)
-        indirect case updateAddress(Medusa.UpdateAddress)
-        case other(JSON)
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request.Update {
-    public enum ShippingAddress: Hashable, Sendable, JSON.Coded {
-        indirect case createAddress(Medusa.CreateAddress)
-        indirect case updateAddress(Medusa.UpdateAddress)
-        case other(JSON)
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request.CompleteHeaders {
-    public static var names: [String] { ["x-medusa-locale"] }
-    public static var lists: [String] { [] }
-    public static var prefixes: [String] { [] }
-
-    public init(values: Values, prefixed: [String: [String: String]]) {
-        self.init(xMedusaLocale: values.xMedusaLocale)
-    }
-
-    public var values: Values { .init(xMedusaLocale: xMedusaLocale) }
-
-    public var prefixed: [String: [String: String]] { [:] }
-}
-
-extension MedusaContracts.API.Store.Carts.Request.CompleteHeaders {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Values: Hashable, Sendable, Form.Coded {
-        @Named("x-medusa-locale")
-        public var xMedusaLocale: String?
-
-        public init(xMedusaLocale: String? = nil) {
-            self.xMedusaLocale = xMedusaLocale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Reply.Complete.Cart {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Error: Hashable, Sendable, JSON.Coded {
-        public var message: String
-        public var name: String
-        public var type: String
-
-        public init(message: String, name: String, type: String) {
-            self.message = message
-            self.name = name
-            self.type = type
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Reply.Complete {
-    public static var coder: Medusa.Alternatives<Self> {
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Not.Object.Eq {
+    public static var fields: Medusa.Choices<Self> {
         .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && Medusa.has(json, ["type", "cart", "error"]) { return .cart(try MedusaContracts.API.Store.Carts.Reply.Complete.Cart.coder.parse(json: json)) }
-                if json.isObject && Medusa.has(json, ["type", "order"]) { return .order(try MedusaContracts.API.Store.Carts.Reply.Complete.Order.coder.parse(json: json)) }
-                return .other(json)
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 2 forms")
             },
-            write: { (value: Self) throws(JSON.Error) in
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
                 switch value {
-                case .order(let value): try MedusaContracts.API.Store.Carts.Reply.Complete.Order.coder.json(value)
-                case .cart(let value): try MedusaContracts.API.Store.Carts.Reply.Complete.Cart.coder.json(value)
-                case .other(let value): value
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
                 }
             }
         )
     }
 }
 
-extension MedusaContracts.API.Store.Carts.Reply.Complete {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Order: Hashable, Sendable, JSON.Coded {
-        public var type: String
-        public var order: Medusa.StoreOrder
-
-        @inline(never)
-        public init(type: String, order: Medusa.StoreOrder) {
-            self.type = type
-            self.order = order
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Reply.Complete {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Cart: Hashable, Sendable, JSON.Coded {
-        public var type: String
-        public var cart: Medusa.StoreCart
-        public var error: MedusaContracts.API.Store.Carts.Reply.Complete.Cart.Error
-
-        @inline(never)
-        public init(type: String, cart: Medusa.StoreCart, error: MedusaContracts.API.Store.Carts.Reply.Complete.Cart.Error) {
-            self.type = type
-            self.cart = cart
-            self.error = error
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request.CustomerHeaders {
-    public static var names: [String] { ["x-medusa-locale"] }
-    public static var lists: [String] { [] }
-    public static var prefixes: [String] { [] }
-
-    public init(values: Values, prefixed: [String: [String: String]]) {
-        self.init(xMedusaLocale: values.xMedusaLocale)
-    }
-
-    public var values: Values { .init(xMedusaLocale: xMedusaLocale) }
-
-    public var prefixed: [String: [String: String]] { [:] }
-}
-
-extension MedusaContracts.API.Store.Carts.Request.CustomerHeaders {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Values: Hashable, Sendable, Form.Coded {
-        @Named("x-medusa-locale")
-        public var xMedusaLocale: String?
-
-        public init(xMedusaLocale: String? = nil) {
-            self.xMedusaLocale = xMedusaLocale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request.ShippingMethodsHeaders {
-    public static var names: [String] { ["x-medusa-locale"] }
-    public static var lists: [String] { [] }
-    public static var prefixes: [String] { [] }
-
-    public init(values: Values, prefixed: [String: [String: String]]) {
-        self.init(xMedusaLocale: values.xMedusaLocale)
-    }
-
-    public var values: Values { .init(xMedusaLocale: xMedusaLocale) }
-
-    public var prefixed: [String: [String: String]] { [:] }
-}
-
-extension MedusaContracts.API.Store.Carts.Request.ShippingMethodsHeaders {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Values: Hashable, Sendable, Form.Coded {
-        @Named("x-medusa-locale")
-        public var xMedusaLocale: String?
-
-        public init(xMedusaLocale: String? = nil) {
-            self.xMedusaLocale = xMedusaLocale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.Carts.Request.ShippingMethodsBody {
-    public static var coder: Medusa.Alternatives<Self> {
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Not.Object.Not {
+    public static var fields: Medusa.Choices<Self> {
         .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isObject && Medusa.has(json, ["option_id"]) {
-                    return .storeAddCartShippingMethodsBase(try MedusaContracts.API.Store.Carts.Request.ShippingMethodsBody.StoreAddCartShippingMethodsBase.coder.parse(json: json))
-                }
-                if json.isArray { return .list(try JSON.Array(JSON.coder).parse(json: json)) }
-                return .other(json)
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(Form.Dictionary(String.fields), node) { return .object(value) }
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 3 forms")
             },
-            write: { (value: Self) throws(JSON.Error) in
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
                 switch value {
-                case .storeAddCartShippingMethodsBase(let value): try MedusaContracts.API.Store.Carts.Request.ShippingMethodsBody.StoreAddCartShippingMethodsBase.coder.json(value)
-                case .list(let value): try JSON.Array(JSON.coder).json(value)
-                case .other(let value): value
+                case .object(let value): try Form.Dictionary(String.fields).serialize(value, into: &node)
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
                 }
             }
         )
     }
 }
 
-extension MedusaContracts.API.Store.Carts.Request.ShippingMethodsBody {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct StoreAddCartShippingMethodsBase: Hashable, Sendable, JSON.Coded {
-        public var optionId: String
-        public var data: JSON?
-        public var additionalData: JSON?
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Not.Object {
+    public indirect enum Eq: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case list([String])
+    }
+}
 
-        public init(optionId: String, data: JSON? = nil, additionalData: JSON? = nil) {
-            self.optionId = optionId
-            self.data = data
-            self.additionalData = additionalData
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Not.Object {
+    public indirect enum Not: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case object([String: String])
+        case list([String])
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Not {
+    public static var fields: Medusa.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Not.Object.fields, node) { return .object(value) }
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 3 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .object(let value): try MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Not.Object.fields.serialize(value, into: &node)
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
+            }
+        )
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Not {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Object: Hashable, Sendable, Form.Coded {
+        @Named("$and")
+        public var and: [[String: String]]?
+        @Named("$or")
+        public var or: [[String: String]]?
+        @Named("$eq")
+        public var eq: MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Not.Object.Eq?
+        @Named("$ne")
+        public var ne: String?
+        @Named("$in")
+        public var `in`: [String]?
+        @Named("$nin")
+        public var nin: [String]?
+        @Named("$not")
+        public var not: MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Not.Object.Not?
+        @Named("$gt")
+        public var gt: String?
+        @Named("$gte")
+        public var gte: String?
+        @Named("$lt")
+        public var lt: String?
+        @Named("$lte")
+        public var lte: String?
+        @Named("$like")
+        public var like: String?
+        @Named("$re")
+        public var re: String?
+        @Named("$ilike")
+        public var ilike: String?
+        @Named("$fulltext")
+        public var fulltext: String?
+        @Named("$overlap")
+        public var overlap: [String]?
+        @Named("$contains")
+        public var contains: [String]?
+        @Named("$contained")
+        public var contained: [String]?
+        @Named("$exists")
+        public var exists: Bool?
+
+        public init(
+            and: [[String: String]]? = nil,
+            or: [[String: String]]? = nil,
+            eq: MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Not.Object.Eq? = nil,
+            ne: String? = nil,
+            in: [String]? = nil,
+            nin: [String]? = nil,
+            not: MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Not.Object.Not? = nil,
+            gt: String? = nil,
+            gte: String? = nil,
+            lt: String? = nil,
+            lte: String? = nil,
+            like: String? = nil,
+            re: String? = nil,
+            ilike: String? = nil,
+            fulltext: String? = nil,
+            overlap: [String]? = nil,
+            contains: [String]? = nil,
+            contained: [String]? = nil,
+            exists: Bool? = nil
+        ) {
+            self.and = and
+            self.or = or
+            self.eq = eq
+            self.ne = ne
+            self.`in` = `in`
+            self.nin = nin
+            self.not = not
+            self.gt = gt
+            self.gte = gte
+            self.lt = lt
+            self.lte = lte
+            self.like = like
+            self.re = re
+            self.ilike = ilike
+            self.fulltext = fulltext
+            self.overlap = overlap
+            self.contains = contains
+            self.contained = contained
+            self.exists = exists
         }
     }
 }
 
-extension MedusaContracts.API.Store.Carts.Request.StoreCreditsHeaders {
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt {
+    public indirect enum Eq: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case list([String])
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt {
+    public indirect enum Not: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case object(MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Not.Object)
+        case list([String])
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Eq {
+    public static var fields: Medusa.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 2 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
+            }
+        )
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Not.Object.Eq {
+    public static var fields: Medusa.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 2 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
+            }
+        )
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Not.Object.Not {
+    public static var fields: Medusa.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(Form.Dictionary(String.fields), node) { return .object(value) }
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 3 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .object(let value): try Form.Dictionary(String.fields).serialize(value, into: &node)
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
+            }
+        )
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Not.Object {
+    public indirect enum Eq: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case list([String])
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Not.Object {
+    public indirect enum Not: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case object([String: String])
+        case list([String])
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Not {
+    public static var fields: Medusa.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Not.Object.fields, node) { return .object(value) }
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 3 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .object(let value): try MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Not.Object.fields.serialize(value, into: &node)
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
+            }
+        )
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Not {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Object: Hashable, Sendable, Form.Coded {
+        @Named("$and")
+        public var and: [[String: String]]?
+        @Named("$or")
+        public var or: [[String: String]]?
+        @Named("$eq")
+        public var eq: MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Not.Object.Eq?
+        @Named("$ne")
+        public var ne: String?
+        @Named("$in")
+        public var `in`: [String]?
+        @Named("$nin")
+        public var nin: [String]?
+        @Named("$not")
+        public var not: MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Not.Object.Not?
+        @Named("$gt")
+        public var gt: String?
+        @Named("$gte")
+        public var gte: String?
+        @Named("$lt")
+        public var lt: String?
+        @Named("$lte")
+        public var lte: String?
+        @Named("$like")
+        public var like: String?
+        @Named("$re")
+        public var re: String?
+        @Named("$ilike")
+        public var ilike: String?
+        @Named("$fulltext")
+        public var fulltext: String?
+        @Named("$overlap")
+        public var overlap: [String]?
+        @Named("$contains")
+        public var contains: [String]?
+        @Named("$contained")
+        public var contained: [String]?
+        @Named("$exists")
+        public var exists: Bool?
+
+        public init(
+            and: [[String: String]]? = nil,
+            or: [[String: String]]? = nil,
+            eq: MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Not.Object.Eq? = nil,
+            ne: String? = nil,
+            in: [String]? = nil,
+            nin: [String]? = nil,
+            not: MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Not.Object.Not? = nil,
+            gt: String? = nil,
+            gte: String? = nil,
+            lt: String? = nil,
+            lte: String? = nil,
+            like: String? = nil,
+            re: String? = nil,
+            ilike: String? = nil,
+            fulltext: String? = nil,
+            overlap: [String]? = nil,
+            contains: [String]? = nil,
+            contained: [String]? = nil,
+            exists: Bool? = nil
+        ) {
+            self.and = and
+            self.or = or
+            self.eq = eq
+            self.ne = ne
+            self.`in` = `in`
+            self.nin = nin
+            self.not = not
+            self.gt = gt
+            self.gte = gte
+            self.lt = lt
+            self.lte = lte
+            self.like = like
+            self.re = re
+            self.ilike = ilike
+            self.fulltext = fulltext
+            self.overlap = overlap
+            self.contains = contains
+            self.contained = contained
+            self.exists = exists
+        }
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt {
+    public indirect enum Eq: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case list([String])
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt {
+    public indirect enum Not: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case object(MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Not.Object)
+        case list([String])
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.Handle {
+    public static var fields: Medusa.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 2 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
+            }
+        )
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.Id {
+    public static var fields: Medusa.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 2 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
+            }
+        )
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery.ExternalId {
+    public static var fields: Medusa.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 2 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
+            }
+        )
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery {
+    public indirect enum Title: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case list([String])
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct CreatedAt: Hashable, Sendable, Form.Coded {
+        @Named("$and")
+        public var and: [[String: String]]?
+        @Named("$or")
+        public var or: [[String: String]]?
+        @Named("$eq")
+        public var eq: MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Eq?
+        @Named("$ne")
+        public var ne: String?
+        @Named("$in")
+        public var `in`: [String]?
+        @Named("$nin")
+        public var nin: [String]?
+        @Named("$not")
+        public var not: MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Not?
+        @Named("$gt")
+        public var gt: String?
+        @Named("$gte")
+        public var gte: String?
+        @Named("$lt")
+        public var lt: String?
+        @Named("$lte")
+        public var lte: String?
+        @Named("$like")
+        public var like: String?
+        @Named("$re")
+        public var re: String?
+        @Named("$ilike")
+        public var ilike: String?
+        @Named("$fulltext")
+        public var fulltext: String?
+        @Named("$overlap")
+        public var overlap: [String]?
+        @Named("$contains")
+        public var contains: [String]?
+        @Named("$contained")
+        public var contained: [String]?
+        @Named("$exists")
+        public var exists: Bool?
+
+        public init(
+            and: [[String: String]]? = nil,
+            or: [[String: String]]? = nil,
+            eq: MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Eq? = nil,
+            ne: String? = nil,
+            in: [String]? = nil,
+            nin: [String]? = nil,
+            not: MedusaContracts.API.Store.Collections.Request.ListQuery.CreatedAt.Not? = nil,
+            gt: String? = nil,
+            gte: String? = nil,
+            lt: String? = nil,
+            lte: String? = nil,
+            like: String? = nil,
+            re: String? = nil,
+            ilike: String? = nil,
+            fulltext: String? = nil,
+            overlap: [String]? = nil,
+            contains: [String]? = nil,
+            contained: [String]? = nil,
+            exists: Bool? = nil
+        ) {
+            self.and = and
+            self.or = or
+            self.eq = eq
+            self.ne = ne
+            self.`in` = `in`
+            self.nin = nin
+            self.not = not
+            self.gt = gt
+            self.gte = gte
+            self.lt = lt
+            self.lte = lte
+            self.like = like
+            self.re = re
+            self.ilike = ilike
+            self.fulltext = fulltext
+            self.overlap = overlap
+            self.contains = contains
+            self.contained = contained
+            self.exists = exists
+        }
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct UpdatedAt: Hashable, Sendable, Form.Coded {
+        @Named("$and")
+        public var and: [[String: String]]?
+        @Named("$or")
+        public var or: [[String: String]]?
+        @Named("$eq")
+        public var eq: MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Eq?
+        @Named("$ne")
+        public var ne: String?
+        @Named("$in")
+        public var `in`: [String]?
+        @Named("$nin")
+        public var nin: [String]?
+        @Named("$not")
+        public var not: MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Not?
+        @Named("$gt")
+        public var gt: String?
+        @Named("$gte")
+        public var gte: String?
+        @Named("$lt")
+        public var lt: String?
+        @Named("$lte")
+        public var lte: String?
+        @Named("$like")
+        public var like: String?
+        @Named("$re")
+        public var re: String?
+        @Named("$ilike")
+        public var ilike: String?
+        @Named("$fulltext")
+        public var fulltext: String?
+        @Named("$overlap")
+        public var overlap: [String]?
+        @Named("$contains")
+        public var contains: [String]?
+        @Named("$contained")
+        public var contained: [String]?
+        @Named("$exists")
+        public var exists: Bool?
+
+        public init(
+            and: [[String: String]]? = nil,
+            or: [[String: String]]? = nil,
+            eq: MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Eq? = nil,
+            ne: String? = nil,
+            in: [String]? = nil,
+            nin: [String]? = nil,
+            not: MedusaContracts.API.Store.Collections.Request.ListQuery.UpdatedAt.Not? = nil,
+            gt: String? = nil,
+            gte: String? = nil,
+            lt: String? = nil,
+            lte: String? = nil,
+            like: String? = nil,
+            re: String? = nil,
+            ilike: String? = nil,
+            fulltext: String? = nil,
+            overlap: [String]? = nil,
+            contains: [String]? = nil,
+            contained: [String]? = nil,
+            exists: Bool? = nil
+        ) {
+            self.and = and
+            self.or = or
+            self.eq = eq
+            self.ne = ne
+            self.`in` = `in`
+            self.nin = nin
+            self.not = not
+            self.gt = gt
+            self.gte = gte
+            self.lt = lt
+            self.lte = lte
+            self.like = like
+            self.re = re
+            self.ilike = ilike
+            self.fulltext = fulltext
+            self.overlap = overlap
+            self.contains = contains
+            self.contained = contained
+            self.exists = exists
+        }
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery {
+    public indirect enum Handle: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case list([String])
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery {
+    public indirect enum Id: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case list([String])
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListQuery {
+    public indirect enum ExternalId: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case list([String])
+    }
+}
+
+extension MedusaContracts.API.Store.Collections.Request.ListHeaders {
     public static var names: [String] { ["x-medusa-locale"] }
     public static var lists: [String] { [] }
     public static var prefixes: [String] { [] }
@@ -816,7 +840,7 @@ extension MedusaContracts.API.Store.Carts.Request.StoreCreditsHeaders {
     public var prefixed: [String: [String: String]] { [:] }
 }
 
-extension MedusaContracts.API.Store.Carts.Request.StoreCreditsHeaders {
+extension MedusaContracts.API.Store.Collections.Request.ListHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("x-medusa-locale")
@@ -828,7 +852,7 @@ extension MedusaContracts.API.Store.Carts.Request.StoreCreditsHeaders {
     }
 }
 
-extension MedusaContracts.API.Store.Carts.Request.TaxesHeaders {
+extension MedusaContracts.API.Store.Collections.Request.GetHeaders {
     public static var names: [String] { ["x-medusa-locale"] }
     public static var lists: [String] { [] }
     public static var prefixes: [String] { [] }
@@ -842,7 +866,7 @@ extension MedusaContracts.API.Store.Carts.Request.TaxesHeaders {
     public var prefixed: [String: [String: String]] { [:] }
 }
 
-extension MedusaContracts.API.Store.Carts.Request.TaxesHeaders {
+extension MedusaContracts.API.Store.Collections.Request.GetHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("x-medusa-locale")

@@ -1,22 +1,18 @@
 public import Medusa_Contracts_5
-public import Medusa_Types
 public import Medusa_Types_1
 
-extension Medusa.Path.Admin.Translations {
-    public struct Statistics: Sendable {
+extension Medusa.Path.Admin {
+    public struct Uploads: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
-extension Medusa.Path.Admin.Translations {
-    public var statistics: Medusa.Path.Admin.Translations.Statistics { .init(contract: contract) }
+extension Medusa.Path.Admin {
+    public var uploads: Medusa.Path.Admin.Uploads { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.Translations.Statistics {
-    public func get(
-        locales: MedusaContracts5.Admin.Translations.Statistics.Request.GetQuery.Locales,
-        entityTypes: MedusaContracts5.Admin.Translations.Statistics.Request.GetQuery.EntityTypes
-    ) async throws(Medusa.Failure) -> Medusa.AdminTranslationStatisticsResponse {
-        try await self.contract.admin.translations.statistics.get(MedusaContracts5.Admin.Translations.Statistics.Request.GetQuery(locales: locales, entityTypes: entityTypes))
+extension Medusa.Path.Admin.Uploads {
+    public func create(_ request: MedusaContracts5.Admin.Uploads.Request.CreateBody) async throws(Medusa.Failure) -> Medusa.AdminFileListResponse {
+        try await self.contract.admin.uploads.create(request)
     }
 }

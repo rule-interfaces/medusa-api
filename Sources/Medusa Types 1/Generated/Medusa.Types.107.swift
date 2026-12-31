@@ -1,24 +1,44 @@
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminUpdateShippingOptionRule: Hashable, Sendable, JSON.Coded {
+    public struct AdminShippingOptionRule: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var `operator`: Medusa.AdminUpdateShippingOptionRule.Operator
         public var attribute: String
-        public var value: Medusa.AdminUpdateShippingOptionRule.Value
+        public var `operator`: Medusa.AdminShippingOptionRule.Operator
+        public var value: Medusa.AdminShippingOptionRule.Value
+        public var shippingOptionId: String
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var deletedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
 
-        public init(id: String, operator: Medusa.AdminUpdateShippingOptionRule.Operator, attribute: String, value: Medusa.AdminUpdateShippingOptionRule.Value) {
+        public init(
+            id: String,
+            attribute: String,
+            operator: Medusa.AdminShippingOptionRule.Operator,
+            value: Medusa.AdminShippingOptionRule.Value,
+            shippingOptionId: String,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            deletedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        ) {
             self.id = id
-            self.`operator` = `operator`
             self.attribute = attribute
+            self.`operator` = `operator`
             self.value = value
+            self.shippingOptionId = shippingOptionId
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.deletedAt = deletedAt
         }
     }
 }
 
-extension Medusa.AdminUpdateShippingOptionRule.Operator {
+extension Medusa.AdminShippingOptionRule.Operator {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -51,7 +71,7 @@ extension Medusa.AdminUpdateShippingOptionRule.Operator {
     }
 }
 
-extension Medusa.AdminUpdateShippingOptionRule.Value {
+extension Medusa.AdminShippingOptionRule.Value {
     public static var coder: Medusa.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -70,7 +90,7 @@ extension Medusa.AdminUpdateShippingOptionRule.Value {
     }
 }
 
-extension Medusa.AdminUpdateShippingOptionRule {
+extension Medusa.AdminShippingOptionRule {
     public enum Operator: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case gt
         case lt
@@ -84,7 +104,7 @@ extension Medusa.AdminUpdateShippingOptionRule {
     }
 }
 
-extension Medusa.AdminUpdateShippingOptionRule {
+extension Medusa.AdminShippingOptionRule {
     public enum Value: Hashable, Sendable, JSON.Coded {
         indirect case text(String)
         indirect case list([String])

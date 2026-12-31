@@ -11,95 +11,51 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Medusa_Types
+public import Medusa_Types_2
 
-extension MedusaContracts.API.Store {
+extension MedusaContracts.API.Store.StoreCreditAccounts {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ShippingOptions: ShippingOptions.Interface, Sendable {
+    public struct Claim: Claim.Interface, Sendable {
         public protocol Interface {
-            func get(
-                _ query: MedusaContracts.API.Store.ShippingOptions.Request.GetQuery,
-                _ headers: MedusaContracts.API.Store.ShippingOptions.Request.GetHeaders
-            ) async throws(Medusa.Failure) -> Medusa.StoreShippingOptionListResponse
-            func calculate(
-                id: String,
-                _ query: MedusaContracts.API.Store.ShippingOptions.Request.CalculateQuery,
-                _ headers: MedusaContracts.API.Store.ShippingOptions.Request.CalculateHeaders,
-                _ request: MedusaContracts.API.Store.ShippingOptions.Request.Calculate
-            ) async throws(Medusa.Failure) -> Medusa.StoreShippingOptionResponse
+            func create(
+                _ query: MedusaContracts.API.Store.StoreCreditAccounts.Claim.Request.CreateQuery,
+                _ headers: MedusaContracts.API.Store.StoreCreditAccounts.Claim.Request.CreateHeaders,
+                _ request: MedusaContracts.API.Store.StoreCreditAccounts.Claim.Request.Create
+            ) async throws(Medusa.Failure) -> Medusa.StoreClaimStoreCreditAccountResponse
         }
     }
 }
 
-extension MedusaContracts.API.Store.ShippingOptions: HTTP.Interface {}
+extension MedusaContracts.API.Store.StoreCreditAccounts.Claim: HTTP.Interface {}
 
-extension MedusaContracts.API.Store.ShippingOptions.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "store/shipping-options"
-        HTTP.Query.form(MedusaContracts.API.Store.ShippingOptions.Request.GetQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.ShippingOptions.Request.GetHeaders.self)
-    }
-}
-
-extension MedusaContracts.API.Store.ShippingOptions.Calculate: HTTP.Operation {
+extension MedusaContracts.API.Store.StoreCreditAccounts.Claim.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
-        "store/shipping-options"
-        \.id
-        "calculate"
-        HTTP.Query.form(MedusaContracts.API.Store.ShippingOptions.Request.CalculateQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.ShippingOptions.Request.CalculateHeaders.self)
-        HTTP.Body.json(MedusaContracts.API.Store.ShippingOptions.Request.Calculate.self)
+        "store/store-credit-accounts/claim"
+        HTTP.Query.form(MedusaContracts.API.Store.StoreCreditAccounts.Claim.Request.CreateQuery.self)
+        HTTP.Header.record(MedusaContracts.API.Store.StoreCreditAccounts.Claim.Request.CreateHeaders.self)
+        HTTP.Body.json(MedusaContracts.API.Store.StoreCreditAccounts.Claim.Request.Create.self)
     }
 }
 
-extension MedusaContracts.API.Store.ShippingOptions {
+extension MedusaContracts.API.Store.StoreCreditAccounts.Claim {
     public enum Request {}
 }
 
-extension MedusaContracts.API.Store.ShippingOptions.Request {
+extension MedusaContracts.API.Store.StoreCreditAccounts.Claim.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var cartId: String
-        public var fields: String?
-        public var offset: Double?
-        public var limit: Double?
-        public var order: String?
-        @Named("$and")
-        public var and: [[String: String]]?
-        @Named("$or")
-        public var or: [[String: String]]?
-        public var isReturn: Bool?
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
         public var locale: String?
 
-        public init(
-            cartId: String,
-            fields: String? = nil,
-            offset: Double? = nil,
-            limit: Double? = nil,
-            order: String? = nil,
-            and: [[String: String]]? = nil,
-            or: [[String: String]]? = nil,
-            isReturn: Bool? = nil,
-            locale: String? = nil
-        ) {
-            self.cartId = cartId
-            self.fields = fields
-            self.offset = offset
-            self.limit = limit
-            self.order = order
-            self.and = and
-            self.or = or
-            self.isReturn = isReturn
+        public init(locale: String? = nil) {
             self.locale = locale
         }
     }
 }
 
-extension MedusaContracts.API.Store.ShippingOptions.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+extension MedusaContracts.API.Store.StoreCreditAccounts.Claim.Request {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xMedusaLocale: String?
 
         public init(xMedusaLocale: String? = nil) {
@@ -108,43 +64,18 @@ extension MedusaContracts.API.Store.ShippingOptions.Request {
     }
 }
 
-extension MedusaContracts.API.Store.ShippingOptions.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct CalculateQuery: Hashable, Sendable, Form.Coded {
-        public var locale: String?
-        public var fields: String?
-
-        public init(locale: String? = nil, fields: String? = nil) {
-            self.locale = locale
-            self.fields = fields
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.ShippingOptions.Request {
-    public struct CalculateHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var xMedusaLocale: String?
-
-        public init(xMedusaLocale: String? = nil) {
-            self.xMedusaLocale = xMedusaLocale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.ShippingOptions.Request {
+extension MedusaContracts.API.Store.StoreCreditAccounts.Claim.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Calculate: Hashable, Sendable, JSON.Coded {
-        public var cartId: String
-        public var data: JSON?
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var code: String
 
-        public init(cartId: String, data: JSON? = nil) {
-            self.cartId = cartId
-            self.data = data
+        public init(code: String) {
+            self.code = code
         }
     }
 }
 
-extension MedusaContracts.API.Store.ShippingOptions.Request.GetHeaders {
+extension MedusaContracts.API.Store.StoreCreditAccounts.Claim.Request.CreateHeaders {
     public static var names: [String] { ["x-medusa-locale"] }
     public static var lists: [String] { [] }
     public static var prefixes: [String] { [] }
@@ -158,33 +89,7 @@ extension MedusaContracts.API.Store.ShippingOptions.Request.GetHeaders {
     public var prefixed: [String: [String: String]] { [:] }
 }
 
-extension MedusaContracts.API.Store.ShippingOptions.Request.GetHeaders {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Values: Hashable, Sendable, Form.Coded {
-        @Named("x-medusa-locale")
-        public var xMedusaLocale: String?
-
-        public init(xMedusaLocale: String? = nil) {
-            self.xMedusaLocale = xMedusaLocale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.ShippingOptions.Request.CalculateHeaders {
-    public static var names: [String] { ["x-medusa-locale"] }
-    public static var lists: [String] { [] }
-    public static var prefixes: [String] { [] }
-
-    public init(values: Values, prefixed: [String: [String: String]]) {
-        self.init(xMedusaLocale: values.xMedusaLocale)
-    }
-
-    public var values: Values { .init(xMedusaLocale: xMedusaLocale) }
-
-    public var prefixed: [String: [String: String]] { [:] }
-}
-
-extension MedusaContracts.API.Store.ShippingOptions.Request.CalculateHeaders {
+extension MedusaContracts.API.Store.StoreCreditAccounts.Claim.Request.CreateHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("x-medusa-locale")

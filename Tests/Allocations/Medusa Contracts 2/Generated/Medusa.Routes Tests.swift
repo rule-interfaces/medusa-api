@@ -133,6 +133,21 @@
             Self.record("MedusaContracts2.Admin.Notifications.List.route", expected: 2) { Benchmark.consume(MedusaContracts2.Admin.Notifications.List.route) }
             Self.record("MedusaContracts2.Admin.Notifications.Get.route", expected: 2) { Benchmark.consume(MedusaContracts2.Admin.Notifications.Get.route) }
             Self.record("MedusaContracts2.Admin.OrderChanges.Update.route", expected: 2) { Benchmark.consume(MedusaContracts2.Admin.OrderChanges.Update.route) }
+            Self.record("MedusaContracts2.Admin.OrderEdits.Items.Item.Update.route", expected: 3) { Benchmark.consume(MedusaContracts2.Admin.OrderEdits.Items.Item.Update.route) }
+            Self.record("MedusaContracts2.Admin.OrderEdits.Items.Create.route", expected: 3) { Benchmark.consume(MedusaContracts2.Admin.OrderEdits.Items.Create.route) }
+            Self.record("MedusaContracts2.Admin.OrderEdits.Items.Update.route", expected: 3) { Benchmark.consume(MedusaContracts2.Admin.OrderEdits.Items.Update.route) }
+        }
+
+        @Test
+        func `Routes 3`() {
+            Self.record("MedusaContracts2.Admin.OrderEdits.Items.Delete.route", expected: 3) { Benchmark.consume(MedusaContracts2.Admin.OrderEdits.Items.Delete.route) }
+            Self.record("MedusaContracts2.Admin.OrderEdits.ShippingMethod.Create.route", expected: 3) { Benchmark.consume(MedusaContracts2.Admin.OrderEdits.ShippingMethod.Create.route) }
+            Self.record("MedusaContracts2.Admin.OrderEdits.ShippingMethod.Update.route", expected: 3) { Benchmark.consume(MedusaContracts2.Admin.OrderEdits.ShippingMethod.Update.route) }
+            Self.record("MedusaContracts2.Admin.OrderEdits.ShippingMethod.Delete.route", expected: 3) { Benchmark.consume(MedusaContracts2.Admin.OrderEdits.ShippingMethod.Delete.route) }
+            Self.record("MedusaContracts2.Admin.OrderEdits.Create.route", expected: 2) { Benchmark.consume(MedusaContracts2.Admin.OrderEdits.Create.route) }
+            Self.record("MedusaContracts2.Admin.OrderEdits.Delete.route", expected: 2) { Benchmark.consume(MedusaContracts2.Admin.OrderEdits.Delete.route) }
+            Self.record("MedusaContracts2.Admin.OrderEdits.Confirm.route", expected: 3) { Benchmark.consume(MedusaContracts2.Admin.OrderEdits.Confirm.route) }
+            Self.record("MedusaContracts2.Admin.OrderEdits.Request.route", expected: 3) { Benchmark.consume(MedusaContracts2.Admin.OrderEdits.Request.route) }
         }
     }
 #endif

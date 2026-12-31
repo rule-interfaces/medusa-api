@@ -1,29 +1,22 @@
-public import JSON
-public import Medusa_Contracts_5
+public import HTTP
+public import HTTP_Router_Interface
+import Medusa_Contracts_5
 public import Medusa_Types
+public import Medusa_Types_1
 
-extension Medusa.Path.Admin.Workflow.Steps {
-    public struct Success: Sendable {
+extension Medusa.Path.Admin.Workflow {
+    public struct Subscribe: Sendable {
         package let contract: MedusaContracts.API
         package let workflowId: String
     }
 }
 
-extension Medusa.Path.Admin.Workflow.Steps {
-    public var success: Medusa.Path.Admin.Workflow.Steps.Success { .init(contract: contract, workflowId: workflowId) }
+extension Medusa.Path.Admin.Workflow {
+    public var subscribe: Medusa.Path.Admin.Workflow.Subscribe { .init(contract: contract, workflowId: workflowId) }
 }
 
-extension Medusa.Path.Admin.Workflow.Steps.Success {
-    public func create(
-        transactionId: String,
-        stepId: String,
-        response: JSON? = nil,
-        compensateInput: JSON? = nil,
-        action: MedusaContracts5.Admin.WorkflowsExecutions.Steps.Success.Request.Create.Action? = nil
-    ) async throws(Medusa.Failure) -> MedusaContracts5.Admin.WorkflowsExecutions.Steps.Success.Reply.Create {
-        try await self.contract.admin.workflowsExecutions.steps.success.create(
-            workflowId: self.workflowId,
-            MedusaContracts5.Admin.WorkflowsExecutions.Steps.Success.Request.Create(transactionId: transactionId, stepId: stepId, response: response, compensateInput: compensateInput, action: action)
-        )
+extension Medusa.Path.Admin.Workflow.Subscribe {
+    public func get() async throws(Medusa.Failure) -> HTTP.Stream<Medusa.WorkflowExecutionEvent, Medusa.Failure> {
+        try await self.contract.admin.workflowsExecutions.subscribe.get(workflowId: self.workflowId)
     }
 }

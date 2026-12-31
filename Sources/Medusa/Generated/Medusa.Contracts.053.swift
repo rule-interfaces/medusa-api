@@ -1,50 +1,69 @@
+public import JSON
 public import Medusa_Contracts_1
-public import Medusa_Types
-public import Medusa_Types_1
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin {
-    public struct Campaigns: Sendable {
+    public struct Claims: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
 extension Medusa.Path.Admin {
-    public var campaigns: Medusa.Path.Admin.Campaigns { .init(contract: contract) }
+    public var claims: Medusa.Path.Admin.Claims { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.Campaigns {
+extension Medusa.Path.Admin.Claims {
     public func list(
         fields: String? = nil,
         offset: Double? = nil,
         limit: Double? = nil,
         order: String? = nil,
-        withDeleted: Bool? = nil,
-        q: String? = nil,
-        campaignIdentifier: String? = nil,
-        budget: MedusaContracts1.Admin.Campaigns.Request.ListQuery.Budget? = nil,
+        deletedAt: MedusaContracts1.Admin.Claims.RequestValues.ListQuery.DeletedAt? = nil,
+        id: MedusaContracts1.Admin.Claims.RequestValues.ListQuery.Id? = nil,
+        orderId: MedusaContracts1.Admin.Claims.RequestValues.ListQuery.OrderId? = nil,
+        status: MedusaContracts1.Admin.Claims.RequestValues.ListQuery.Status? = nil,
+        createdAt: MedusaContracts1.Admin.Claims.RequestValues.ListQuery.CreatedAt? = nil,
+        updatedAt: MedusaContracts1.Admin.Claims.RequestValues.ListQuery.UpdatedAt? = nil,
         and: [[String: String]]? = nil,
-        or: [[String: String]]? = nil
-    ) async throws(Medusa.Failure) -> MedusaContracts1.Admin.Campaigns.Reply.List {
-        try await self.contract.admin.campaigns.list(
-            MedusaContracts1.Admin.Campaigns.Request.ListQuery(
+        or: [[String: String]]? = nil,
+        withDeleted: Bool? = nil
+    ) async throws(Medusa.Failure) -> Medusa.AdminClaimListResponse {
+        try await self.contract.admin.claims.list(
+            MedusaContracts1.Admin.Claims.RequestValues.ListQuery(
                 fields: fields,
                 offset: offset,
                 limit: limit,
                 order: order,
-                withDeleted: withDeleted,
-                q: q,
-                campaignIdentifier: campaignIdentifier,
-                budget: budget,
+                deletedAt: deletedAt,
+                id: id,
+                orderId: orderId,
+                status: status,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
                 and: and,
-                or: or
+                or: or,
+                withDeleted: withDeleted
             )
         )
     }
 
     public func create(
-        _ query: MedusaContracts1.Admin.Campaigns.Request.CreateQuery,
-        _ request: MedusaContracts1.Admin.Campaigns.Request.Create
-    ) async throws(Medusa.Failure) -> Medusa.AdminCampaignResponse {
-        try await self.contract.admin.campaigns.create(query, request)
+        type: MedusaContracts1.Admin.Claims.RequestValues.Create.TypeValue,
+        orderId: String,
+        fields: String? = nil,
+        id: MedusaContracts1.Admin.Claims.RequestValues.CreateQuery.Id? = nil,
+        status: MedusaContracts1.Admin.Claims.RequestValues.CreateQuery.Status? = nil,
+        createdAt: MedusaContracts1.Admin.Claims.RequestValues.CreateQuery.CreatedAt? = nil,
+        updatedAt: MedusaContracts1.Admin.Claims.RequestValues.CreateQuery.UpdatedAt? = nil,
+        deletedAt: MedusaContracts1.Admin.Claims.RequestValues.CreateQuery.DeletedAt? = nil,
+        description: String? = nil,
+        internalNote: String? = nil,
+        reasonId: String? = nil,
+        metadata: JSON? = nil
+    ) async throws(Medusa.Failure) -> Medusa.AdminClaimOrderResponse {
+        try await self.contract.admin.claims.create(
+            MedusaContracts1.Admin.Claims.RequestValues.CreateQuery(fields: fields, id: id, status: status, createdAt: createdAt, updatedAt: updatedAt, deletedAt: deletedAt),
+            MedusaContracts1.Admin.Claims.RequestValues.Create(type: type, orderId: orderId, description: description, internalNote: internalNote, reasonId: reasonId, metadata: metadata)
+        )
     }
 }

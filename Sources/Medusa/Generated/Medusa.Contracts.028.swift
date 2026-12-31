@@ -11,41 +11,42 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Medusa_Types
+public import Medusa_Types_2
 
 extension MedusaContracts.API.Store.Orders.Transfer {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct Decline: Decline.Interface, Sendable {
+    public struct Request: Request.Interface, Sendable {
         public protocol Interface {
             func create(
                 id: String,
-                _ query: MedusaContracts.API.Store.Orders.Transfer.Decline.Request.CreateQuery,
-                _ headers: MedusaContracts.API.Store.Orders.Transfer.Decline.Request.CreateHeaders,
-                _ request: MedusaContracts.API.Store.Orders.Transfer.Decline.Request.Create
+                _ query: MedusaContracts.API.Store.Orders.Transfer.Request.Request.CreateQuery,
+                _ headers: MedusaContracts.API.Store.Orders.Transfer.Request.Request.CreateHeaders,
+                _ request: MedusaContracts.API.Store.Orders.Transfer.Request.Request.Create
             ) async throws(Medusa.Failure) -> Medusa.StoreOrderResponse
         }
     }
 }
 
-extension MedusaContracts.API.Store.Orders.Transfer.Decline: HTTP.Interface {}
+extension MedusaContracts.API.Store.Orders.Transfer.Request: HTTP.Interface {}
 
-extension MedusaContracts.API.Store.Orders.Transfer.Decline.Create: HTTP.Operation {
+extension MedusaContracts.API.Store.Orders.Transfer.Request.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "store/orders"
         \.id
-        "transfer/decline"
-        HTTP.Query.form(MedusaContracts.API.Store.Orders.Transfer.Decline.Request.CreateQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.Orders.Transfer.Decline.Request.CreateHeaders.self)
-        HTTP.Body.json(MedusaContracts.API.Store.Orders.Transfer.Decline.Request.Create.self)
+        "transfer/request"
+        HTTP.Query.form(MedusaContracts.API.Store.Orders.Transfer.Request.Request.CreateQuery.self)
+        HTTP.Header.record(MedusaContracts.API.Store.Orders.Transfer.Request.Request.CreateHeaders.self)
+        HTTP.Body.json(MedusaContracts.API.Store.Orders.Transfer.Request.Request.Create.self)
     }
 }
 
-extension MedusaContracts.API.Store.Orders.Transfer.Decline {
+extension MedusaContracts.API.Store.Orders.Transfer.Request {
     public enum Request {}
 }
 
-extension MedusaContracts.API.Store.Orders.Transfer.Decline.Request {
+extension MedusaContracts.API.Store.Orders.Transfer.Request.Request {
     @Form(keys: .snake, arrays: .repeated)
     public struct CreateQuery: Hashable, Sendable, Form.Coded {
         public var fields: String?
@@ -58,8 +59,8 @@ extension MedusaContracts.API.Store.Orders.Transfer.Decline.Request {
     }
 }
 
-extension MedusaContracts.API.Store.Orders.Transfer.Decline.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+extension MedusaContracts.API.Store.Orders.Transfer.Request.Request {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xMedusaLocale: String?
 
         public init(xMedusaLocale: String? = nil) {
@@ -68,18 +69,20 @@ extension MedusaContracts.API.Store.Orders.Transfer.Decline.Request {
     }
 }
 
-extension MedusaContracts.API.Store.Orders.Transfer.Decline.Request {
+extension MedusaContracts.API.Store.Orders.Transfer.Request.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
-        public var token: String
+        public var description: String?
+        public var updateOrderEmail: Bool?
 
-        public init(token: String) {
-            self.token = token
+        public init(description: String? = nil, updateOrderEmail: Bool? = nil) {
+            self.description = description
+            self.updateOrderEmail = updateOrderEmail
         }
     }
 }
 
-extension MedusaContracts.API.Store.Orders.Transfer.Decline.Request.CreateHeaders {
+extension MedusaContracts.API.Store.Orders.Transfer.Request.Request.CreateHeaders {
     public static var names: [String] { ["x-medusa-locale"] }
     public static var lists: [String] { [] }
     public static var prefixes: [String] { [] }
@@ -93,7 +96,7 @@ extension MedusaContracts.API.Store.Orders.Transfer.Decline.Request.CreateHeader
     public var prefixed: [String: [String: String]] { [:] }
 }
 
-extension MedusaContracts.API.Store.Orders.Transfer.Decline.Request.CreateHeaders {
+extension MedusaContracts.API.Store.Orders.Transfer.Request.Request.CreateHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("x-medusa-locale")

@@ -12,74 +12,51 @@ public import JSON
 public import JSON_Macros
 public import Medusa_Types
 public import Medusa_Types_1
+public import Medusa_Types_2
 
 extension MedusaContracts.API.Store {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct ReturnReasons: ReturnReasons.Interface, Sendable {
+    public struct Returns: Returns.Interface, Sendable {
         public protocol Interface {
-            func list(
-                _ query: MedusaContracts.API.Store.ReturnReasons.Request.ListQuery,
-                _ headers: MedusaContracts.API.Store.ReturnReasons.Request.ListHeaders
-            ) async throws(Medusa.Failure) -> MedusaContracts.API.Store.ReturnReasons.Reply.List
-            func get(
-                id: String,
-                _ query: MedusaContracts.API.Store.ReturnReasons.Request.GetQuery,
-                _ headers: MedusaContracts.API.Store.ReturnReasons.Request.GetHeaders
-            ) async throws(Medusa.Failure) -> Medusa.StoreReturnReasonResponse
+            func create(
+                _ query: MedusaContracts.API.Store.Returns.Request.CreateQuery,
+                _ headers: MedusaContracts.API.Store.Returns.Request.CreateHeaders,
+                _ request: MedusaContracts.API.Store.Returns.Request.Create
+            ) async throws(Medusa.Failure) -> Medusa.StoreReturnResponse
         }
     }
 }
 
-extension MedusaContracts.API.Store.ReturnReasons: HTTP.Interface {}
+extension MedusaContracts.API.Store.Returns: HTTP.Interface {}
 
-extension MedusaContracts.API.Store.ReturnReasons.List: HTTP.Operation {
+extension MedusaContracts.API.Store.Returns.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .get
-        "store/return-reasons"
-        HTTP.Query.form(MedusaContracts.API.Store.ReturnReasons.Request.ListQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.ReturnReasons.Request.ListHeaders.self)
+        .post
+        "store/returns"
+        HTTP.Query.form(MedusaContracts.API.Store.Returns.Request.CreateQuery.self)
+        HTTP.Header.record(MedusaContracts.API.Store.Returns.Request.CreateHeaders.self)
+        HTTP.Body.json(MedusaContracts.API.Store.Returns.Request.Create.self)
     }
 }
 
-extension MedusaContracts.API.Store.ReturnReasons.Get: HTTP.Operation {
-    @HTTP.Route<Input>.Builder
-    public static var route: HTTP.Route<Input> {
-        .get
-        "store/return-reasons"
-        \.id
-        HTTP.Query.form(MedusaContracts.API.Store.ReturnReasons.Request.GetQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.ReturnReasons.Request.GetHeaders.self)
-    }
-}
-
-extension MedusaContracts.API.Store.ReturnReasons {
+extension MedusaContracts.API.Store.Returns {
     public enum Request {}
 }
 
-extension MedusaContracts.API.Store.ReturnReasons.Request {
+extension MedusaContracts.API.Store.Returns.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct ListQuery: Hashable, Sendable, Form.Coded {
-        public var fields: String?
-        public var offset: Double?
-        public var limit: Double?
-        public var order: String?
-        public var withDeleted: Bool?
+    public struct CreateQuery: Hashable, Sendable, Form.Coded {
         public var locale: String?
 
-        public init(fields: String? = nil, offset: Double? = nil, limit: Double? = nil, order: String? = nil, withDeleted: Bool? = nil, locale: String? = nil) {
-            self.fields = fields
-            self.offset = offset
-            self.limit = limit
-            self.order = order
-            self.withDeleted = withDeleted
+        public init(locale: String? = nil) {
             self.locale = locale
         }
     }
 }
 
-extension MedusaContracts.API.Store.ReturnReasons.Request {
-    public struct ListHeaders: Hashable, Sendable, HTTP.Header.Record {
+extension MedusaContracts.API.Store.Returns.Request {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xMedusaLocale: String?
 
         public init(xMedusaLocale: String? = nil) {
@@ -88,51 +65,28 @@ extension MedusaContracts.API.Store.ReturnReasons.Request {
     }
 }
 
-extension MedusaContracts.API.Store.ReturnReasons.Request {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct GetQuery: Hashable, Sendable, Form.Coded {
-        public var fields: String?
-        public var locale: String?
-
-        public init(fields: String? = nil, locale: String? = nil) {
-            self.fields = fields
-            self.locale = locale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.ReturnReasons.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var xMedusaLocale: String?
-
-        public init(xMedusaLocale: String? = nil) {
-            self.xMedusaLocale = xMedusaLocale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.ReturnReasons {
-    public enum Reply {}
-}
-
-extension MedusaContracts.API.Store.ReturnReasons.Reply {
+extension MedusaContracts.API.Store.Returns.Request {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct List: Hashable, Sendable, JSON.Coded {
-        public var limit: Double
-        public var offset: Double
-        public var count: Double
-        public var returnReasons: [Medusa.StoreReturnReason]
+    public struct Create: Hashable, Sendable, JSON.Coded {
+        public var orderId: String
+        public var items: [Medusa.StoreCreateReturnItem]
+        public var returnShipping: Medusa.StoreCreateReturnShipping
+        public var note: String?
+        public var receiveNow: Bool?
+        public var locationId: String?
 
-        public init(limit: Double, offset: Double, count: Double, returnReasons: [Medusa.StoreReturnReason]) {
-            self.limit = limit
-            self.offset = offset
-            self.count = count
-            self.returnReasons = returnReasons
+        public init(orderId: String, items: [Medusa.StoreCreateReturnItem], returnShipping: Medusa.StoreCreateReturnShipping, note: String? = nil, receiveNow: Bool? = nil, locationId: String? = nil) {
+            self.orderId = orderId
+            self.items = items
+            self.returnShipping = returnShipping
+            self.note = note
+            self.receiveNow = receiveNow
+            self.locationId = locationId
         }
     }
 }
 
-extension MedusaContracts.API.Store.ReturnReasons.Request.ListHeaders {
+extension MedusaContracts.API.Store.Returns.Request.CreateHeaders {
     public static var names: [String] { ["x-medusa-locale"] }
     public static var lists: [String] { [] }
     public static var prefixes: [String] { [] }
@@ -146,33 +100,7 @@ extension MedusaContracts.API.Store.ReturnReasons.Request.ListHeaders {
     public var prefixed: [String: [String: String]] { [:] }
 }
 
-extension MedusaContracts.API.Store.ReturnReasons.Request.ListHeaders {
-    @Form(keys: .snake, arrays: .repeated)
-    public struct Values: Hashable, Sendable, Form.Coded {
-        @Named("x-medusa-locale")
-        public var xMedusaLocale: String?
-
-        public init(xMedusaLocale: String? = nil) {
-            self.xMedusaLocale = xMedusaLocale
-        }
-    }
-}
-
-extension MedusaContracts.API.Store.ReturnReasons.Request.GetHeaders {
-    public static var names: [String] { ["x-medusa-locale"] }
-    public static var lists: [String] { [] }
-    public static var prefixes: [String] { [] }
-
-    public init(values: Values, prefixed: [String: [String: String]]) {
-        self.init(xMedusaLocale: values.xMedusaLocale)
-    }
-
-    public var values: Values { .init(xMedusaLocale: xMedusaLocale) }
-
-    public var prefixed: [String: [String: String]] { [:] }
-}
-
-extension MedusaContracts.API.Store.ReturnReasons.Request.GetHeaders {
+extension MedusaContracts.API.Store.Returns.Request.CreateHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("x-medusa-locale")

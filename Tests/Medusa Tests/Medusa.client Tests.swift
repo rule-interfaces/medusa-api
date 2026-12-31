@@ -26,7 +26,7 @@
                 )
             }
             let client = try Medusa.client(at: IETF.RFC.`3986`.URI("http://localhost:9000"), credential: credential, publishable: publishable, over: network)
-            _ = try await Medusa.Path(Medusa.API(over: client)).admin.productTags.create(.init(), .init(value: "new"))
+            _ = try await Medusa.Path(Medusa.API(over: client)).admin.productTags.create(value: "new")
             return try #require(asked.withLock { $0.first })
         }
 

@@ -1,20 +1,17 @@
 public import Medusa_Types
 
-extension Medusa.Path.Auth.Mfa {
-    public struct Factor: Sendable {
+extension Medusa.Path.Auth {
+    public struct Session: Sendable {
         package let contract: MedusaContracts.API
-        package let id: String
     }
 }
 
-extension Medusa.Path.Auth.Mfa {
-    public func factor(_ id: String) -> Medusa.Path.Auth.Mfa.Factor { .init(contract: contract, id: id) }
+extension Medusa.Path.Auth {
+    public var session: Medusa.Path.Auth.Session { .init(contract: contract) }
 }
 
-extension Medusa.Path.Auth.Mfa.Factor {
-    public func delete(method: String? = nil, code: String? = nil) async throws(Medusa.Failure) {
-        try await self.contract.auth.mfa.factors.delete(id: self.id, MedusaContracts.API.Auth.Mfa.Factors.Request.Delete(method: method, code: code))
-    }
+extension Medusa.Path.Auth.Session {
+    public func create() async throws(Medusa.Failure) -> MedusaContracts.API.Auth.Session.Reply.Create { try await self.contract.auth.session.create() }
 
-    public func verify(code: String) async throws(Medusa.Failure) { try await self.contract.auth.mfa.factors.verify(id: self.id, MedusaContracts.API.Auth.Mfa.Factors.Request.Verify(code: code)) }
+    public func delete() async throws(Medusa.Failure) -> MedusaContracts.API.Auth.Session.Reply.Delete { try await self.contract.auth.session.delete() }
 }

@@ -1,35 +1,92 @@
+public import JSON
 public import Medusa_Contracts_1
-public import Medusa_Types
+public import Medusa_Types_2
 
-extension Medusa.Path.Admin {
-    public struct Customer: Sendable {
+extension Medusa.Path.Admin.Customer {
+    public struct Addresses: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
-extension Medusa.Path.Admin {
-    public func customer(_ id: String) -> Medusa.Path.Admin.Customer { .init(contract: contract, id: id) }
+extension Medusa.Path.Admin.Customer {
+    public var addresses: Medusa.Path.Admin.Customer.Addresses { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.Customer {
-    public func get(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminCustomerResponse {
-        try await self.contract.admin.customers.get(id: self.id, MedusaContracts1.Admin.Customers.Request.GetQuery(fields: fields))
+extension Medusa.Path.Admin.Customer.Addresses {
+    public func list(
+        fields: String? = nil,
+        offset: Double? = nil,
+        limit: Double? = nil,
+        order: String? = nil,
+        q: String? = nil,
+        company: MedusaContracts1.Admin.Customers.Addresses.Request.ListQuery.Company? = nil,
+        city: MedusaContracts1.Admin.Customers.Addresses.Request.ListQuery.City? = nil,
+        countryCode: MedusaContracts1.Admin.Customers.Addresses.Request.ListQuery.CountryCode? = nil,
+        province: MedusaContracts1.Admin.Customers.Addresses.Request.ListQuery.Province? = nil,
+        postalCode: MedusaContracts1.Admin.Customers.Addresses.Request.ListQuery.PostalCode? = nil,
+        and: [[String: String]]? = nil,
+        or: [[String: String]]? = nil,
+        withDeleted: Bool? = nil
+    ) async throws(Medusa.Failure) -> MedusaContracts1.Admin.Customers.Addresses.Reply.List {
+        try await self.contract.admin.customers.addresses.list(
+            id: self.id,
+            MedusaContracts1.Admin.Customers.Addresses.Request.ListQuery(
+                fields: fields,
+                offset: offset,
+                limit: limit,
+                order: order,
+                q: q,
+                company: company,
+                city: city,
+                countryCode: countryCode,
+                province: province,
+                postalCode: postalCode,
+                and: and,
+                or: or,
+                withDeleted: withDeleted
+            )
+        )
     }
 
-    public func update(
-        _ query: MedusaContracts1.Admin.Customers.Request.UpdateQuery,
-        _ request: MedusaContracts1.Admin.Customers.Request.Update
+    public func create(
+        addressName: String,
+        company: String,
+        firstName: String,
+        lastName: String,
+        address1: String,
+        address2: String,
+        city: String,
+        countryCode: String,
+        province: String,
+        postalCode: String,
+        phone: String,
+        metadata: JSON,
+        fields: String? = nil,
+        isDefaultShipping: Bool? = nil,
+        isDefaultBilling: Bool? = nil,
+        additionalData: JSON? = nil
     ) async throws(Medusa.Failure) -> Medusa.AdminCustomerResponse {
-        try await self.contract.admin.customers.update(id: self.id, query, request)
-    }
-
-    public func delete() async throws(Medusa.Failure) -> MedusaContracts1.Admin.Customers.Reply.Delete { try await self.contract.admin.customers.delete(id: self.id) }
-
-    public func customerGroups(
-        _ query: MedusaContracts1.Admin.Customers.Request.CustomerGroupsQuery,
-        _ request: MedusaContracts1.Admin.Customers.Request.CustomerGroups
-    ) async throws(Medusa.Failure) -> Medusa.AdminCustomerResponse {
-        try await self.contract.admin.customers.customerGroups(id: self.id, query, request)
+        try await self.contract.admin.customers.addresses.create(
+            id: self.id,
+            MedusaContracts1.Admin.Customers.Addresses.Request.CreateQuery(fields: fields),
+            MedusaContracts1.Admin.Customers.Addresses.Request.Create(
+                addressName: addressName,
+                company: company,
+                firstName: firstName,
+                lastName: lastName,
+                address1: address1,
+                address2: address2,
+                city: city,
+                countryCode: countryCode,
+                province: province,
+                postalCode: postalCode,
+                phone: phone,
+                metadata: metadata,
+                isDefaultShipping: isDefaultShipping,
+                isDefaultBilling: isDefaultBilling,
+                additionalData: additionalData
+            )
+        )
     }
 }

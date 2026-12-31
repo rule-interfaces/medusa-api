@@ -1,48 +1,63 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BaseLineItemAdjustment: Hashable, Sendable, JSON.Coded {
-        public var item: JSON
-        public var itemId: String
+    public struct StoreCartPromotion: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var amount: Double
-        public var cartId: String
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var code: String?
-        public var description: String?
-        public var promotionId: String?
-        public var providerId: String?
+        public var isAutomatic: Bool?
+        public var applicationMethod: Medusa.StoreCartPromotion.ApplicationMethod?
 
-        public init(
-            item: JSON,
-            itemId: String,
-            id: String,
-            amount: Double,
-            cartId: String,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            code: String? = nil,
-            description: String? = nil,
-            promotionId: String? = nil,
-            providerId: String? = nil
-        ) {
-            self.item = item
-            self.itemId = itemId
+        public init(id: String, code: String? = nil, isAutomatic: Bool? = nil, applicationMethod: Medusa.StoreCartPromotion.ApplicationMethod? = nil) {
             self.id = id
-            self.amount = amount
-            self.cartId = cartId
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
             self.code = code
-            self.description = description
-            self.promotionId = promotionId
-            self.providerId = providerId
+            self.isAutomatic = isAutomatic
+            self.applicationMethod = applicationMethod
+        }
+    }
+}
+
+extension Medusa.StoreCartPromotion.ApplicationMethod.TypeValue {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "fixed": .fixed
+            case "percentage": .percentage
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .fixed: "fixed"
+        case .percentage: "percentage"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Medusa.StoreCartPromotion.ApplicationMethod {
+    public enum TypeValue: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case fixed
+        case percentage
+        case other(String)
+    }
+}
+
+extension Medusa.StoreCartPromotion {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ApplicationMethod: Hashable, Sendable, JSON.Coded {
+        public var value: String
+        public var type: Medusa.StoreCartPromotion.ApplicationMethod.TypeValue
+        public var currencyCode: String
+
+        public init(value: String, type: Medusa.StoreCartPromotion.ApplicationMethod.TypeValue, currencyCode: String) {
+            self.value = value
+            self.type = type
+            self.currencyCode = currencyCode
         }
     }
 }

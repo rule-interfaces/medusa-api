@@ -1,36 +1,26 @@
-public import Coder
-public import IETF_RFC_3339
+import Coder_Macros
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminReturnReason: Hashable, Sendable, JSON.Coded {
+    public struct AdminRegionCountry: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var value: String
-        public var label: String
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var description: String?
-        public var metadata: JSON?
+        @Named("iso_2")
+        public var iso2: String?
+        @Named("iso_3")
+        public var iso3: String?
+        public var numCode: String?
+        public var name: String?
+        public var displayName: String?
 
-        public init(
-            id: String,
-            value: String,
-            label: String,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            description: String? = nil,
-            metadata: JSON? = nil
-        ) {
+        public init(id: String, iso2: String? = nil, iso3: String? = nil, numCode: String? = nil, name: String? = nil, displayName: String? = nil) {
             self.id = id
-            self.value = value
-            self.label = label
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.description = description
-            self.metadata = metadata
+            self.iso2 = iso2
+            self.iso3 = iso3
+            self.numCode = numCode
+            self.name = name
+            self.displayName = displayName
         }
     }
 }

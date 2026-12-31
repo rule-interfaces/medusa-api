@@ -1,17 +1,18 @@
 import Medusa_Contracts_2
 public import Medusa_Types
+public import Medusa_Types_1
 
-extension Medusa.Path.Admin.Events.Failed {
-    public struct Item: Sendable {
+extension Medusa.Path.Admin.Events.Failed.Item {
+    public struct Payload: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
-extension Medusa.Path.Admin.Events.Failed {
-    public func callAsFunction(_ id: String) -> Medusa.Path.Admin.Events.Failed.Item { .init(contract: contract, id: id) }
+extension Medusa.Path.Admin.Events.Failed.Item {
+    public var payload: Medusa.Path.Admin.Events.Failed.Item.Payload { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.Events.Failed.Item {
-    public func get() async throws(Medusa.Failure) -> Medusa.AdminFailedEventResponse { try await self.contract.admin.events.failed.get(id: self.id) }
+extension Medusa.Path.Admin.Events.Failed.Item.Payload {
+    public func get() async throws(Medusa.Failure) -> Medusa.AdminFailedEventPayloadResponse { try await self.contract.admin.events.failed.payload.get(id: self.id) }
 }

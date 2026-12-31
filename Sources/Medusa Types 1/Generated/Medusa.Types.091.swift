@@ -3,30 +3,63 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminBatchPropertyLabelResponse: Hashable, Sendable, JSON.Coded {
-        public var created: [Medusa.AdminPropertyLabel]
-        public var updated: [Medusa.AdminPropertyLabel]
-        public var deleted: [Medusa.AdminBatchPropertyLabelResponse.Deleted]
+    public struct AdminPromotionRule: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var values: [Medusa.BasePromotionRuleValue]
+        public var description: String?
+        public var attribute: String?
+        public var `operator`: Medusa.AdminPromotionRule.Operator?
 
-        public init(created: [Medusa.AdminPropertyLabel], updated: [Medusa.AdminPropertyLabel], deleted: [Medusa.AdminBatchPropertyLabelResponse.Deleted]) {
-            self.created = created
-            self.updated = updated
-            self.deleted = deleted
+        public init(id: String, values: [Medusa.BasePromotionRuleValue], description: String? = nil, attribute: String? = nil, operator: Medusa.AdminPromotionRule.Operator? = nil) {
+            self.id = id
+            self.values = values
+            self.description = description
+            self.attribute = attribute
+            self.`operator` = `operator`
         }
     }
 }
 
-extension Medusa.AdminBatchPropertyLabelResponse {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Deleted: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var object: String
-        public var deleted: Bool
+extension Medusa.AdminPromotionRule.Operator {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "gt": .gt
+            case "lt": .lt
+            case "eq": .eq
+            case "ne": .ne
+            case "in": .`in`
+            case "lte": .lte
+            case "gte": .gte
+            default: .other(rawValue)
+            }
+    }
 
-        public init(id: String, object: String, deleted: Bool) {
-            self.id = id
-            self.object = object
-            self.deleted = deleted
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .gt: "gt"
+        case .lt: "lt"
+        case .eq: "eq"
+        case .ne: "ne"
+        case .`in`: "in"
+        case .lte: "lte"
+        case .gte: "gte"
+        case .other(let value): value
         }
+    }
+}
+
+extension Medusa.AdminPromotionRule {
+    public enum Operator: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case gt
+        case lt
+        case eq
+        case ne
+        case `in`
+        case lte
+        case gte
+        case other(String)
     }
 }

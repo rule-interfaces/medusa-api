@@ -1,3 +1,4 @@
+import Coder_Macros
 public import Form
 public import Form_Macros
 public import HTTP
@@ -10,6 +11,7 @@ public import JSON
 public import JSON_Macros
 public import Medusa_Types
 public import Medusa_Types_1
+public import Medusa_Types_2
 
 extension MedusaContracts2.Admin.Events {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
@@ -55,6 +57,7 @@ extension MedusaContracts2.Admin.Events.Delivered.Request {
         public var name: MedusaContracts2.Admin.Events.Delivered.Request.ListQuery.Name?
         public var subscriberId: MedusaContracts2.Admin.Events.Delivered.Request.ListQuery.SubscriberId?
         public var order: String?
+        public var deliveredAt: MedusaContracts2.Admin.Events.Delivered.Request.ListQuery.DeliveredAt?
 
         public init(
             limit: Double? = nil,
@@ -62,7 +65,8 @@ extension MedusaContracts2.Admin.Events.Delivered.Request {
             id: MedusaContracts2.Admin.Events.Delivered.Request.ListQuery.Id? = nil,
             name: MedusaContracts2.Admin.Events.Delivered.Request.ListQuery.Name? = nil,
             subscriberId: MedusaContracts2.Admin.Events.Delivered.Request.ListQuery.SubscriberId? = nil,
-            order: String? = nil
+            order: String? = nil,
+            deliveredAt: MedusaContracts2.Admin.Events.Delivered.Request.ListQuery.DeliveredAt? = nil
         ) {
             self.limit = limit
             self.offset = offset
@@ -70,6 +74,7 @@ extension MedusaContracts2.Admin.Events.Delivered.Request {
             self.name = name
             self.subscriberId = subscriberId
             self.order = order
+            self.deliveredAt = deliveredAt
         }
     }
 }
@@ -169,5 +174,26 @@ extension MedusaContracts2.Admin.Events.Delivered.Request.ListQuery {
     public indirect enum SubscriberId: Hashable, Sendable, Form.Coded {
         case text(String)
         case list([String])
+    }
+}
+
+extension MedusaContracts2.Admin.Events.Delivered.Request.ListQuery {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct DeliveredAt: Hashable, Sendable, Form.Coded {
+        @Named("$gt")
+        public var gt: String?
+        @Named("$gte")
+        public var gte: String?
+        @Named("$lt")
+        public var lt: String?
+        @Named("$lte")
+        public var lte: String?
+
+        public init(gt: String? = nil, gte: String? = nil, lt: String? = nil, lte: String? = nil) {
+            self.gt = gt
+            self.gte = gte
+            self.lt = lt
+            self.lte = lte
+        }
     }
 }

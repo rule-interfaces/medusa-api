@@ -1,37 +1,23 @@
+public import JSON
 public import Medusa_Contracts_5
-public import Medusa_Types
 
-extension Medusa.Path.Admin.View {
-    public struct Configuration: Sendable {
+extension Medusa.Path.Admin {
+    public struct Workflow: Sendable {
         package let contract: MedusaContracts.API
-        package let entity: String
-        package let id: String
+        package let workflowId: String
     }
 }
 
-extension Medusa.Path.Admin.View {
-    public func configuration(_ id: String) -> Medusa.Path.Admin.View.Configuration { .init(contract: contract, entity: entity, id: id) }
+extension Medusa.Path.Admin {
+    public func workflow(_ workflowId: String) -> Medusa.Path.Admin.Workflow { .init(contract: contract, workflowId: workflowId) }
 }
 
-extension Medusa.Path.Admin.View.Configuration {
-    public func get(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminViewConfigurationResponse {
-        try await self.contract.admin.views.configurations.get(entity: self.entity, id: self.id, MedusaContracts5.Admin.Views.Configurations.Request.GetQuery(fields: fields))
+extension Medusa.Path.Admin.Workflow {
+    public func cancel(transactionId: String) async throws(Medusa.Failure) -> MedusaContracts5.Admin.WorkflowsExecutions.Reply.Cancel {
+        try await self.contract.admin.workflowsExecutions.cancel(workflowId: self.workflowId, MedusaContracts5.Admin.WorkflowsExecutions.Request.Cancel(transactionId: transactionId))
     }
 
-    public func update(
-        setActive: Bool? = nil,
-        name: String? = nil,
-        isSystemDefault: Bool? = nil,
-        configuration: MedusaContracts5.Admin.Views.Configurations.Request.Update.Configuration? = nil
-    ) async throws(Medusa.Failure) -> Medusa.AdminViewConfigurationResponse {
-        try await self.contract.admin.views.configurations.update(
-            entity: self.entity,
-            id: self.id,
-            MedusaContracts5.Admin.Views.Configurations.Request.Update(setActive: setActive, name: name, isSystemDefault: isSystemDefault, configuration: configuration)
-        )
-    }
-
-    public func delete() async throws(Medusa.Failure) -> MedusaContracts5.Admin.Views.Configurations.Reply.Delete {
-        try await self.contract.admin.views.configurations.delete(entity: self.entity, id: self.id)
+    public func run(input: JSON? = nil, transactionId: String? = nil) async throws(Medusa.Failure) -> MedusaContracts5.Admin.WorkflowsExecutions.Reply.Run {
+        try await self.contract.admin.workflowsExecutions.run(workflowId: self.workflowId, MedusaContracts5.Admin.WorkflowsExecutions.Request.Run(input: input, transactionId: transactionId))
     }
 }

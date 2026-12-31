@@ -85,13 +85,13 @@ extension Medusa.AdminWorkflowExecutionExecution.Steps {
 extension Medusa.AdminWorkflowExecutionExecution {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Steps: Hashable, Sendable, JSON.Coded {
-        public var id: String?
-        public var invoke: Medusa.WorkflowExecutionFn?
-        public var definition: Medusa.WorkflowExecutionDefinition?
-        public var compensate: Medusa.WorkflowExecutionFn?
-        public var depth: Double?
+        public var id: String
+        public var invoke: Medusa.WorkflowExecutionFn
+        public var definition: Medusa.WorkflowExecutionDefinition
+        public var compensate: Medusa.WorkflowExecutionFn
+        public var depth: Double
         @Named("startedAt")
-        public var startedAt: Double?
+        public var startedAt: Double
         public var stepId: String?
         public var dependsOn: [String]?
         public var attempts: Double?
@@ -106,12 +106,12 @@ extension Medusa.AdminWorkflowExecutionExecution {
         public var errorMessage: String?
 
         public init(
-            id: String? = nil,
-            invoke: Medusa.WorkflowExecutionFn? = nil,
-            definition: Medusa.WorkflowExecutionDefinition? = nil,
-            compensate: Medusa.WorkflowExecutionFn? = nil,
-            depth: Double? = nil,
-            startedAt: Double? = nil,
+            id: String,
+            invoke: Medusa.WorkflowExecutionFn,
+            definition: Medusa.WorkflowExecutionDefinition,
+            compensate: Medusa.WorkflowExecutionFn,
+            depth: Double,
+            startedAt: Double,
             stepId: String? = nil,
             dependsOn: [String]? = nil,
             attempts: Double? = nil,

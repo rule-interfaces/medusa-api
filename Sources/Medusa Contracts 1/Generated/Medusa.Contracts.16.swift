@@ -68,6 +68,7 @@ extension MedusaContracts1.Admin.Customers.Export.Request {
         public var and: [[String: String]]?
         @Named("$or")
         public var or: [[String: String]]?
+        public var phone: MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Phone?
 
         @inline(never)
         public init(
@@ -89,7 +90,8 @@ extension MedusaContracts1.Admin.Customers.Export.Request {
             withDeleted: Bool? = nil,
             fields: String? = nil,
             and: [[String: String]]? = nil,
-            or: [[String: String]]? = nil
+            or: [[String: String]]? = nil,
+            phone: MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Phone? = nil
         ) {
             self.groups = groups
             self.hasAccount = hasAccount
@@ -110,6 +112,7 @@ extension MedusaContracts1.Admin.Customers.Export.Request {
             self.fields = fields
             self.and = and
             self.or = or
+            self.phone = phone
         }
     }
 }
@@ -1260,6 +1263,165 @@ extension MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.DeletedAt 
     }
 }
 
+extension MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Phone.PhoneValue.Eq {
+    public static var fields: Medusa.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 2 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
+            }
+        )
+    }
+}
+
+extension MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Phone.PhoneValue.Not {
+    public static var fields: Medusa.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(Form.Dictionary(String.fields), node) { return .not(value) }
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 3 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .not(let value): try Form.Dictionary(String.fields).serialize(value, into: &node)
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
+            }
+        )
+    }
+}
+
+extension MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Phone.PhoneValue {
+    public indirect enum Eq: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case list([String])
+    }
+}
+
+extension MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Phone.PhoneValue {
+    public indirect enum Not: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case not([String: String])
+        case list([String])
+    }
+}
+
+extension MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Phone {
+    public static var fields: Medusa.Choices<Self> {
+        .init(
+            read: { (node: Form.Node) throws(Form.Error) in
+                if let value = Medusa.read(Form.Repeated(String.fields), node) { return .list(value) }
+                if let value = Medusa.read(MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Phone.PhoneValue.fields, node) { return .phone(value) }
+                if let value = Medusa.read(String.fields, node) { return .text(value) }
+                throw .shape(path: [], expected: "one of 3 forms")
+            },
+            write: { (value: Self, node: inout Form.Node) throws(Form.Error) in
+                switch value {
+                case .list(let value): try Form.Repeated(String.fields).serialize(value, into: &node)
+                case .phone(let value): try MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Phone.PhoneValue.fields.serialize(value, into: &node)
+                case .text(let value): try String.fields.serialize(value, into: &node)
+                }
+            }
+        )
+    }
+}
+
+extension MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Phone {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct PhoneValue: Hashable, Sendable, Form.Coded {
+        @Named("$and")
+        public var and: [[String: String]]?
+        @Named("$or")
+        public var or: [[String: String]]?
+        @Named("$eq")
+        public var eq: MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Phone.PhoneValue.Eq?
+        @Named("$ne")
+        public var ne: String?
+        @Named("$in")
+        public var `in`: [String]?
+        @Named("$nin")
+        public var nin: [String]?
+        @Named("$not")
+        public var not: MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Phone.PhoneValue.Not?
+        @Named("$gt")
+        public var gt: String?
+        @Named("$gte")
+        public var gte: String?
+        @Named("$lt")
+        public var lt: String?
+        @Named("$lte")
+        public var lte: String?
+        @Named("$like")
+        public var like: String?
+        @Named("$re")
+        public var re: String?
+        @Named("$ilike")
+        public var ilike: String?
+        @Named("$fulltext")
+        public var fulltext: String?
+        @Named("$overlap")
+        public var overlap: [String]?
+        @Named("$contains")
+        public var contains: [String]?
+        @Named("$contained")
+        public var contained: [String]?
+        @Named("$exists")
+        public var exists: Bool?
+
+        public init(
+            and: [[String: String]]? = nil,
+            or: [[String: String]]? = nil,
+            eq: MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Phone.PhoneValue.Eq? = nil,
+            ne: String? = nil,
+            in: [String]? = nil,
+            nin: [String]? = nil,
+            not: MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Phone.PhoneValue.Not? = nil,
+            gt: String? = nil,
+            gte: String? = nil,
+            lt: String? = nil,
+            lte: String? = nil,
+            like: String? = nil,
+            re: String? = nil,
+            ilike: String? = nil,
+            fulltext: String? = nil,
+            overlap: [String]? = nil,
+            contains: [String]? = nil,
+            contained: [String]? = nil,
+            exists: Bool? = nil
+        ) {
+            self.and = and
+            self.or = or
+            self.eq = eq
+            self.ne = ne
+            self.`in` = `in`
+            self.nin = nin
+            self.not = not
+            self.gt = gt
+            self.gte = gte
+            self.lt = lt
+            self.lte = lte
+            self.like = like
+            self.re = re
+            self.ilike = ilike
+            self.fulltext = fulltext
+            self.overlap = overlap
+            self.contains = contains
+            self.contained = contained
+            self.exists = exists
+        }
+    }
+}
+
 extension MedusaContracts1.Admin.Customers.Export.Request.CreateQuery {
     public indirect enum Groups: Hashable, Sendable, Form.Coded {
         case text(String)
@@ -1571,6 +1733,14 @@ extension MedusaContracts1.Admin.Customers.Export.Request.CreateQuery {
             self.contained = contained
             self.exists = exists
         }
+    }
+}
+
+extension MedusaContracts1.Admin.Customers.Export.Request.CreateQuery {
+    public indirect enum Phone: Hashable, Sendable, Form.Coded {
+        case text(String)
+        case list([String])
+        case phone(MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Phone.PhoneValue)
     }
 }
 

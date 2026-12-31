@@ -6,19 +6,37 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BaseCapture: Hashable, Sendable, JSON.Coded {
+    public struct OrderCreditLine: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var amount: Double
+        public var orderId: String
+        public var order: JSON
+        public var reference: String
+        public var referenceId: String
+        public var metadata: JSON
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var payment: JSON
-        public var createdBy: String?
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var amount: Double
 
-        public init(id: String, amount: Double, createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>, payment: JSON, createdBy: String? = nil) {
+        public init(
+            id: String,
+            orderId: String,
+            order: JSON,
+            reference: String,
+            referenceId: String,
+            metadata: JSON,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            amount: Double
+        ) {
             self.id = id
-            self.amount = amount
+            self.orderId = orderId
+            self.order = order
+            self.reference = reference
+            self.referenceId = referenceId
+            self.metadata = metadata
             self.createdAt = createdAt
-            self.payment = payment
-            self.createdBy = createdBy
+            self.updatedAt = updatedAt
+            self.amount = amount
         }
     }
 }

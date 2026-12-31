@@ -1,23 +1,29 @@
 public import Medusa_Types
+public import Medusa_Types_2
 
-extension Medusa.Path.Store.PaymentCollection {
-    public struct PaymentSession: Sendable {
+extension Medusa.Path.Store {
+    public struct ProductCategory: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
-        package let sessionId: String
     }
 }
 
-extension Medusa.Path.Store.PaymentCollection {
-    public func paymentSession(_ sessionId: String) -> Medusa.Path.Store.PaymentCollection.PaymentSession { .init(contract: contract, id: id, sessionId: sessionId) }
+extension Medusa.Path.Store {
+    public func productCategory(_ id: String) -> Medusa.Path.Store.ProductCategory { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Store.PaymentCollection.PaymentSession {
-    public func update(
-        _ query: MedusaContracts.API.Store.PaymentCollections.PaymentSessions.Request.UpdateQuery,
-        _ headers: MedusaContracts.API.Store.PaymentCollections.PaymentSessions.Request.UpdateHeaders,
-        _ request: MedusaContracts.API.Store.PaymentCollections.PaymentSessions.Request.Update
-    ) async throws(Medusa.Failure) -> Medusa.StorePaymentCollectionResponse {
-        try await self.contract.store.paymentCollections.paymentSessions.update(id: self.id, sessionId: self.sessionId, query, headers, request)
+extension Medusa.Path.Store.ProductCategory {
+    public func get(
+        fields: String? = nil,
+        includeAncestorsTree: Bool? = nil,
+        includeDescendantsTree: Bool? = nil,
+        locale: String? = nil,
+        xMedusaLocale: String? = nil
+    ) async throws(Medusa.Failure) -> Medusa.StoreProductCategoryResponse {
+        try await self.contract.store.productCategories.get(
+            id: self.id,
+            MedusaContracts.API.Store.ProductCategories.Request.GetQuery(fields: fields, includeAncestorsTree: includeAncestorsTree, includeDescendantsTree: includeDescendantsTree, locale: locale),
+            MedusaContracts.API.Store.ProductCategories.Request.GetHeaders(xMedusaLocale: xMedusaLocale)
+        )
     }
 }

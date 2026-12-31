@@ -1,6 +1,6 @@
 public import JSON
 public import Medusa_Contracts_2
-public import Medusa_Types
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin {
     public struct GiftCards: Sendable {

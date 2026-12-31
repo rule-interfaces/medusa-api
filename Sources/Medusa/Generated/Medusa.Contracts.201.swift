@@ -1,29 +1,29 @@
-public import Medusa_Contracts_2
+import Medusa_Contracts_2
 public import Medusa_Types
+public import Medusa_Types_1
+public import Medusa_Types_2
 
-extension Medusa.Path.Admin.FulfillmentSet {
-    public struct ServiceZone: Sendable {
+extension Medusa.Path.Admin {
+    public struct Fulfillment: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
-        package let zoneId: String
     }
 }
 
-extension Medusa.Path.Admin.FulfillmentSet {
-    public func serviceZone(_ zoneId: String) -> Medusa.Path.Admin.FulfillmentSet.ServiceZone { .init(contract: contract, id: id, zoneId: zoneId) }
+extension Medusa.Path.Admin {
+    public func fulfillment(_ id: String) -> Medusa.Path.Admin.Fulfillment { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.FulfillmentSet.ServiceZone {
-    public func get(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminServiceZoneResponse {
-        try await self.contract.admin.fulfillmentSets.serviceZones.get(id: self.id, zoneId: self.zoneId, MedusaContracts2.Admin.FulfillmentSets.ServiceZones.Request.GetQuery(fields: fields))
+extension Medusa.Path.Admin.Fulfillment {
+    public func cancel(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminFulfillmentResponse {
+        try await self.contract.admin.fulfillments.cancel(id: self.id, MedusaContracts2.Admin.Fulfillments.Request.CancelQuery(fields: fields))
     }
 
-    public func update(
-        _ query: MedusaContracts2.Admin.FulfillmentSets.ServiceZones.Request.UpdateQuery,
-        _ request: MedusaContracts2.Admin.FulfillmentSets.ServiceZones.Request.Update
-    ) async throws(Medusa.Failure) -> Medusa.AdminFulfillmentSetResponse {
-        try await self.contract.admin.fulfillmentSets.serviceZones.update(id: self.id, zoneId: self.zoneId, query, request)
+    public func shipment(labels: [Medusa.AdminCreateFulfillmentLabel], fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminFulfillmentResponse {
+        try await self.contract.admin.fulfillments.shipment(
+            id: self.id,
+            MedusaContracts2.Admin.Fulfillments.Request.ShipmentQuery(fields: fields),
+            MedusaContracts2.Admin.Fulfillments.Request.Shipment(labels: labels)
+        )
     }
-
-    public func delete() async throws(Medusa.Failure) -> Medusa.AdminServiceZoneDeleteResponse { try await self.contract.admin.fulfillmentSets.serviceZones.delete(id: self.id, zoneId: self.zoneId) }
 }

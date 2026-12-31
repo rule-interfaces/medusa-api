@@ -1,42 +1,75 @@
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminEventQueueSummary: Hashable, Sendable, JSON.Coded {
-        public var states: Medusa.AdminEventQueueSummary.States
-        public var oldestReadyMs: Double
-        public var failed: Double
-        public var failedEventNames: [String]
-        public var deliveredRetentionMinutes: Double
+    public struct AdminFailedEventDetail: Hashable, Sendable, JSON.Coded {
+        public var subscribers: [Medusa.AdminFailedEventSubscriber]
+        public var data: JSON
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var failedAt: String
+        public var expiresAt: String
+        public var id: String
+        public var name: String
+        public var attempts: Double
+        public var maxAttempts: Double
+        public var orderingKey: String
+        public var completedSubscriberIds: [String]
+        public var errors: [Medusa.AdminFailedEventDetail.Errors]
+        public var lastError: String
+        public var missingSubscriberIds: [String]
+        public var canRetry: Bool
 
-        public init(states: Medusa.AdminEventQueueSummary.States, oldestReadyMs: Double, failed: Double, failedEventNames: [String], deliveredRetentionMinutes: Double) {
-            self.states = states
-            self.oldestReadyMs = oldestReadyMs
-            self.failed = failed
-            self.failedEventNames = failedEventNames
-            self.deliveredRetentionMinutes = deliveredRetentionMinutes
+        public init(
+            subscribers: [Medusa.AdminFailedEventSubscriber],
+            data: JSON,
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            failedAt: String,
+            expiresAt: String,
+            id: String,
+            name: String,
+            attempts: Double,
+            maxAttempts: Double,
+            orderingKey: String,
+            completedSubscriberIds: [String],
+            errors: [Medusa.AdminFailedEventDetail.Errors],
+            lastError: String,
+            missingSubscriberIds: [String],
+            canRetry: Bool
+        ) {
+            self.subscribers = subscribers
+            self.data = data
+            self.createdAt = createdAt
+            self.failedAt = failedAt
+            self.expiresAt = expiresAt
+            self.id = id
+            self.name = name
+            self.attempts = attempts
+            self.maxAttempts = maxAttempts
+            self.orderingKey = orderingKey
+            self.completedSubscriberIds = completedSubscriberIds
+            self.errors = errors
+            self.lastError = lastError
+            self.missingSubscriberIds = missingSubscriberIds
+            self.canRetry = canRetry
         }
     }
 }
 
-extension Medusa.AdminEventQueueSummary {
+extension Medusa.AdminFailedEventDetail {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct States: Hashable, Sendable, JSON.Coded {
-        public var ready: Double
-        public var delivering: Double
-        public var retrying: Double
-        public var scheduled: Double
-        public var blocked: Double
-        public var held: Double
+    public struct Errors: Hashable, Sendable, JSON.Coded {
+        public var subscriberId: String
+        public var message: String
+        public var stack: String
 
-        public init(ready: Double, delivering: Double, retrying: Double, scheduled: Double, blocked: Double, held: Double) {
-            self.ready = ready
-            self.delivering = delivering
-            self.retrying = retrying
-            self.scheduled = scheduled
-            self.blocked = blocked
-            self.held = held
+        public init(subscriberId: String, message: String, stack: String) {
+            self.subscriberId = subscriberId
+            self.message = message
+            self.stack = stack
         }
     }
 }

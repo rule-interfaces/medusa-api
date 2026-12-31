@@ -1,5 +1,6 @@
+public import Coder
+public import Email
 public import Medusa_Contracts_2
-public import Medusa_Types
 
 extension Medusa.Path.Admin.Invites {
     public struct Accept: Sendable {
@@ -13,9 +14,15 @@ extension Medusa.Path.Admin.Invites {
 
 extension Medusa.Path.Admin.Invites.Accept {
     public func create(
-        _ query: MedusaContracts2.Admin.Invites.Accept.Request.CreateQuery,
-        _ request: MedusaContracts2.Admin.Invites.Accept.Request.Create
+        token: String,
+        fields: String? = nil,
+        email: Coder::Coder.Text<Email::Email.Address>? = nil,
+        firstName: String? = nil,
+        lastName: String? = nil
     ) async throws(Medusa.Failure) -> MedusaContracts2.Admin.Invites.Accept.Reply.Create {
-        try await self.contract.admin.invites.accept.create(query, request)
+        try await self.contract.admin.invites.accept.create(
+            MedusaContracts2.Admin.Invites.Accept.Request.CreateQuery(token: token, fields: fields),
+            MedusaContracts2.Admin.Invites.Accept.Request.Create(email: email, firstName: firstName, lastName: lastName)
+        )
     }
 }

@@ -3,12 +3,14 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminCreateShippingOptionRule: Hashable, Sendable, JSON.Coded {
-        public var `operator`: Medusa.AdminCreateShippingOptionRule.Operator
+    public struct AdminUpdateShippingOptionRule: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var `operator`: Medusa.AdminUpdateShippingOptionRule.Operator
         public var attribute: String
-        public var value: Medusa.AdminCreateShippingOptionRule.Value
+        public var value: Medusa.AdminUpdateShippingOptionRule.Value
 
-        public init(operator: Medusa.AdminCreateShippingOptionRule.Operator, attribute: String, value: Medusa.AdminCreateShippingOptionRule.Value) {
+        public init(id: String, operator: Medusa.AdminUpdateShippingOptionRule.Operator, attribute: String, value: Medusa.AdminUpdateShippingOptionRule.Value) {
+            self.id = id
             self.`operator` = `operator`
             self.attribute = attribute
             self.value = value
@@ -16,7 +18,7 @@ extension Medusa {
     }
 }
 
-extension Medusa.AdminCreateShippingOptionRule.Operator {
+extension Medusa.AdminUpdateShippingOptionRule.Operator {
     public init(rawValue: String) {
         self =
             switch rawValue {
@@ -49,7 +51,7 @@ extension Medusa.AdminCreateShippingOptionRule.Operator {
     }
 }
 
-extension Medusa.AdminCreateShippingOptionRule.Value {
+extension Medusa.AdminUpdateShippingOptionRule.Value {
     public static var coder: Medusa.Alternatives<Self> {
         .init(
             read: { (json: JSON) throws(JSON.Error) in
@@ -68,7 +70,7 @@ extension Medusa.AdminCreateShippingOptionRule.Value {
     }
 }
 
-extension Medusa.AdminCreateShippingOptionRule {
+extension Medusa.AdminUpdateShippingOptionRule {
     public enum Operator: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case gt
         case lt
@@ -82,7 +84,7 @@ extension Medusa.AdminCreateShippingOptionRule {
     }
 }
 
-extension Medusa.AdminCreateShippingOptionRule {
+extension Medusa.AdminUpdateShippingOptionRule {
     public enum Value: Hashable, Sendable, JSON.Coded {
         indirect case text(String)
         indirect case list([String])

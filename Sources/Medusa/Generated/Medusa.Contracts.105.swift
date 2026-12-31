@@ -1,57 +1,57 @@
 public import Medusa_Contracts_3
-public import Medusa_Types
 
 extension Medusa.Path.Admin {
-    public struct ProductTypes: Sendable {
+    public struct ProductVariants: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
 extension Medusa.Path.Admin {
-    public var productTypes: Medusa.Path.Admin.ProductTypes { .init(contract: contract) }
+    public var productVariants: Medusa.Path.Admin.ProductVariants { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.ProductTypes {
+extension Medusa.Path.Admin.ProductVariants {
     public func list(
         fields: String? = nil,
         offset: Double? = nil,
         limit: Double? = nil,
         order: String? = nil,
         q: String? = nil,
-        id: MedusaContracts3.Admin.ProductTypes.Request.ListQuery.Id? = nil,
-        value: MedusaContracts3.Admin.ProductTypes.Request.ListQuery.Value? = nil,
-        createdAt: MedusaContracts3.Admin.ProductTypes.Request.ListQuery.CreatedAt? = nil,
-        updatedAt: MedusaContracts3.Admin.ProductTypes.Request.ListQuery.UpdatedAt? = nil,
-        deletedAt: MedusaContracts3.Admin.ProductTypes.Request.ListQuery.DeletedAt? = nil,
+        id: MedusaContracts3.Admin.ProductVariants.Request.ListQuery.Id? = nil,
+        manageInventory: Bool? = nil,
+        allowBackorder: Bool? = nil,
+        createdAt: MedusaContracts3.Admin.ProductVariants.Request.ListQuery.CreatedAt? = nil,
+        updatedAt: MedusaContracts3.Admin.ProductVariants.Request.ListQuery.UpdatedAt? = nil,
+        deletedAt: MedusaContracts3.Admin.ProductVariants.Request.ListQuery.DeletedAt? = nil,
         and: [[String: String]]? = nil,
         or: [[String: String]]? = nil,
         withDeleted: Bool? = nil,
-        externalId: MedusaContracts3.Admin.ProductTypes.Request.ListQuery.ExternalId? = nil
-    ) async throws(Medusa.Failure) -> Medusa.AdminProductTypeListResponse {
-        try await self.contract.admin.productTypes.list(
-            MedusaContracts3.Admin.ProductTypes.Request.ListQuery(
+        ean: MedusaContracts3.Admin.ProductVariants.Request.ListQuery.Ean? = nil,
+        upc: MedusaContracts3.Admin.ProductVariants.Request.ListQuery.Upc? = nil,
+        barcode: MedusaContracts3.Admin.ProductVariants.Request.ListQuery.Barcode? = nil,
+        sku: MedusaContracts3.Admin.ProductVariants.Request.ListQuery.Sku? = nil
+    ) async throws(Medusa.Failure) -> MedusaContracts3.Admin.ProductVariants.Reply.List {
+        try await self.contract.admin.productVariants.list(
+            MedusaContracts3.Admin.ProductVariants.Request.ListQuery(
                 fields: fields,
                 offset: offset,
                 limit: limit,
                 order: order,
                 q: q,
                 id: id,
-                value: value,
+                manageInventory: manageInventory,
+                allowBackorder: allowBackorder,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 deletedAt: deletedAt,
                 and: and,
                 or: or,
                 withDeleted: withDeleted,
-                externalId: externalId
+                ean: ean,
+                upc: upc,
+                barcode: barcode,
+                sku: sku
             )
         )
-    }
-
-    public func create(
-        _ query: MedusaContracts3.Admin.ProductTypes.Request.CreateQuery,
-        _ request: MedusaContracts3.Admin.ProductTypes.Request.Create
-    ) async throws(Medusa.Failure) -> Medusa.AdminProductTypeResponse {
-        try await self.contract.admin.productTypes.create(query, request)
     }
 }

@@ -1,9 +1,10 @@
 public import JSON
 import Medusa_Contracts_2
 public import Medusa_Types
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin.Exchange.Inbound {
-    public struct Item: Sendable {
+    public struct ShippingMethodStep: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
         package let actionId: String
@@ -11,19 +12,24 @@ extension Medusa.Path.Admin.Exchange.Inbound {
 }
 
 extension Medusa.Path.Admin.Exchange.Inbound {
-    public func item(_ actionId: String) -> Medusa.Path.Admin.Exchange.Inbound.Item { .init(contract: contract, id: id, actionId: actionId) }
+    public func shippingMethod(_ actionId: String) -> Medusa.Path.Admin.Exchange.Inbound.ShippingMethodStep { .init(contract: contract, id: id, actionId: actionId) }
 }
 
-extension Medusa.Path.Admin.Exchange.Inbound.Item {
-    public func update(quantity: Double? = nil, internalNote: String? = nil, reasonId: String? = nil, metadata: JSON? = nil) async throws(Medusa.Failure) -> Medusa.AdminExchangeReturnResponse {
-        try await self.contract.admin.exchanges.inbound.items.update(
+extension Medusa.Path.Admin.Exchange.Inbound.ShippingMethodStep {
+    public func update(fields: String? = nil, customAmount: Double? = nil, internalNote: String? = nil, metadata: JSON? = nil) async throws(Medusa.Failure) -> Medusa.AdminExchangePreviewResponse {
+        try await self.contract.admin.exchanges.inbound.shippingMethod.update(
             id: self.id,
             actionId: self.actionId,
-            MedusaContracts2.Admin.Exchanges.Inbound.Items.Request.Update(quantity: quantity, internalNote: internalNote, reasonId: reasonId, metadata: metadata)
+            MedusaContracts2.Admin.Exchanges.Inbound.ShippingMethod.Request.UpdateQuery(fields: fields),
+            MedusaContracts2.Admin.Exchanges.Inbound.ShippingMethod.Request.Update(customAmount: customAmount, internalNote: internalNote, metadata: metadata)
         )
     }
 
     public func delete(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminExchangeReturnResponse {
-        try await self.contract.admin.exchanges.inbound.items.delete(id: self.id, actionId: self.actionId, MedusaContracts2.Admin.Exchanges.Inbound.Items.Request.DeleteQuery(fields: fields))
+        try await self.contract.admin.exchanges.inbound.shippingMethod.delete(
+            id: self.id,
+            actionId: self.actionId,
+            MedusaContracts2.Admin.Exchanges.Inbound.ShippingMethod.Request.DeleteQuery(fields: fields)
+        )
     }
 }

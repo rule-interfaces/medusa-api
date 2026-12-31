@@ -1,39 +1,23 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminTranslation: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var referenceId: String
-        public var reference: String
-        public var localeCode: String
-        public var translations: JSON
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var deletedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+    public struct AdminUploadPreSignedUrlResponse: Hashable, Sendable, JSON.Coded {
+        public var url: String
+        public var filename: String
+        public var originalname: String
+        public var mimeType: String
+        public var `extension`: String
+        public var size: Double
 
-        public init(
-            id: String,
-            referenceId: String,
-            reference: String,
-            localeCode: String,
-            translations: JSON,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            deletedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        ) {
-            self.id = id
-            self.referenceId = referenceId
-            self.reference = reference
-            self.localeCode = localeCode
-            self.translations = translations
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.deletedAt = deletedAt
+        public init(url: String, filename: String, originalname: String, mimeType: String, extension: String, size: Double) {
+            self.url = url
+            self.filename = filename
+            self.originalname = originalname
+            self.mimeType = mimeType
+            self.`extension` = `extension`
+            self.size = size
         }
     }
 }

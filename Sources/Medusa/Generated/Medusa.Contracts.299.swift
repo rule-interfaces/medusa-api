@@ -1,22 +1,19 @@
 public import Medusa_Contracts_5
-public import Medusa_Types
 
 extension Medusa.Path.Admin.TaxRate {
-    public struct Rules: Sendable {
+    public struct Rule: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
+        package let ruleId: String
     }
 }
 
 extension Medusa.Path.Admin.TaxRate {
-    public var rules: Medusa.Path.Admin.TaxRate.Rules { .init(contract: contract, id: id) }
+    public func rule(_ ruleId: String) -> Medusa.Path.Admin.TaxRate.Rule { .init(contract: contract, id: id, ruleId: ruleId) }
 }
 
-extension Medusa.Path.Admin.TaxRate.Rules {
-    public func create(
-        _ query: MedusaContracts5.Admin.TaxRates.Rules.Request.CreateQuery,
-        _ request: MedusaContracts5.Admin.TaxRates.Rules.Request.Create
-    ) async throws(Medusa.Failure) -> Medusa.AdminTaxRateResponse {
-        try await self.contract.admin.taxRates.rules.create(id: self.id, query, request)
+extension Medusa.Path.Admin.TaxRate.Rule {
+    public func delete(fields: String? = nil) async throws(Medusa.Failure) -> MedusaContracts5.Admin.TaxRates.Rules.Reply.Delete {
+        try await self.contract.admin.taxRates.rules.delete(id: self.id, ruleId: self.ruleId, MedusaContracts5.Admin.TaxRates.Rules.Request.DeleteQuery(fields: fields))
     }
 }

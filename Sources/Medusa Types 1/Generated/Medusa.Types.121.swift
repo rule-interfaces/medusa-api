@@ -3,7 +3,7 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminTaxRateDeleteResponse: Hashable, Sendable, JSON.Coded {
+    public struct AdminTaxRegionDeleteResponse: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var object: String
         public var deleted: Bool

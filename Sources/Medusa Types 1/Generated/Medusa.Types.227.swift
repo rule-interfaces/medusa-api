@@ -1,60 +1,69 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BaseOrderFulfillment: Hashable, Sendable, JSON.Coded {
+    public struct AdminFailedEventSubscriber: Hashable, Sendable, JSON.Coded {
         public var id: String
-        public var locationId: String
-        public var packedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var shippedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var deliveredAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var canceledAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var data: JSON
-        public var providerId: String
-        public var shippingOptionId: String
-        public var metadata: JSON
-        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var requiresShipping: Bool
-        public var createdBy: String
-        public var markedShippedBy: String
+        public var status: Medusa.AdminFailedEventSubscriber.Status
+        public var registered: Bool
+        public var source: String
+        public var error: Medusa.AdminFailedEventSubscriber.Error
 
-        public init(
-            id: String,
-            locationId: String,
-            packedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            shippedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            deliveredAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            canceledAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            data: JSON,
-            providerId: String,
-            shippingOptionId: String,
-            metadata: JSON,
-            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            requiresShipping: Bool,
-            createdBy: String,
-            markedShippedBy: String
-        ) {
+        public init(id: String, status: Medusa.AdminFailedEventSubscriber.Status, registered: Bool, source: String, error: Medusa.AdminFailedEventSubscriber.Error) {
             self.id = id
-            self.locationId = locationId
-            self.packedAt = packedAt
-            self.shippedAt = shippedAt
-            self.deliveredAt = deliveredAt
-            self.canceledAt = canceledAt
-            self.data = data
-            self.providerId = providerId
-            self.shippingOptionId = shippingOptionId
-            self.metadata = metadata
-            self.createdAt = createdAt
-            self.updatedAt = updatedAt
-            self.requiresShipping = requiresShipping
-            self.createdBy = createdBy
-            self.markedShippedBy = markedShippedBy
+            self.status = status
+            self.registered = registered
+            self.source = source
+            self.error = error
+        }
+    }
+}
+
+extension Medusa.AdminFailedEventSubscriber.Status {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "succeeded": .succeeded
+            case "failed": .failed
+            case "unfinished": .unfinished
+            case "not_run": .notRun
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .succeeded: "succeeded"
+        case .failed: "failed"
+        case .unfinished: "unfinished"
+        case .notRun: "not_run"
+        case .other(let value): value
+        }
+    }
+}
+
+extension Medusa.AdminFailedEventSubscriber {
+    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case succeeded
+        case failed
+        case unfinished
+        case notRun
+        case other(String)
+    }
+}
+
+extension Medusa.AdminFailedEventSubscriber {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Error: Hashable, Sendable, JSON.Coded {
+        public var stack: String
+        public var message: String
+
+        public init(stack: String, message: String) {
+            self.stack = stack
+            self.message = message
         }
     }
 }

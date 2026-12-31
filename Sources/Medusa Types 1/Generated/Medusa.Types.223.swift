@@ -6,34 +6,43 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BaseOrderShippingDetail: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var shippingMethodId: String
+    public struct BaseOrderShippingMethodAdjustment: Hashable, Sendable, JSON.Coded {
         public var shippingMethod: JSON
+        public var shippingMethodId: String
+        public var id: String
+        public var amount: Double
+        public var orderId: String
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var claimId: String?
-        public var exchangeId: String?
-        public var returnId: String?
+        public var code: String?
+        public var description: String?
+        public var promotionId: String?
+        public var providerId: String?
 
         public init(
-            id: String,
-            shippingMethodId: String,
             shippingMethod: JSON,
+            shippingMethodId: String,
+            id: String,
+            amount: Double,
+            orderId: String,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            claimId: String? = nil,
-            exchangeId: String? = nil,
-            returnId: String? = nil
+            code: String? = nil,
+            description: String? = nil,
+            promotionId: String? = nil,
+            providerId: String? = nil
         ) {
-            self.id = id
-            self.shippingMethodId = shippingMethodId
             self.shippingMethod = shippingMethod
+            self.shippingMethodId = shippingMethodId
+            self.id = id
+            self.amount = amount
+            self.orderId = orderId
             self.createdAt = createdAt
             self.updatedAt = updatedAt
-            self.claimId = claimId
-            self.exchangeId = exchangeId
-            self.returnId = returnId
+            self.code = code
+            self.description = description
+            self.promotionId = promotionId
+            self.providerId = providerId
         }
     }
 }

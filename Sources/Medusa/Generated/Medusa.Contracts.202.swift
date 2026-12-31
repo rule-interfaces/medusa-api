@@ -1,26 +1,33 @@
+public import JSON
 public import Medusa_Contracts_2
-public import Medusa_Types
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin {
-    public struct Fulfillment: Sendable {
+    public struct GiftCard: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
 extension Medusa.Path.Admin {
-    public func fulfillment(_ id: String) -> Medusa.Path.Admin.Fulfillment { .init(contract: contract, id: id) }
+    public func giftCard(_ id: String) -> Medusa.Path.Admin.GiftCard { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.Fulfillment {
-    public func cancel(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminFulfillmentResponse {
-        try await self.contract.admin.fulfillments.cancel(id: self.id, MedusaContracts2.Admin.Fulfillments.Request.CancelQuery(fields: fields))
-    }
+extension Medusa.Path.Admin.GiftCard {
+    public func get() async throws(Medusa.Failure) -> Medusa.AdminGiftCardResponse { try await self.contract.admin.giftCards.get(id: self.id) }
 
-    public func shipment(
-        _ query: MedusaContracts2.Admin.Fulfillments.Request.ShipmentQuery,
-        _ request: MedusaContracts2.Admin.Fulfillments.Request.Shipment
-    ) async throws(Medusa.Failure) -> Medusa.AdminFulfillmentResponse {
-        try await self.contract.admin.fulfillments.shipment(id: self.id, query, request)
+    public func update(
+        status: MedusaContracts2.Admin.GiftCards.Request.Update.Status? = nil,
+        value: Double? = nil,
+        customerId: String? = nil,
+        currencyCode: String? = nil,
+        note: String? = nil,
+        expiresAt: String? = nil,
+        metadata: JSON? = nil
+    ) async throws(Medusa.Failure) -> Medusa.AdminGiftCardResponse {
+        try await self.contract.admin.giftCards.update(
+            id: self.id,
+            MedusaContracts2.Admin.GiftCards.Request.Update(status: status, value: value, customerId: customerId, currencyCode: currencyCode, note: note, expiresAt: expiresAt, metadata: metadata)
+        )
     }
 }

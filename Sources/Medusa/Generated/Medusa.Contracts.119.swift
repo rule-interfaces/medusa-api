@@ -1,23 +1,37 @@
 public import Medusa_Contracts_4
-public import Medusa_Types
-public import Medusa_Types_1
+public import Medusa_Types_2
 
-extension Medusa.Path.Admin.PropertyLabels {
-    public struct Batch: Sendable {
+extension Medusa.Path.Admin {
+    public struct RefundReasons: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
-extension Medusa.Path.Admin.PropertyLabels {
-    public var batch: Medusa.Path.Admin.PropertyLabels.Batch { .init(contract: contract) }
+extension Medusa.Path.Admin {
+    public var refundReasons: Medusa.Path.Admin.RefundReasons { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.PropertyLabels.Batch {
-    public func create(
-        create: [MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create.CreateValue]? = nil,
-        update: [MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create.Update]? = nil,
-        delete: [String]? = nil
-    ) async throws(Medusa.Failure) -> Medusa.AdminBatchPropertyLabelResponse {
-        try await self.contract.admin.propertyLabels.batch.create(MedusaContracts4.Admin.PropertyLabels.Batch.Request.Create(create: create, update: update, delete: delete))
+extension Medusa.Path.Admin.RefundReasons {
+    public func list(
+        fields: String? = nil,
+        offset: Double? = nil,
+        limit: Double? = nil,
+        order: String? = nil,
+        id: MedusaContracts4.Admin.RefundReasons.Request.ListQuery.Id? = nil,
+        q: String? = nil,
+        and: [[String: String]]? = nil,
+        or: [[String: String]]? = nil,
+        withDeleted: Bool? = nil
+    ) async throws(Medusa.Failure) -> MedusaContracts4.Admin.RefundReasons.Reply.List {
+        try await self.contract.admin.refundReasons.list(
+            MedusaContracts4.Admin.RefundReasons.Request.ListQuery(fields: fields, offset: offset, limit: limit, order: order, id: id, q: q, and: and, or: or, withDeleted: withDeleted)
+        )
+    }
+
+    public func create(label: String, code: String, fields: String? = nil, description: String? = nil) async throws(Medusa.Failure) -> Medusa.RefundReasonResponse {
+        try await self.contract.admin.refundReasons.create(
+            MedusaContracts4.Admin.RefundReasons.Request.CreateQuery(fields: fields),
+            MedusaContracts4.Admin.RefundReasons.Request.Create(label: label, code: code, description: description)
+        )
     }
 }

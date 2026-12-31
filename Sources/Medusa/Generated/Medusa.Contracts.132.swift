@@ -1,53 +1,31 @@
-public import JSON
 public import Medusa_Contracts_5
-public import Medusa_Types
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin {
-    public struct StoreCreditAccounts: Sendable {
+    public struct Stores: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
 extension Medusa.Path.Admin {
-    public var storeCreditAccounts: Medusa.Path.Admin.StoreCreditAccounts { .init(contract: contract) }
+    public var stores: Medusa.Path.Admin.Stores { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.StoreCreditAccounts {
+extension Medusa.Path.Admin.Stores {
     public func list(
         fields: String? = nil,
-        id: MedusaContracts5.Admin.StoreCreditAccounts.Request.ListQuery.Id? = nil,
-        customerId: MedusaContracts5.Admin.StoreCreditAccounts.Request.ListQuery.CustomerId? = nil,
-        currencyCode: MedusaContracts5.Admin.StoreCreditAccounts.Request.ListQuery.CurrencyCode? = nil,
-        createdAt: MedusaContracts5.Admin.StoreCreditAccounts.Request.ListQuery.CreatedAt? = nil,
-        updatedAt: MedusaContracts5.Admin.StoreCreditAccounts.Request.ListQuery.UpdatedAt? = nil,
+        offset: Double? = nil,
+        limit: Double? = nil,
+        order: String? = nil,
+        q: String? = nil,
+        id: MedusaContracts5.Admin.Stores.Request.ListQuery.Id? = nil,
+        name: MedusaContracts5.Admin.Stores.Request.ListQuery.Name? = nil,
         and: [[String: String]]? = nil,
         or: [[String: String]]? = nil,
-        limit: Double? = nil,
-        offset: Double? = nil,
-        order: String? = nil,
-        code: MedusaContracts5.Admin.StoreCreditAccounts.Request.ListQuery.Code? = nil,
         withDeleted: Bool? = nil
-    ) async throws(Medusa.Failure) -> Medusa.AdminStoreCreditAccountsResponse {
-        try await self.contract.admin.storeCreditAccounts.list(
-            MedusaContracts5.Admin.StoreCreditAccounts.Request.ListQuery(
-                fields: fields,
-                id: id,
-                customerId: customerId,
-                currencyCode: currencyCode,
-                createdAt: createdAt,
-                updatedAt: updatedAt,
-                and: and,
-                or: or,
-                limit: limit,
-                offset: offset,
-                order: order,
-                code: code,
-                withDeleted: withDeleted
-            )
+    ) async throws(Medusa.Failure) -> Medusa.AdminStoreListResponse {
+        try await self.contract.admin.stores.list(
+            MedusaContracts5.Admin.Stores.Request.ListQuery(fields: fields, offset: offset, limit: limit, order: order, q: q, id: id, name: name, and: and, or: or, withDeleted: withDeleted)
         )
-    }
-
-    public func create(currencyCode: String, customerId: String? = nil, metadata: JSON? = nil) async throws(Medusa.Failure) -> Medusa.AdminStoreCreditAccountResponse {
-        try await self.contract.admin.storeCreditAccounts.create(MedusaContracts5.Admin.StoreCreditAccounts.Request.Create(currencyCode: currencyCode, customerId: customerId, metadata: metadata))
     }
 }

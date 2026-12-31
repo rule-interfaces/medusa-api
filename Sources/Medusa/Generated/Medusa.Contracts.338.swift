@@ -1,17 +1,16 @@
 public import Medusa_Types
+public import Medusa_Types_2
 
-extension Medusa.Path.Auth.Customer.Emailpass.Verification {
-    public struct Confirm: Sendable {
+extension Medusa.Path.Auth.Customer {
+    public struct Providers: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
-extension Medusa.Path.Auth.Customer.Emailpass.Verification {
-    public var confirm: Medusa.Path.Auth.Customer.Emailpass.Verification.Confirm { .init(contract: contract) }
+extension Medusa.Path.Auth.Customer {
+    public var providers: Medusa.Path.Auth.Customer.Providers { .init(contract: contract) }
 }
 
-extension Medusa.Path.Auth.Customer.Emailpass.Verification.Confirm {
-    public func create(token: String) async throws(Medusa.Failure) {
-        try await self.contract.auth.customer.emailpass.verification.confirm.create(MedusaContracts.API.Auth.Customer.Emailpass.Verification.Confirm.Request.Create(token: token))
-    }
+extension Medusa.Path.Auth.Customer.Providers {
+    public func get() async throws(Medusa.Failure) -> Medusa.AuthProvidersListResponse { try await self.contract.auth.customer.providers.get() }
 }

@@ -1,41 +1,48 @@
+public import JSON
 public import Medusa_Contracts_5
-public import Medusa_Types
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin {
-    public struct TaxRates: Sendable {
+    public struct TaxRegions: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
 extension Medusa.Path.Admin {
-    public var taxRates: Medusa.Path.Admin.TaxRates { .init(contract: contract) }
+    public var taxRegions: Medusa.Path.Admin.TaxRegions { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.TaxRates {
+extension Medusa.Path.Admin.TaxRegions {
     public func list(
         fields: String? = nil,
         offset: Double? = nil,
         limit: Double? = nil,
         order: String? = nil,
         q: String? = nil,
-        taxRegionId: MedusaContracts5.Admin.TaxRates.Request.ListQuery.TaxRegionId? = nil,
-        isDefault: MedusaContracts5.Admin.TaxRates.Request.ListQuery.IsDefault? = nil,
-        createdAt: MedusaContracts5.Admin.TaxRates.Request.ListQuery.CreatedAt? = nil,
-        updatedAt: MedusaContracts5.Admin.TaxRates.Request.ListQuery.UpdatedAt? = nil,
-        deletedAt: MedusaContracts5.Admin.TaxRates.Request.ListQuery.DeletedAt? = nil,
+        id: MedusaContracts5.Admin.TaxRegions.Request.ListQuery.Id? = nil,
+        countryCode: MedusaContracts5.Admin.TaxRegions.Request.ListQuery.CountryCode? = nil,
+        provinceCode: MedusaContracts5.Admin.TaxRegions.Request.ListQuery.ProvinceCode? = nil,
+        parentId: MedusaContracts5.Admin.TaxRegions.Request.ListQuery.ParentId? = nil,
+        createdBy: MedusaContracts5.Admin.TaxRegions.Request.ListQuery.CreatedBy? = nil,
+        createdAt: MedusaContracts5.Admin.TaxRegions.Request.ListQuery.CreatedAt? = nil,
+        updatedAt: MedusaContracts5.Admin.TaxRegions.Request.ListQuery.UpdatedAt? = nil,
+        deletedAt: MedusaContracts5.Admin.TaxRegions.Request.ListQuery.DeletedAt? = nil,
         and: [[String: String]]? = nil,
         or: [[String: String]]? = nil,
         withDeleted: Bool? = nil
-    ) async throws(Medusa.Failure) -> MedusaContracts5.Admin.TaxRates.Reply.List {
-        try await self.contract.admin.taxRates.list(
-            MedusaContracts5.Admin.TaxRates.Request.ListQuery(
+    ) async throws(Medusa.Failure) -> MedusaContracts5.Admin.TaxRegions.Reply.List {
+        try await self.contract.admin.taxRegions.list(
+            MedusaContracts5.Admin.TaxRegions.Request.ListQuery(
                 fields: fields,
                 offset: offset,
                 limit: limit,
                 order: order,
                 q: q,
-                taxRegionId: taxRegionId,
-                isDefault: isDefault,
+                id: id,
+                countryCode: countryCode,
+                provinceCode: provinceCode,
+                parentId: parentId,
+                createdBy: createdBy,
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 deletedAt: deletedAt,
@@ -47,9 +54,24 @@ extension Medusa.Path.Admin.TaxRates {
     }
 
     public func create(
-        _ query: MedusaContracts5.Admin.TaxRates.Request.CreateQuery,
-        _ request: MedusaContracts5.Admin.TaxRates.Request.Create
-    ) async throws(Medusa.Failure) -> Medusa.AdminTaxRateResponse {
-        try await self.contract.admin.taxRates.create(query, request)
+        countryCode: String,
+        fields: String? = nil,
+        provinceCode: String? = nil,
+        parentId: String? = nil,
+        defaultTaxRate: MedusaContracts5.Admin.TaxRegions.Request.Create.DefaultTaxRate? = nil,
+        metadata: JSON? = nil,
+        providerId: String? = nil
+    ) async throws(Medusa.Failure) -> Medusa.AdminTaxRegionResponse {
+        try await self.contract.admin.taxRegions.create(
+            MedusaContracts5.Admin.TaxRegions.Request.CreateQuery(fields: fields),
+            MedusaContracts5.Admin.TaxRegions.Request.Create(
+                countryCode: countryCode,
+                provinceCode: provinceCode,
+                parentId: parentId,
+                defaultTaxRate: defaultTaxRate,
+                metadata: metadata,
+                providerId: providerId
+            )
+        )
     }
 }

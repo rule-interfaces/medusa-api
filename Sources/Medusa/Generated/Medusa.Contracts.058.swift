@@ -1,45 +1,45 @@
 public import Medusa_Contracts_1
-public import Medusa_Types
+public import Medusa_Types_1
 
-extension Medusa.Path.Admin {
-    public struct Customers: Sendable {
+extension Medusa.Path.Admin.Customers {
+    public struct Export: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
-extension Medusa.Path.Admin {
-    public var customers: Medusa.Path.Admin.Customers { .init(contract: contract) }
+extension Medusa.Path.Admin.Customers {
+    public var export: Medusa.Path.Admin.Customers.Export { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.Customers {
-    public func list(
-        fields: String? = nil,
-        offset: Double? = nil,
-        limit: Double? = nil,
-        order: String? = nil,
-        groups: MedusaContracts1.Admin.Customers.Request.ListQuery.Groups? = nil,
+extension Medusa.Path.Admin.Customers.Export {
+    public func create(
+        groups: MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Groups? = nil,
+        hasAccount: Bool? = nil,
         q: String? = nil,
-        id: MedusaContracts1.Admin.Customers.Request.ListQuery.Id? = nil,
-        email: MedusaContracts1.Admin.Customers.Request.ListQuery.Email? = nil,
-        companyName: MedusaContracts1.Admin.Customers.Request.ListQuery.CompanyName? = nil,
-        firstName: MedusaContracts1.Admin.Customers.Request.ListQuery.FirstName? = nil,
-        lastName: MedusaContracts1.Admin.Customers.Request.ListQuery.LastName? = nil,
-        createdBy: MedusaContracts1.Admin.Customers.Request.ListQuery.CreatedBy? = nil,
-        createdAt: MedusaContracts1.Admin.Customers.Request.ListQuery.CreatedAt? = nil,
-        updatedAt: MedusaContracts1.Admin.Customers.Request.ListQuery.UpdatedAt? = nil,
-        deletedAt: MedusaContracts1.Admin.Customers.Request.ListQuery.DeletedAt? = nil,
+        id: MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Id? = nil,
+        email: MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Email? = nil,
+        companyName: MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.CompanyName? = nil,
+        firstName: MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.FirstName? = nil,
+        lastName: MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.LastName? = nil,
+        createdBy: MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.CreatedBy? = nil,
+        createdAt: MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.CreatedAt? = nil,
+        updatedAt: MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.UpdatedAt? = nil,
+        deletedAt: MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.DeletedAt? = nil,
+        limit: Double? = nil,
+        offset: Double? = nil,
+        order: String? = nil,
+        withDeleted: Bool? = nil,
+        fields: String? = nil,
         and: [[String: String]]? = nil,
         or: [[String: String]]? = nil,
-        hasAccount: Bool? = nil,
-        withDeleted: Bool? = nil
-    ) async throws(Medusa.Failure) -> MedusaContracts1.Admin.Customers.Reply.List {
-        try await self.contract.admin.customers.list(
-            MedusaContracts1.Admin.Customers.Request.ListQuery(
-                fields: fields,
-                offset: offset,
-                limit: limit,
-                order: order,
+        phone: MedusaContracts1.Admin.Customers.Export.Request.CreateQuery.Phone? = nil,
+        format: MedusaContracts1.Admin.Customers.Export.Request.Create.Format? = nil,
+        batchSize: MedusaContracts1.Admin.Customers.Export.Request.Create.BatchSize? = nil
+    ) async throws(Medusa.Failure) -> Medusa.AdminExportCustomerResponse {
+        try await self.contract.admin.customers.export.create(
+            MedusaContracts1.Admin.Customers.Export.Request.CreateQuery(
                 groups: groups,
+                hasAccount: hasAccount,
                 q: q,
                 id: id,
                 email: email,
@@ -50,18 +50,16 @@ extension Medusa.Path.Admin.Customers {
                 createdAt: createdAt,
                 updatedAt: updatedAt,
                 deletedAt: deletedAt,
+                limit: limit,
+                offset: offset,
+                order: order,
+                withDeleted: withDeleted,
+                fields: fields,
                 and: and,
                 or: or,
-                hasAccount: hasAccount,
-                withDeleted: withDeleted
-            )
+                phone: phone
+            ),
+            MedusaContracts1.Admin.Customers.Export.Request.Create(format: format, batchSize: batchSize)
         )
-    }
-
-    public func create(
-        _ query: MedusaContracts1.Admin.Customers.Request.CreateQuery,
-        _ request: MedusaContracts1.Admin.Customers.Request.Create
-    ) async throws(Medusa.Failure) -> Medusa.AdminCustomerResponse {
-        try await self.contract.admin.customers.create(query, request)
     }
 }

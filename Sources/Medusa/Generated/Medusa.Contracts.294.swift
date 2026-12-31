@@ -1,50 +1,58 @@
 public import Medusa_Contracts_5
-public import Medusa_Types
-public import Medusa_Types_1
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin {
-    public struct StockLocation: Sendable {
+    public struct StoreCreditAccount: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
 extension Medusa.Path.Admin {
-    public func stockLocation(_ id: String) -> Medusa.Path.Admin.StockLocation { .init(contract: contract, id: id) }
+    public func storeCreditAccount(_ id: String) -> Medusa.Path.Admin.StoreCreditAccount { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.StockLocation {
-    public func get(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminStockLocationResponse {
-        try await self.contract.admin.stockLocations.get(id: self.id, MedusaContracts5.Admin.StockLocations.Request.GetQuery(fields: fields))
+extension Medusa.Path.Admin.StoreCreditAccount {
+    public func get(
+        fields: String? = nil,
+        id: MedusaContracts5.Admin.StoreCreditAccounts.Request.GetQuery.Id? = nil,
+        customerId: MedusaContracts5.Admin.StoreCreditAccounts.Request.GetQuery.CustomerId? = nil,
+        currencyCode: MedusaContracts5.Admin.StoreCreditAccounts.Request.GetQuery.CurrencyCode? = nil,
+        createdAt: MedusaContracts5.Admin.StoreCreditAccounts.Request.GetQuery.CreatedAt? = nil,
+        updatedAt: MedusaContracts5.Admin.StoreCreditAccounts.Request.GetQuery.UpdatedAt? = nil,
+        and: [[String: String]]? = nil,
+        or: [[String: String]]? = nil,
+        limit: Double? = nil,
+        offset: Double? = nil,
+        order: String? = nil,
+        code: MedusaContracts5.Admin.StoreCreditAccounts.Request.GetQuery.Code? = nil,
+        withDeleted: Bool? = nil
+    ) async throws(Medusa.Failure) -> Medusa.AdminStoreCreditAccountResponse {
+        try await self.contract.admin.storeCreditAccounts.get(
+            id: self.id,
+            MedusaContracts5.Admin.StoreCreditAccounts.Request.GetQuery(
+                fields: fields,
+                id: id,
+                customerId: customerId,
+                currencyCode: currencyCode,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                and: and,
+                or: or,
+                limit: limit,
+                offset: offset,
+                order: order,
+                code: code,
+                withDeleted: withDeleted
+            )
+        )
     }
 
-    public func update(
-        _ query: MedusaContracts5.Admin.StockLocations.Request.UpdateQuery,
-        _ request: MedusaContracts5.Admin.StockLocations.Request.Update
-    ) async throws(Medusa.Failure) -> Medusa.AdminStockLocationResponse {
-        try await self.contract.admin.stockLocations.update(id: self.id, query, request)
+    public func credit(amount: Double, note: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminStoreCreditAccountResponse {
+        try await self.contract.admin.storeCreditAccounts.credit(id: self.id, MedusaContracts5.Admin.StoreCreditAccounts.Request.Credit(amount: amount, note: note))
     }
 
-    public func delete() async throws(Medusa.Failure) -> Medusa.AdminStockLocationDeleteResponse { try await self.contract.admin.stockLocations.delete(id: self.id) }
-
-    public func fulfillmentProviders(
-        _ query: MedusaContracts5.Admin.StockLocations.Request.FulfillmentProvidersQuery,
-        _ request: MedusaContracts5.Admin.StockLocations.Request.FulfillmentProviders
-    ) async throws(Medusa.Failure) -> Medusa.AdminStockLocationResponse {
-        try await self.contract.admin.stockLocations.fulfillmentProviders(id: self.id, query, request)
-    }
-
-    public func fulfillmentSets(
-        _ query: MedusaContracts5.Admin.StockLocations.Request.FulfillmentSetsQuery,
-        _ request: MedusaContracts5.Admin.StockLocations.Request.FulfillmentSets
-    ) async throws(Medusa.Failure) -> Medusa.AdminStockLocationResponse {
-        try await self.contract.admin.stockLocations.fulfillmentSets(id: self.id, query, request)
-    }
-
-    public func salesChannels(
-        _ query: MedusaContracts5.Admin.StockLocations.Request.SalesChannelsQuery,
-        _ request: MedusaContracts5.Admin.StockLocations.Request.SalesChannels
-    ) async throws(Medusa.Failure) -> Medusa.AdminStockLocationResponse {
-        try await self.contract.admin.stockLocations.salesChannels(id: self.id, query, request)
+    public func debit(amount: Double, note: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminStoreCreditAccountResponse {
+        try await self.contract.admin.storeCreditAccounts.debit(id: self.id, MedusaContracts5.Admin.StoreCreditAccounts.Request.Debit(amount: amount, note: note))
     }
 }

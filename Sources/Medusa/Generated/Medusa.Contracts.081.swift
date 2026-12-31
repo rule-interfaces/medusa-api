@@ -1,5 +1,7 @@
+public import JSON
 public import Medusa_Contracts_2
-public import Medusa_Types
+public import Medusa_Types_1
+public import Medusa_Types_2
 
 extension Medusa.Path.Admin {
     public struct InventoryItems: Sendable {
@@ -61,9 +63,44 @@ extension Medusa.Path.Admin.InventoryItems {
     }
 
     public func create(
-        _ query: MedusaContracts2.Admin.InventoryItems.Request.CreateQuery,
-        _ request: MedusaContracts2.Admin.InventoryItems.Request.Create
+        fields: String? = nil,
+        sku: String? = nil,
+        hsCode: String? = nil,
+        weight: Double? = nil,
+        length: Double? = nil,
+        height: Double? = nil,
+        width: Double? = nil,
+        originCountry: String? = nil,
+        midCode: String? = nil,
+        material: String? = nil,
+        title: String? = nil,
+        description: String? = nil,
+        requiresShipping: Bool? = nil,
+        thumbnail: String? = nil,
+        metadata: JSON? = nil,
+        locationLevels: [Medusa.AdminBatchCreateInventoryItemLocationLevels]? = nil,
+        unitOfMeasure: String? = nil
     ) async throws(Medusa.Failure) -> Medusa.AdminInventoryItemResponse {
-        try await self.contract.admin.inventoryItems.create(query, request)
+        try await self.contract.admin.inventoryItems.create(
+            MedusaContracts2.Admin.InventoryItems.Request.CreateQuery(fields: fields),
+            MedusaContracts2.Admin.InventoryItems.Request.Create(
+                sku: sku,
+                hsCode: hsCode,
+                weight: weight,
+                length: length,
+                height: height,
+                width: width,
+                originCountry: originCountry,
+                midCode: midCode,
+                material: material,
+                title: title,
+                description: description,
+                requiresShipping: requiresShipping,
+                thumbnail: thumbnail,
+                metadata: metadata,
+                locationLevels: locationLevels,
+                unitOfMeasure: unitOfMeasure
+            )
+        )
     }
 }

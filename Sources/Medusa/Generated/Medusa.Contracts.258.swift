@@ -1,8 +1,7 @@
-public import Medusa_Contracts_4
-public import Medusa_Types
+public import Medusa_Contracts_3
 
 extension Medusa.Path.Admin.Product.Variant {
-    public struct InventoryItems: Sendable {
+    public struct Images: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
         package let variantId: String
@@ -10,14 +9,21 @@ extension Medusa.Path.Admin.Product.Variant {
 }
 
 extension Medusa.Path.Admin.Product.Variant {
-    public var inventoryItems: Medusa.Path.Admin.Product.Variant.InventoryItems { .init(contract: contract, id: id, variantId: variantId) }
+    public var images: Medusa.Path.Admin.Product.Variant.Images { .init(contract: contract, id: id, variantId: variantId) }
 }
 
-extension Medusa.Path.Admin.Product.Variant.InventoryItems {
-    public func create(
-        _ query: MedusaContracts4.Admin.Products.Variants.InventoryItems.Request.CreateQuery,
-        _ request: MedusaContracts4.Admin.Products.Variants.InventoryItems.Request.Create
-    ) async throws(Medusa.Failure) -> Medusa.AdminProductVariantResponse {
-        try await self.contract.admin.products.variants.inventoryItems.create(id: self.id, variantId: self.variantId, query, request)
+extension Medusa.Path.Admin.Product.Variant.Images {
+    public func get(
+        limit: Double? = nil,
+        offset: Double? = nil,
+        order: String? = nil,
+        withDeleted: Bool? = nil,
+        fields: String? = nil
+    ) async throws(Medusa.Failure) -> MedusaContracts3.Admin.Products.Variants.Images.Reply.Get {
+        try await self.contract.admin.products.variants.images.get(
+            id: self.id,
+            variantId: self.variantId,
+            MedusaContracts3.Admin.Products.Variants.Images.Request.GetQuery(limit: limit, offset: offset, order: order, withDeleted: withDeleted, fields: fields)
+        )
     }
 }

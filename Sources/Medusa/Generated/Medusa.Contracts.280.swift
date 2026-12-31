@@ -1,24 +1,24 @@
-public import Medusa_Contracts_4
+import Medusa_Contracts_4
 public import Medusa_Types
+public import Medusa_Types_1
 
 extension Medusa.Path.Admin.Return {
-    public struct Request: Sendable {
+    public struct RequestItems: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
 extension Medusa.Path.Admin.Return {
-    public var request: Medusa.Path.Admin.Return.Request { .init(contract: contract, id: id) }
+    public var requestItems: Medusa.Path.Admin.Return.RequestItems { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.Return.Request {
-    public func create(
-        _ query: MedusaContracts4.Admin.Returns.Request.Request.CreateQuery,
-        _ request: MedusaContracts4.Admin.Returns.Request.Request.Create
-    ) async throws(Medusa.Failure) -> Medusa.AdminReturnPreviewResponse {
-        try await self.contract.admin.returns.request.create(id: self.id, query, request)
+extension Medusa.Path.Admin.Return.RequestItems {
+    public func create(items: [Medusa.AdminAddReturnItem], fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminReturnPreviewResponse {
+        try await self.contract.admin.returns.requestItems.create(
+            id: self.id,
+            MedusaContracts4.Admin.Returns.RequestItems.Request.CreateQuery(fields: fields),
+            MedusaContracts4.Admin.Returns.RequestItems.Request.Create(items: items)
+        )
     }
-
-    public func delete() async throws(Medusa.Failure) -> MedusaContracts4.Admin.Returns.Request.Reply.Delete { try await self.contract.admin.returns.request.delete(id: self.id) }
 }

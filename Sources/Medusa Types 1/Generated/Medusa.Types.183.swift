@@ -6,7 +6,7 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminProductType: Hashable, Sendable, JSON.Coded {
+    public struct AdminProductTag: Hashable, Sendable, JSON.Coded {
         public var id: String
         public var value: String
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>

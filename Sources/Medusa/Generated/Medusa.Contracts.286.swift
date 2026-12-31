@@ -1,53 +1,46 @@
-public import Medusa_Contracts_4
+public import JSON
+import Medusa_Contracts_4
 public import Medusa_Types
+public import Medusa_Types_1
+public import Medusa_Types_2
 
-extension Medusa.Path.Admin.Return {
-    public struct ShippingMethodStep: Sendable {
+extension Medusa.Path.Admin {
+    public struct SalesChannel: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
-        package let actionId: String
     }
 }
 
-extension Medusa.Path.Admin.Return {
-    public func shippingMethod(_ actionId: String) -> Medusa.Path.Admin.Return.ShippingMethodStep { .init(contract: contract, id: id, actionId: actionId) }
+extension Medusa.Path.Admin {
+    public func salesChannel(_ id: String) -> Medusa.Path.Admin.SalesChannel { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.Return.ShippingMethodStep {
+extension Medusa.Path.Admin.SalesChannel {
+    public func get(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminSalesChannelResponse {
+        try await self.contract.admin.salesChannels.get(id: self.id, MedusaContracts4.Admin.SalesChannels.Request.GetQuery(fields: fields))
+    }
+
     public func update(
-        _ query: MedusaContracts4.Admin.Returns.ShippingMethod.Request.UpdateQuery,
-        _ request: MedusaContracts4.Admin.Returns.ShippingMethod.Request.Update
-    ) async throws(Medusa.Failure) -> Medusa.AdminReturnPreviewResponse {
-        try await self.contract.admin.returns.shippingMethod.update(id: self.id, actionId: self.actionId, query, request)
+        fields: String? = nil,
+        name: String? = nil,
+        description: String? = nil,
+        isDisabled: Bool? = nil,
+        metadata: JSON? = nil
+    ) async throws(Medusa.Failure) -> Medusa.AdminSalesChannelResponse {
+        try await self.contract.admin.salesChannels.update(
+            id: self.id,
+            MedusaContracts4.Admin.SalesChannels.Request.UpdateQuery(fields: fields),
+            MedusaContracts4.Admin.SalesChannels.Request.Update(name: name, description: description, isDisabled: isDisabled, metadata: metadata)
+        )
     }
 
-    public func delete(
-        fields: String? = nil,
-        id: MedusaContracts4.Admin.Returns.ShippingMethod.Request.DeleteQuery.Id? = nil,
-        orderId: MedusaContracts4.Admin.Returns.ShippingMethod.Request.DeleteQuery.OrderId? = nil,
-        status: MedusaContracts4.Admin.Returns.ShippingMethod.Request.DeleteQuery.Status? = nil,
-        updatedAt: MedusaContracts4.Admin.Returns.ShippingMethod.Request.DeleteQuery.UpdatedAt? = nil,
-        limit: Double? = nil,
-        offset: Double? = nil,
-        order: String? = nil,
-        withDeleted: Bool? = nil,
-        createdAt: MedusaContracts4.Admin.Returns.ShippingMethod.Request.DeleteQuery.CreatedAt? = nil
-    ) async throws(Medusa.Failure) -> Medusa.AdminReturnPreviewResponse {
-        try await self.contract.admin.returns.shippingMethod.delete(
+    public func delete() async throws(Medusa.Failure) -> Medusa.AdminSalesChannelDeleteResponse { try await self.contract.admin.salesChannels.delete(id: self.id) }
+
+    public func products(fields: String? = nil, add: [String]? = nil, remove: [String]? = nil) async throws(Medusa.Failure) -> Medusa.AdminSalesChannelResponse {
+        try await self.contract.admin.salesChannels.products(
             id: self.id,
-            actionId: self.actionId,
-            MedusaContracts4.Admin.Returns.ShippingMethod.Request.DeleteQuery(
-                fields: fields,
-                id: id,
-                orderId: orderId,
-                status: status,
-                updatedAt: updatedAt,
-                limit: limit,
-                offset: offset,
-                order: order,
-                withDeleted: withDeleted,
-                createdAt: createdAt
-            )
+            MedusaContracts4.Admin.SalesChannels.Request.ProductsQuery(fields: fields),
+            MedusaContracts4.Admin.SalesChannels.Request.Products(add: add, remove: remove)
         )
     }
 }

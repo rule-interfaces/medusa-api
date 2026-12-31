@@ -1,40 +1,17 @@
-public import Medusa_Contracts_3
+import Medusa_Contracts_3
 public import Medusa_Types
+public import Medusa_Types_1
 
-extension Medusa.Path.Admin.Payments {
-    public struct PaymentProviders: Sendable {
+extension Medusa.Path.Admin {
+    public struct Plugins: Sendable {
         package let contract: MedusaContracts.API
     }
 }
 
-extension Medusa.Path.Admin.Payments {
-    public var paymentProviders: Medusa.Path.Admin.Payments.PaymentProviders { .init(contract: contract) }
+extension Medusa.Path.Admin {
+    public var plugins: Medusa.Path.Admin.Plugins { .init(contract: contract) }
 }
 
-extension Medusa.Path.Admin.Payments.PaymentProviders {
-    public func list(
-        id: MedusaContracts3.Admin.Payments.PaymentProviders.Request.ListQuery.Id,
-        fields: String? = nil,
-        offset: Double? = nil,
-        limit: Double? = nil,
-        order: String? = nil,
-        isEnabled: Bool? = nil,
-        and: [[String: String]]? = nil,
-        or: [[String: String]]? = nil,
-        withDeleted: Bool? = nil
-    ) async throws(Medusa.Failure) -> MedusaContracts3.Admin.Payments.PaymentProviders.Reply.List {
-        try await self.contract.admin.payments.paymentProviders.list(
-            MedusaContracts3.Admin.Payments.PaymentProviders.Request.ListQuery(
-                id: id,
-                fields: fields,
-                offset: offset,
-                limit: limit,
-                order: order,
-                isEnabled: isEnabled,
-                and: and,
-                or: or,
-                withDeleted: withDeleted
-            )
-        )
-    }
+extension Medusa.Path.Admin.Plugins {
+    public func get() async throws(Medusa.Failure) -> Medusa.AdminPluginsListResponse { try await self.contract.admin.plugins.get() }
 }

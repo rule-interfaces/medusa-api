@@ -6,42 +6,45 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct BaseOrderLineItemAdjustment: Hashable, Sendable, JSON.Coded {
+    public struct BaseOrderLineItemTaxLine: Hashable, Sendable, JSON.Coded {
         public var item: JSON
         public var itemId: String
+        public var total: Double
+        public var subtotal: Double
         public var id: String
-        public var amount: Double
-        public var orderId: String
+        public var code: String
+        public var rate: Double
         public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
         public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        public var code: String?
         public var description: String?
-        public var promotionId: String?
+        public var taxRateId: String?
         public var providerId: String?
 
         public init(
             item: JSON,
             itemId: String,
+            total: Double,
+            subtotal: Double,
             id: String,
-            amount: Double,
-            orderId: String,
+            code: String,
+            rate: Double,
             createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
             updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
-            code: String? = nil,
             description: String? = nil,
-            promotionId: String? = nil,
+            taxRateId: String? = nil,
             providerId: String? = nil
         ) {
             self.item = item
             self.itemId = itemId
+            self.total = total
+            self.subtotal = subtotal
             self.id = id
-            self.amount = amount
-            self.orderId = orderId
+            self.code = code
+            self.rate = rate
             self.createdAt = createdAt
             self.updatedAt = updatedAt
-            self.code = code
             self.description = description
-            self.promotionId = promotionId
+            self.taxRateId = taxRateId
             self.providerId = providerId
         }
     }

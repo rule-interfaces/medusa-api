@@ -1,22 +1,32 @@
-public import Medusa_Contracts_5
+public import JSON
+import Medusa_Contracts_5
 public import Medusa_Types
+public import Medusa_Types_1
+public import Medusa_Types_2
 
-extension Medusa.Path.Admin.ShippingOption.Rules {
-    public struct Batch: Sendable {
+extension Medusa.Path.Admin {
+    public struct ShippingProfile: Sendable {
         package let contract: MedusaContracts.API
         package let id: String
     }
 }
 
-extension Medusa.Path.Admin.ShippingOption.Rules {
-    public var batch: Medusa.Path.Admin.ShippingOption.Rules.Batch { .init(contract: contract, id: id) }
+extension Medusa.Path.Admin {
+    public func shippingProfile(_ id: String) -> Medusa.Path.Admin.ShippingProfile { .init(contract: contract, id: id) }
 }
 
-extension Medusa.Path.Admin.ShippingOption.Rules.Batch {
-    public func create(
-        _ query: MedusaContracts5.Admin.ShippingOptions.Rules.Batch.Request.CreateQuery,
-        _ request: MedusaContracts5.Admin.ShippingOptions.Rules.Batch.Request.Create
-    ) async throws(Medusa.Failure) -> MedusaContracts5.Admin.ShippingOptions.Rules.Batch.Reply.Create {
-        try await self.contract.admin.shippingOptions.rules.batch.create(id: self.id, query, request)
+extension Medusa.Path.Admin.ShippingProfile {
+    public func get(fields: String? = nil) async throws(Medusa.Failure) -> Medusa.AdminShippingProfileResponse {
+        try await self.contract.admin.shippingProfiles.get(id: self.id, MedusaContracts5.Admin.ShippingProfiles.Request.GetQuery(fields: fields))
     }
+
+    public func update(fields: String? = nil, name: String? = nil, type: String? = nil, metadata: JSON? = nil) async throws(Medusa.Failure) -> Medusa.AdminShippingProfileResponse {
+        try await self.contract.admin.shippingProfiles.update(
+            id: self.id,
+            MedusaContracts5.Admin.ShippingProfiles.Request.UpdateQuery(fields: fields),
+            MedusaContracts5.Admin.ShippingProfiles.Request.Update(name: name, type: type, metadata: metadata)
+        )
+    }
+
+    public func delete() async throws(Medusa.Failure) -> Medusa.AdminShippingProfileDeleteResponse { try await self.contract.admin.shippingProfiles.delete(id: self.id) }
 }

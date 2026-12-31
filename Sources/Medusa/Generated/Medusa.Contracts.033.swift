@@ -11,53 +11,61 @@ public import Interface
 public import JSON
 public import JSON_Macros
 public import Medusa_Types
+public import Medusa_Types_1
 
 extension MedusaContracts.API.Store {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
-    public struct PaymentCollections: PaymentCollections.Interface, Sendable {
+    public struct PaymentProviders: PaymentProviders.Interface, Sendable {
         public protocol Interface {
-            var paymentSessions: MedusaContracts.API.Store.PaymentCollections.PaymentSessions { get }
-            func create(
-                _ query: MedusaContracts.API.Store.PaymentCollections.Request.CreateQuery,
-                _ headers: MedusaContracts.API.Store.PaymentCollections.Request.CreateHeaders,
-                _ request: MedusaContracts.API.Store.PaymentCollections.Request.Create
-            ) async throws(Medusa.Failure) -> Medusa.StorePaymentCollectionResponse
+            func list(
+                _ query: MedusaContracts.API.Store.PaymentProviders.Request.ListQuery,
+                _ headers: MedusaContracts.API.Store.PaymentProviders.Request.ListHeaders
+            ) async throws(Medusa.Failure) -> MedusaContracts.API.Store.PaymentProviders.Reply.List
         }
     }
 }
 
-extension MedusaContracts.API.Store.PaymentCollections: HTTP.Interface {}
+extension MedusaContracts.API.Store.PaymentProviders: HTTP.Interface {}
 
-extension MedusaContracts.API.Store.PaymentCollections.Create: HTTP.Operation {
+extension MedusaContracts.API.Store.PaymentProviders.List: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
-        .post
-        "store/payment-collections"
-        HTTP.Query.form(MedusaContracts.API.Store.PaymentCollections.Request.CreateQuery.self)
-        HTTP.Header.record(MedusaContracts.API.Store.PaymentCollections.Request.CreateHeaders.self)
-        HTTP.Body.json(MedusaContracts.API.Store.PaymentCollections.Request.Create.self)
+        .get
+        "store/payment-providers"
+        HTTP.Query.form(MedusaContracts.API.Store.PaymentProviders.Request.ListQuery.self)
+        HTTP.Header.record(MedusaContracts.API.Store.PaymentProviders.Request.ListHeaders.self)
     }
 }
 
-extension MedusaContracts.API.Store.PaymentCollections {
+extension MedusaContracts.API.Store.PaymentProviders {
     public enum Request {}
 }
 
-extension MedusaContracts.API.Store.PaymentCollections.Request {
+extension MedusaContracts.API.Store.PaymentProviders.Request {
     @Form(keys: .snake, arrays: .repeated)
-    public struct CreateQuery: Hashable, Sendable, Form.Coded {
+    public struct ListQuery: Hashable, Sendable, Form.Coded {
+        public var regionId: String
         public var fields: String?
+        public var offset: Double?
+        public var limit: Double?
+        public var order: String?
+        public var withDeleted: Bool?
         public var locale: String?
 
-        public init(fields: String? = nil, locale: String? = nil) {
+        public init(regionId: String, fields: String? = nil, offset: Double? = nil, limit: Double? = nil, order: String? = nil, withDeleted: Bool? = nil, locale: String? = nil) {
+            self.regionId = regionId
             self.fields = fields
+            self.offset = offset
+            self.limit = limit
+            self.order = order
+            self.withDeleted = withDeleted
             self.locale = locale
         }
     }
 }
 
-extension MedusaContracts.API.Store.PaymentCollections.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+extension MedusaContracts.API.Store.PaymentProviders.Request {
+    public struct ListHeaders: Hashable, HTTP.Header.Record {
         public var xMedusaLocale: String?
 
         public init(xMedusaLocale: String? = nil) {
@@ -66,18 +74,28 @@ extension MedusaContracts.API.Store.PaymentCollections.Request {
     }
 }
 
-extension MedusaContracts.API.Store.PaymentCollections.Request {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Create: Hashable, Sendable, JSON.Coded {
-        public var cartId: String
+extension MedusaContracts.API.Store.PaymentProviders {
+    public enum Reply {}
+}
 
-        public init(cartId: String) {
-            self.cartId = cartId
+extension MedusaContracts.API.Store.PaymentProviders.Reply {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct List: Hashable, Sendable, JSON.Coded {
+        public var limit: Double
+        public var offset: Double
+        public var count: Double
+        public var paymentProviders: [Medusa.StorePaymentProvider]
+
+        public init(limit: Double, offset: Double, count: Double, paymentProviders: [Medusa.StorePaymentProvider]) {
+            self.limit = limit
+            self.offset = offset
+            self.count = count
+            self.paymentProviders = paymentProviders
         }
     }
 }
 
-extension MedusaContracts.API.Store.PaymentCollections.Request.CreateHeaders {
+extension MedusaContracts.API.Store.PaymentProviders.Request.ListHeaders {
     public static var names: [String] { ["x-medusa-locale"] }
     public static var lists: [String] { [] }
     public static var prefixes: [String] { [] }
@@ -91,7 +109,7 @@ extension MedusaContracts.API.Store.PaymentCollections.Request.CreateHeaders {
     public var prefixed: [String: [String: String]] { [:] }
 }
 
-extension MedusaContracts.API.Store.PaymentCollections.Request.CreateHeaders {
+extension MedusaContracts.API.Store.PaymentProviders.Request.ListHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("x-medusa-locale")

@@ -3,15 +3,11 @@ public import JSON_Macros
 
 extension Medusa {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AdminUpdateStoreSupportedCurrency: Hashable, Sendable, JSON.Coded {
-        public var currencyCode: String
-        public var isDefault: Bool?
-        public var isTaxInclusive: Bool?
+    public struct AdminUpdateStoreSupportedLocale: Hashable, Sendable, JSON.Coded {
+        public var localeCode: String
 
-        public init(currencyCode: String, isDefault: Bool? = nil, isTaxInclusive: Bool? = nil) {
-            self.currencyCode = currencyCode
-            self.isDefault = isDefault
-            self.isTaxInclusive = isTaxInclusive
+        public init(localeCode: String) {
+            self.localeCode = localeCode
         }
     }
 }

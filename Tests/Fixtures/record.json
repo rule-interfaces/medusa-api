@@ -157,6 +157,7 @@
     "GET /admin/products/{id}/options": "admin.product(_:).options.list",
     "GET /admin/products/{id}/variants": "admin.product(_:).variants.list",
     "GET /admin/products/{id}/variants/{variant_id}": "admin.product(_:).variant(_:).get",
+    "GET /admin/products/{id}/variants/{variant_id}/images": "admin.product(_:).variant(_:).images.get",
     "GET /admin/promotions": "admin.promotions.list",
     "GET /admin/promotions/rule-attribute-options/{rule_type}": "admin.promotions.ruleAttributeOption(_:).get",
     "GET /admin/promotions/rule-value-options/{rule_type}/{rule_attribute_id}": "admin.promotions.ruleAttribute(_:_:).list",
@@ -1313,6 +1314,20 @@
       "string": "text",
       "string[]": "list"
     },
+    "Medusa.API.Admin.Customers.Export.Request.CreateQuery.Phone": {
+      "object": "phone",
+      "string": "text",
+      "string[]": "list"
+    },
+    "Medusa.API.Admin.Customers.Export.Request.CreateQuery.Phone.PhoneValue.Eq": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Medusa.API.Admin.Customers.Export.Request.CreateQuery.Phone.PhoneValue.Not": {
+      "object": "not",
+      "string": "text",
+      "string[]": "list"
+    },
     "Medusa.API.Admin.Customers.Export.Request.CreateQuery.UpdatedAt.Eq": {
       "string": "text",
       "string[]": "list"
@@ -1780,6 +1795,20 @@
     },
     "Medusa.API.Admin.Customers.Request.ListQuery.LastName.Object.Not.Object.Not": {
       "object": "object",
+      "string": "text",
+      "string[]": "list"
+    },
+    "Medusa.API.Admin.Customers.Request.ListQuery.Phone": {
+      "object": "phone",
+      "string": "text",
+      "string[]": "list"
+    },
+    "Medusa.API.Admin.Customers.Request.ListQuery.Phone.PhoneValue.Eq": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Medusa.API.Admin.Customers.Request.ListQuery.Phone.PhoneValue.Not": {
+      "object": "not",
       "string": "text",
       "string[]": "list"
     },
@@ -4696,7 +4725,7 @@
       "object 2": "cart"
     },
     "Medusa.API.Store.Carts.Request.ShippingMethodsBody": {
-      "array": "list",
+      "StoreAddCartShippingMethodsBase[]": "list",
       "object": "storeAddCartShippingMethodsBase"
     },
     "Medusa.API.Store.Carts.Request.Update.BillingAddress": {
@@ -6333,6 +6362,10 @@
     "Medusa.API.Admin.Customers.Export.Request.CreateQuery.LastName.LastNameValue",
     "Medusa.API.Admin.Customers.Export.Request.CreateQuery.LastName.LastNameValue.Eq",
     "Medusa.API.Admin.Customers.Export.Request.CreateQuery.LastName.LastNameValue.Not",
+    "Medusa.API.Admin.Customers.Export.Request.CreateQuery.Phone",
+    "Medusa.API.Admin.Customers.Export.Request.CreateQuery.Phone.PhoneValue",
+    "Medusa.API.Admin.Customers.Export.Request.CreateQuery.Phone.PhoneValue.Eq",
+    "Medusa.API.Admin.Customers.Export.Request.CreateQuery.Phone.PhoneValue.Not",
     "Medusa.API.Admin.Customers.Export.Request.CreateQuery.UpdatedAt",
     "Medusa.API.Admin.Customers.Export.Request.CreateQuery.UpdatedAt.Eq",
     "Medusa.API.Admin.Customers.Export.Request.CreateQuery.UpdatedAt.Not",
@@ -6471,6 +6504,10 @@
     "Medusa.API.Admin.Customers.Request.ListQuery.LastName.Object.Not.Object",
     "Medusa.API.Admin.Customers.Request.ListQuery.LastName.Object.Not.Object.Eq",
     "Medusa.API.Admin.Customers.Request.ListQuery.LastName.Object.Not.Object.Not",
+    "Medusa.API.Admin.Customers.Request.ListQuery.Phone",
+    "Medusa.API.Admin.Customers.Request.ListQuery.Phone.PhoneValue",
+    "Medusa.API.Admin.Customers.Request.ListQuery.Phone.PhoneValue.Eq",
+    "Medusa.API.Admin.Customers.Request.ListQuery.Phone.PhoneValue.Not",
     "Medusa.API.Admin.Customers.Request.ListQuery.UpdatedAt",
     "Medusa.API.Admin.Customers.Request.ListQuery.UpdatedAt.Eq",
     "Medusa.API.Admin.Customers.Request.ListQuery.UpdatedAt.Not",
@@ -6520,6 +6557,7 @@
     "Medusa.API.Admin.DraftOrders.Request.UpdateQuery",
     "Medusa.API.Admin.Events.Delivered.Reply.List",
     "Medusa.API.Admin.Events.Delivered.Request.ListQuery",
+    "Medusa.API.Admin.Events.Delivered.Request.ListQuery.DeliveredAt",
     "Medusa.API.Admin.Events.Delivered.Request.ListQuery.Id",
     "Medusa.API.Admin.Events.Delivered.Request.ListQuery.Name",
     "Medusa.API.Admin.Events.Delivered.Request.ListQuery.SubscriberId",
@@ -7179,6 +7217,8 @@
     "Medusa.API.Admin.Products.Variants.Batch.Request.Create",
     "Medusa.API.Admin.Products.Variants.Batch.Request.CreateQuery",
     "Medusa.API.Admin.Products.Variants.Images.Batch.Request.Create",
+    "Medusa.API.Admin.Products.Variants.Images.Reply.Get",
+    "Medusa.API.Admin.Products.Variants.Images.Request.GetQuery",
     "Medusa.API.Admin.Products.Variants.InventoryItems.Batch.Request.Create",
     "Medusa.API.Admin.Products.Variants.InventoryItems.Request.Create",
     "Medusa.API.Admin.Products.Variants.InventoryItems.Request.CreateQuery",
@@ -8307,6 +8347,7 @@
     "Medusa.AdminCustomerInGroupFiltersForm.UpdatedAt",
     "Medusa.AdminCustomerInGroupFiltersForm.UpdatedAt.Eq",
     "Medusa.AdminCustomerInGroupFiltersForm.UpdatedAt.Not",
+    "Medusa.AdminDeliveredEventSubscriber.Error",
     "Medusa.AdminDeliveredEventSubscriber.Status",
     "Medusa.AdminDraftOrder.FulfillmentStatus",
     "Medusa.AdminDraftOrder.PaymentStatus",
@@ -8319,6 +8360,7 @@
     "Medusa.AdminFailedEventFilters.Id",
     "Medusa.AdminFailedEventFilters.Name",
     "Medusa.AdminFailedEventFilters.SubscriberId",
+    "Medusa.AdminFailedEventSubscriber.Error",
     "Medusa.AdminFailedEventSubscriber.Status",
     "Medusa.AdminGeoZone.TypeValue",
     "Medusa.AdminGiftCard.Status",
@@ -8614,6 +8656,7 @@
     "GET /admin/products/{id}/options": "admin.products.options.list(id:_:)",
     "GET /admin/products/{id}/variants": "admin.products.variants.list(id:_:)",
     "GET /admin/products/{id}/variants/{variant_id}": "admin.products.variants.get(id:variantId:_:)",
+    "GET /admin/products/{id}/variants/{variant_id}/images": "admin.products.variants.images.get(id:variantId:_:)",
     "GET /admin/promotions": "admin.promotions.list(_:)",
     "GET /admin/promotions/rule-attribute-options/{rule_type}": "admin.promotions.ruleAttributeOptions.get(ruleType:_:)",
     "GET /admin/promotions/rule-value-options/{rule_type}/{rule_attribute_id}": "admin.promotions.ruleValueOptions.list(ruleType:ruleAttributeId:_:)",
@@ -9356,6 +9399,7 @@
     "SearchPagination": "SearchPagination",
     "SearchResultMetadata": "SearchResultMetadata",
     "SearchVectorOptions": "SearchVectorOptions",
+    "StoreAddCartShippingMethodsBase": "StoreAddCartShippingMethodsBase",
     "StoreCalculatedPrice": "StoreCalculatedPrice",
     "StoreCart": "StoreCart",
     "StoreCartAddress": "StoreCartAddress",
