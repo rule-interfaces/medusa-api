@@ -1,5 +1,6 @@
 {
   "namespace": "Medusa",
+  "description": "Tests/Fixtures/openapi.yaml",
   "module": "Medusa",
   "also": [
     "Tests/Fixtures/store.yaml"
