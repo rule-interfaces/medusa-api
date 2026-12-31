@@ -78,4 +78,13 @@ extension `Medusa.API Tests` {
 
         #expect(try Medusa.Failure.refusal.parse(&response) == failure)
     }
+
+    @Test
+    func `a key and a token made from a string are written as that string`() {
+        let text = Swift.String(repeating: "k", count: 3)
+
+        #expect(Medusa.Key(text).description == text)
+        #expect(Medusa.Key.Publishable(text).description == text)
+        #expect(Medusa.Token(text).description == text)
+    }
 }
