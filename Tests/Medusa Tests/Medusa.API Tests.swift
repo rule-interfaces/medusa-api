@@ -27,9 +27,7 @@ extension `Medusa.API Tests` {
         let read = Self.bytes(text)
         let tag = try Medusa.AdminProductTagResponse.coder.parse(read.span)
 
-        var written: [UInt8] = []
-        try Medusa.AdminProductTagResponse.coder.serialize(tag, into: &written)
-        let again = written.map(Byte.init(bitPattern:))
+        let again: [Byte] = try Medusa.AdminProductTagResponse.coder.serialize(tag)
         #expect(try Medusa.AdminProductTagResponse.coder.parse(again.span) == tag)
         #expect(tag.productTag.createdAt.text == "2024-01-01T00:00:00.000Z")
     }

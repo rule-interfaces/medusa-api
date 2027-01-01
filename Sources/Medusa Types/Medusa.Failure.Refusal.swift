@@ -39,13 +39,13 @@ extension Medusa.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Medusa.Failure.Explanation.coder.serialize(Medusa.Failure.Explanation(kind: type, code: code, message: reason), into: &text)
+            text = try Medusa.Failure.Explanation.coder.serialize(Medusa.Failure.Explanation(kind: type, code: code, message: reason))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
