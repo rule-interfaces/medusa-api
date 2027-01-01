@@ -1,5 +1,5 @@
 extension Medusa {
-    @frozen public enum Credential: Hashable, Sendable {
+    @frozen public enum Credential: Hashable {
         case key(Medusa.Key)
         case token(Medusa.Token)
     }
