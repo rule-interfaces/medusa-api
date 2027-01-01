@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 import Medusa_Contracts_5
 public import Medusa_Types
 public import Medusa_Types_1
@@ -16,7 +15,7 @@ extension Medusa.Path.Admin.Workflow {
 }
 
 extension Medusa.Path.Admin.Workflow.Subscribe {
-    public func get() async throws(Medusa.Failure) -> HTTP.Stream<Medusa.WorkflowExecutionEvent, Medusa.Failure> {
+    public func get() async throws(Medusa.Failure) -> Async.Sequence.Witness<Medusa.WorkflowExecutionEvent, Medusa.Failure> {
         try await self.contract.admin.workflowsExecutions.subscribe.get(workflowId: self.workflowId)
     }
 }

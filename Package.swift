@@ -21,6 +21,7 @@ let package = Package(
         .trait(name: "Generator", description: "Medusa Generator: writes the Generated folders from the pinned descriptions"),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/async-sequence", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
         .package(url: "https://github.com/rule-codes/email", branch: "main", traits: ["Form", "JSON"]),
@@ -203,6 +204,7 @@ let package = Package(
                 .target(name: "Medusa Types 1"),
                 .target(name: "Medusa Types 2"),
                 .target(name: "Medusa Types"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Email", package: "email"),
@@ -236,6 +238,7 @@ let package = Package(
                 .target(name: "Medusa Contracts 3"),
                 .target(name: "Medusa Contracts 4"),
                 .target(name: "Medusa Contracts 5"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Email", package: "email"),

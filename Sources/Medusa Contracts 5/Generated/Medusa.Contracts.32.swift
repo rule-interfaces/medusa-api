@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import HTTP
 import HTTP_Router
 public import HTTP_Router_Interface
@@ -12,8 +13,8 @@ extension MedusaContracts5.Admin.WorkflowsExecutions {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Subscribe: Subscribe.Interface, Sendable {
         public protocol Interface {
-            func get(workflowId: String) async throws(Medusa.Failure) -> HTTP.Stream<Medusa.WorkflowExecutionEvent, Medusa.Failure>
-            func get(workflowId: String, transactionId: String) async throws(Medusa.Failure) -> HTTP.Stream<Medusa.WorkflowExecutionEvent, Medusa.Failure>
+            func get(workflowId: String) async throws(Medusa.Failure) -> Async.Sequence.Witness<Medusa.WorkflowExecutionEvent, Medusa.Failure>
+            func get(workflowId: String, transactionId: String) async throws(Medusa.Failure) -> Async.Sequence.Witness<Medusa.WorkflowExecutionEvent, Medusa.Failure>
         }
     }
 }
